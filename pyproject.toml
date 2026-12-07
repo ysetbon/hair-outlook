@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hairoutlook"
+version = "0.1.0"
+description = "Outcome estimates and photo simulations for non-surgical hair restoration (PRP / iPRF)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy", "pandas", "pillow", "scikit-learn", "scikit-image",
+  "pydantic>=2", "fastapi", "uvicorn", "python-multipart",
+]
+
+[project.optional-dependencies]
+seedream = ["fal-client"]
+openai = ["openai"]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+include = ["hairoutlook*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

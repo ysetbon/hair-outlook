@@ -1,0 +1,18 @@
+# Patient data never goes into git
+data/
+pairs/
+*.jpg
+*.jpeg
+*.heic
+models/
+backtest_results.csv
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/

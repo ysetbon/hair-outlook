@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hair Outlook demo</title>
+<meta name="claude:search" content="A working demo of a patient expectation estimator for non-surgical hair restoration such as PRP and iPRF. A person enters their profile and treatment protocol, sees an expected hair-count change range over 18 months as a fan chart, a session plan, similar past cases, and an illustrative before and after scalp projection that also works on an uploaded photo. Clinical, calm look in warm hair and skin tones with a growth green accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm clinical consultation, honest about uncertainty.
+   IDEA: the printed trichology follow-up report a patient takes home.
+   PICTURE: the patient's own scalp today vs month N, side by side, plus a fan chart.
+   COLOUR and TYPE: white / espresso brown / warm sand, growth green accent; Outfit + Figtree.
+   LAYOUT: intake column left, projection right; plan, similar cases, how it's built below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100c);--ink:light-dark(#21170f,#f3ebe3);--sand:light-dark(#f4e9dd,#231a14);--brown:light-dark(#3b2619,#e6cdb7);--grow:light-dark(#23804c,#62d394);--muted:light-dark(#6b5b4f,#b5a597);--line:light-dark(#e5d6c7,#3b2f26);--card:light-dark(#fffaf5,#1c1510)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}.muted{color:var(--muted)}.small{font-size:13px}
+button,select,input{font:inherit}:focus-visible{outline:3px solid var(--grow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brown);color:var(--bg);padding:14px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.top b{font-family:Outfit;font-size:20px;font-weight:600}.top span{font-size:14px;opacity:.85}
+</style>
+<header class="top"><div class="wrap"><b>Hair Outlook</b><span>Expectation estimator for PRP / iPRF hair programmes · working demo, sample data</span></div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.intake{display:grid;gap:14px;align-content:start}
+.intake h1{font-size:clamp(28px,3.4vw,38px);margin-bottom:4px}
+label.f{display:grid;gap:5px;font-size:14px;font-weight:600}
+select,input[type=range]{width:100%}
+select{min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=range]{accent-color:var(--grow);min-height:32px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brown);color:var(--bg);font-weight:600}
+.note{padding:10px 12px;border-radius:10px;background:var(--sand);font-size:14px}
+.note.warn{border-left:4px solid #c8702a}
+</style>
+<main class="band"><div class="wrap main">
+<form class="intake" id="intake" onsubmit="return false">
+  <div><h1>What can I expect?</h1><p class="muted" style="margin:0">Fill in the consultation details. The estimate updates as you go.</p></div>
+  <div class="f"><span style="font-size:14px;font-weight:600">Sex</span><div class="seg" id="sexSeg"><button type="button" data-v="m" aria-pressed="true">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></div></div>
+  <label class="f">Age <span class="muted" id="ageOut" style="font-weight:400">34</span><input type="range" id="age" min="18" max="70" value="34"></label>
+  <label class="f">Type of hair loss (from trichological diagnosis)<select id="loss"><option value="aga">Pattern hair loss (androgenetic)</option><option value="te">Diffuse shedding (telogen effluvium)</option><option value="aa">Patchy loss (alopecia areata)</option><option value="unk">Not diagnosed yet</option></select></label>
+  <label class="f">Pattern stage<select id="stage"></select></label>
+  <label class="f">Thinning for how long?<select id="dur"><option value="0">Under 2 years</option><option value="1" selected>2–5 years</option><option value="2">5–10 years</option><option value="3">Over 10 years</option></select></label>
+  <label class="f">Protocol<select id="proto"><option value="prp">PRP</option><option value="iprf" selected>iPRF</option><option value="prpmn">PRP + microneedling</option><option value="iprfmn">iPRF + microneedling</option></select></label>
+  <label class="f">Home care adherence<select id="adh"><option value="0">None</option><option value="1" selected>Some days</option><option value="2">Daily, as prescribed</option></select></label>
+  <div class="note warn" id="scope" hidden></div>
+</form>
+
+<style>
+.res{display:grid;gap:18px;align-content:start}
+.headline{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end}
+.big{font-family:Outfit;font-size:clamp(40px,6vw,64px);font-weight:700;color:var(--grow);line-height:1;white-space:nowrap}
+.kpi{display:grid;gap:2px}.kpi b{font-family:Outfit;font-size:26px;font-weight:600;white-space:nowrap}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pic{background:var(--sand);border-radius:16px;padding:10px;display:grid;gap:6px}
+.pic canvas{width:100%;aspect-ratio:1;border-radius:10px;display:block;touch-action:none}
+.pic .cap{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.row label{display:flex;gap:10px;align-items:center;flex:1 1 260px;font-size:14px;font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.on{background:var(--brown);color:var(--bg)}
+input[type=file]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}.legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+</style>
+<section class="res" aria-live="polite">
+  <div class="headline">
+    <div><div class="muted small">Expected hair-count change at month <span class="mN">6</span></div><div class="big" id="big">+22%</div></div>
+    <div class="kpi"><span class="muted small">Likely range (80%)</span><b id="range">+9% to +35%</b></div>
+    <div class="kpi"><span class="muted small">Chance of a visible response</span><b id="prob">78%</b></div>
+  </div>
+  <div class="pics">
+    <div class="pic"><div class="cap"><span>Today</span><span class="muted" id="modeCap">sample scalp</span></div><canvas id="cv0" width="560" height="560" aria-label="Scalp today"></canvas></div>
+    <div class="pic"><div class="cap"><span>Month <span class="mN">6</span></span><span class="muted">median projection</span></div><canvas id="cv1" width="560" height="560" aria-label="Projected scalp"></canvas></div>
+  </div>
+  <div class="row">
+    <label>Month <input type="range" id="month" min="0" max="18" value="6"></label>
+    <button class="btn" type="button" id="upBtn">Use a patient photo</button><input type="file" id="file" accept="image/*">
+    <button class="btn" type="button" id="sampleBtn" hidden>Back to sample</button>
+    <button class="btn" type="button" id="clearMask" hidden>Clear area</button>
+  </div>
+  <p class="small muted" style="margin:0" id="picNote">Illustrative projection drawn from the estimate, not a promise of exact appearance. With a photo, paint the thinning area on "Today".</p>
+  <div><div class="legend"><span><i style="background:var(--grow)"></i>Median, with maintenance</span><span><i style="background:color-mix(in srgb,var(--grow) 35%,transparent)"></i>Middle half of patients</span><span><i style="background:color-mix(in srgb,var(--grow) 15%,transparent)"></i>80% of patients</span><span><i style="background:none;border-top:2px dashed var(--muted);height:0"></i>If maintenance stops at month 6</span></div>
+  <div class="fig" style="min-height:280px;margin-top:8px"><svg id="chart" role="img" aria-label="Expected change over 18 months"></svg></div></div>
+</section>
+</div></main>
+
+<style>
+.plan{background:var(--sand)}
+.plan h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+.tl{display:grid;grid-template-columns:repeat(19,minmax(26px,1fr));gap:3px;margin:22px 0 8px}
+.tl div{height:54px;border-radius:6px;background:var(--card);position:relative;display:grid;place-items:end center;font-size:12px;color:var(--muted);padding-bottom:3px}
+.tl .ind{background:var(--brown);color:var(--bg)}.tl .mnt{background:var(--grow);color:var(--bg)}.tl .chk{box-shadow:inset 0 0 0 2px #c8702a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.steps div{background:var(--card);border-radius:14px;padding:16px}.steps b{display:block;font-family:Outfit;font-size:19px;margin-bottom:4px}
+</style>
+<section class="band plan"><div class="wrap">
+  <h2 id="planTitle">Suggested programme</h2>
+  <p class="muted" style="margin:0" id="planSub"></p>
+  <div class="scroll"><div class="tl" id="tl"></div></div>
+  <div class="legend"><span><i style="background:var(--brown)"></i>Induction session</span><span><i style="background:var(--grow)"></i>Maintenance session</span><span><i style="box-shadow:inset 0 0 0 2px #c8702a"></i>Photo + trichoscopy checkpoint</span></div>
+  <div class="steps" id="steps"></div>
+  <p class="small muted">Session counts and intervals are placeholders the clinic sets in its own protocol table.</p>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+</style>
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,34px)">Closest past cases</h2>
+  <p class="muted">The five most similar patients in the cohort, and how they did at month 6. <span class="small">(Synthetic sample cohort of 400 patients for this demo.)</span></p>
+  <table class="stack"><thead><tr><th>Case</th><th>Sex, age</th><th>Stage</th><th>Thinning</th><th>Protocol</th><th class="n">Month 6 change</th></tr></thead><tbody id="cases"></tbody></table>
+</div></section>
+
+<style>
+.how{background:var(--brown);color:var(--bg)}.how h2{font-size:clamp(26px,3vw,34px)}
+.how .steps div{background:color-mix(in srgb,var(--bg) 10%,transparent);color:var(--bg)}
+.how p{max-width:70ch}
+</style>
+<section class="band how"><div class="wrap">
+  <h2>How the production version works</h2>
+  <div class="steps">
+    <div><b>1 · Standardise</b>Guided capture of 4 fixed views plus trichoscope images; the app rejects bad lighting, wet hair and wrong angles.</div>
+    <div><b>2 · Measure</b>Segmentation and trichoscopy counting turn every photo into numbers: hair count/cm², shaft width, scalp-visible area by zone.</div>
+    <div><b>3 · Predict</b>Quantile gradient boosting or a mixed-effects growth model, trained on the clinic's before/after series, gives a calibrated range per month.</div>
+    <div><b>4 · Visualise</b>An image model conditioned on the patient's own photo and the predicted density renders the median outcome; a clinician approves it before the patient sees it.</div>
+  </div>
+  <p class="small" style="opacity:.8;margin-top:18px">Always shown as a range with a disclaimer. Out-of-scope cases (patchy or scarring loss, very advanced stages) go to a physician, not to the estimator.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=560;
+const st={sex:'m',photo:null,mask:null,hair:'#3a281c'};
+const STAGES={m:[['N2','Norwood 2',1.2,.25],['N3','Norwood 3',1.1,.4],['N4','Norwood 4',1.0,.55],['N5','Norwood 5',.75,.7],['N6','Norwood 6–7',.45,.85]],
+f:[['L1','Ludwig I',1.15,.3],['L2','Ludwig II',.95,.55],['L3','Ludwig III',.5,.8]]};
+const PROTO={prp:['PRP',14],iprf:['iPRF',24],prpmn:['PRP + microneedling',18],iprfmn:['iPRF + microneedling',28]};
+const DUR=[1.15,1,.8,.6],DURL=['<2 y','2–5 y','5–10 y','>10 y'],ADH=[.9,1,1.1];
+function fillStages(){const s=$('stage'),v=s.value;s.innerHTML=STAGES[st.sex].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');s.value=STAGES[st.sex].some(x=>x[0]==v)?v:STAGES[st.sex][st.sex=='m'?1:0][0]}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function stageOf(code){for(const k in STAGES)for(const x of STAGES[k])if(x[0]==code)return x}
+function g6(p){const sg=stageOf(p.stage);let g=PROTO[p.proto][1]*sg[2]*DUR[p.dur]*ADH[p.adh]*(p.age<35?1.05:p.age>50?.9:1);if(p.loss=='te')g*=1.2;return g}
+function sdOf(p,g){return (.45*Math.abs(g)+6)*(p.loss=='unk'?1.5:1)}
+function curve(g,t,stop){const k=1-Math.exp(-6/2.2);let m=g*(1-Math.exp(-t/2.2))/k;if(stop&&t>6)m=g*Math.exp(-(t-6)/6)-(t-6)*.4;return m}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
+const fmt=v=>(v>=0?'+':'−')+Math.abs(Math.round(v))+'%';
+function params(){return{sex:st.sex,age:+$('age').value,loss:$('loss').value,stage:$('stage').value,dur:+$('dur').value,proto:$('proto').value,adh:+$('adh').value}}
+function plan(p){const f=stageOf(p.stage)[2]*DUR[p.dur];const nInd=f<.8?4:3,every=f<.8?4:6;const ind=[...Array(nInd).keys()];const mnt=[];for(let m=nInd-1+every-((nInd-1)%every?0:0);m<=18;m+=every)if(m>nInd)mnt.push(m);return{ind,mnt,chk:[4,6,12],every,nInd}}
+
+/* cohort */
+const cohort=(()=>{const r=rng(7),out=[],pk=Object.keys(PROTO);for(let i=0;i<400;i++){const sex=r()<.6?'m':'f',sl=STAGES[sex],sg=sl[Math.floor(r()*sl.length)];const p={sex,age:20+Math.floor(r()*45),loss:'aga',stage:sg[0],dur:Math.floor(r()*4),proto:pk[Math.floor(r()*4)],adh:Math.floor(r()*3)};const g=g6(p),n=(r()+r()+r()-1.5)*2;p.out=g+n*sdOf(p,g)*.8;p.id=1000+i;out.push(p)}return out})();
+function nearest(p){const si=c=>STAGES[c.sex].findIndex(x=>x[0]==c.stage)/(STAGES[c.sex].length-1);return cohort.map(c=>({c,d:(c.sex!=p.sex)*3+Math.abs(si(c)-si(p))*2+Math.abs(c.dur-p.dur)*.6+Math.abs(c.age-p.age)/15+(c.proto!=p.proto)*1.2+Math.abs(c.adh-p.adh)*.3})).sort((a,b)=>a.d-b.d).slice(0,5).map(x=>x.c)}
+
+/* scalp drawing */
+const cands=(()=>{const r=rng(42),a=[];for(let i=0;i<15000;i++)a.push([r(),r(),r(),r(),r()]);return a})();
+function thin(p,u,v){const sev=stageOf(p.stage)[3];if(p.sex=='m'){const cr=Math.hypot(u,(v-.42)*1.1),R=.12+.42*sev;const c=1-sm(R*.7,R,cr);const hl=-1+sev*.95*(.45+.9*u*u);const f=1-sm(hl-.15,hl+.05,v);return Math.max(c,f)}const w=.1+.3*sev;return(1-sm(w*.6,w,Math.abs(u)))*sm(-.95,-.75,v)*(1-sm(.5,.9,v))}
+function sm(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+function drawSample(ctx,p,g){const cx=S/2,cy=S*.52,rx=S*.36,ry=S*.44;ctx.clearRect(0,0,S,S);
+ const gr=ctx.createRadialGradient(cx-30,cy-40,20,cx,cy,ry);gr.addColorStop(0,'#f0d0b4');gr.addColorStop(1,'#cf9f80');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.fill();
+ const sev=stageOf(p.stage)[3],wx=cx,wy=cy+ry*.42,cols=['#2e1f15','#3a281c','#4a3424','#5a412e'],paths=cols.map(()=>new Path2D());const lw=[];
+ for(const c of cands){const u=c[0]*2-1,v=c[1]*2-1;if(u*u+v*v>.96)continue;const t=thin(p,u,v),d=1-t*sev,dd=Math.min(1,d*(1+g/100));if(c[2]>=dd)continue;
+  const x=cx+u*rx,y=cy+v*ry;let ang=Math.atan2(y-wy,x-wx)+.5*Math.exp(-Math.hypot(x-wx,y-wy)/40)+(c[3]-.5)*.5;const L=S*(.022+.012*c[4])*(1+t*Math.min(g,40)/100*.6);
+  const k=Math.floor(c[4]*4);paths[k].moveTo(x,y);paths[k].quadraticCurveTo(x+Math.cos(ang+.3)*L*.5,y+Math.sin(ang+.3)*L*.5,x+Math.cos(ang)*L,y+Math.sin(ang)*L)}
+ ctx.lineCap='round';cols.forEach((col,i)=>{ctx.strokeStyle=col;ctx.lineWidth=1.3+.25*i;ctx.stroke(paths[i])});
+ ctx.fillStyle='rgba(60,40,28,.35)';ctx.font='600 15px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText('front',cx,cy-ry-8>14?cy-ry-6:16)}
+function drawPhoto(ctx,g,showMask){ctx.clearRect(0,0,S,S);const im=st.photo,sc=Math.max(S/im.width,S/im.height);ctx.drawImage(im,(S-im.width*sc)/2,(S-im.height*sc)/2,im.width*sc,im.height*sc);
+ const md=st.mask.getContext('2d').getImageData(0,0,S,S).data;
+ if(showMask){ctx.globalAlpha=.28;ctx.drawImage(st.mask,0,0);ctx.globalAlpha=1;return}
+ if(g<=0)return;const path=new Path2D(),frac=Math.min(.9,g/100*1.6);
+ for(const c of cands){const x=c[0]*S,y=c[1]*S;if(md[((y|0)*S+(x|0))*4+3]<100||c[2]>=frac)continue;const ang=Math.PI/2+(c[3]-.5)*1.6,L=S*(.02+.015*c[4]);path.moveTo(x,y);path.quadraticCurveTo(x+Math.cos(ang+.3)*L*.5,y+Math.sin(ang+.3)*L*.5,x+Math.cos(ang)*L,y+Math.sin(ang)*L)}
+ ctx.strokeStyle=st.hair;ctx.globalAlpha=.85;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.stroke(path);ctx.globalAlpha=1}
+
+/* chart */
+const svg=$('chart');let last=null;
+function drawChart(){if(!last)return;const {p,g,sd,month,P}=last,W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const L=W<520?34:44,R=12,T=12,B=30;
+ const ts=[...Array(37).keys()].map(i=>i/2),q=z=>ts.map(t=>{const m=curve(g,t,false);return m+z*sd*Math.min(1,t/6)});
+ const lo=Math.min(-10,...q(-1.28)),hi=Math.max(10,...q(1.28))+4,ys=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),xs=t=>L+(W-L-R)*t/18;
+ const poly=(a,b)=>ts.map((t,i)=>`${xs(t)},${ys(a[i])}`).join(' ')+' '+ts.slice().reverse().map((t,i)=>`${xs(t)},${ys(b[ts.length-1-i])}`).join(' ');
+ const line=f=>'M'+ts.map(t=>`${xs(t)},${ys(f(t))}`).join('L');let s='';const step=hi-lo>60?20:10;
+ for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" ${v==0?'stroke-width="2"':''}/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v>0?'+':''}${v}%</text>`;
+ for(let t=0;t<=18;t+=W<520?6:3)s+=`<text x="${xs(t)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--muted)">${t==0?'Start':'M'+t}</text>`;
+ s+=`<polygon points="${poly(q(-1.28),q(1.28))}" fill="var(--grow)" opacity=".15"/><polygon points="${poly(q(-.674),q(.674))}" fill="var(--grow)" opacity=".3"/>`;
+ s+=`<path d="${line(t=>curve(g,t,true))}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/><path d="${line(t=>curve(g,t,false))}" fill="none" stroke="var(--grow)" stroke-width="3"/>`;
+ P.ind.forEach(t=>s+=`<circle cx="${xs(t)}" cy="${ys(lo)}" r="5" fill="var(--brown)"/>`);P.mnt.forEach(t=>s+=`<circle cx="${xs(t)}" cy="${ys(lo)}" r="5" fill="var(--grow)"/>`);
+ s+=`<line x1="${xs(month)}" x2="${xs(month)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${xs(month)}" cy="${ys(curve(g,month,false))}" r="6" fill="var(--grow)" stroke="var(--bg)" stroke-width="2"/>`;
+ svg.innerHTML=s}
+const ro=new ResizeObserver(drawChart);ro.observe(svg);
+
+function render(){const p=params(),month=+$('month').value;$('ageOut').textContent=p.age;document.querySelectorAll('.mN').forEach(e=>e.textContent=month);
+ const out=p.loss=='aa'||stageOf(p.stage)[2]<.5&&p.dur>=2,sc=$('scope');
+ sc.hidden=!(out||p.loss=='unk'||p.loss=='te');
+ sc.textContent=p.loss=='aa'?'Patchy hair loss is outside what this estimator was trained on. It needs a physician assessment; the numbers shown are not meaningful.':out?'Advanced, long-standing loss: platelet treatments usually help little here. The app would route this to a physician consult instead of quoting a range.':p.loss=='unk'?'No diagnosis yet, so the range is wider. A trichological diagnosis comes first.':'Shedding often settles on its own once the trigger is gone, so part of any gain may not be the treatment.';
+ const g=g6(p),sd=sdOf(p,g),m=curve(g,month,false),sdm=sd*Math.min(1,month/6),P=plan(p);
+ $('big').textContent=month==0?'0%':fmt(m);$('range').textContent=month==0?'—':`${fmt(m-1.28*sdm)} to ${fmt(m+1.28*sdm)}`;
+ $('prob').textContent=Math.round(50*(1+erf((g-5)/(sd*Math.SQRT2))))+'%';
+ document.querySelector('.res').style.opacity=p.loss=='aa'?.4:1;
+ last={p,g,sd,month,P};drawChart();
+ const c0=$('cv0').getContext('2d'),c1=$('cv1').getContext('2d');
+ if(st.photo){drawPhoto(c0,0,true);drawPhoto(c1,m,false)}else{drawSample(c0,p,0);drawSample(c1,p,m)}
+ $('planSub').textContent=`${P.nInd} induction sessions a month apart, then maintenance every ${P.every} months. Results usually plateau around month 6–9; the dashed line shows what happens if treatment stops.`;
+ $('tl').innerHTML=[...Array(19).keys()].map(t=>`<div class="${P.ind.includes(t)?'ind':P.mnt.includes(t)?'mnt':''} ${P.chk.includes(t)?'chk':''}" title="Month ${t}">${t==0?'M0':t}</div>`).join('');
+ $('steps').innerHTML=[['Month 0–'+(P.nInd-1),`${PROTO[p.proto][0]} induction: ${P.nInd} sessions. Standardised photos at session 1.`],['Month 4 checkpoint','Same 4 photo views + trichoscopy. Under +5%: the plan is reviewed with the physician rather than continued as is.'],['Month 6 review',`Compare against the range above (${fmt(g-1.28*sd)} to ${fmt(g+1.28*sd)}). This is the number the model is judged on.`],['Maintenance',`One session every ${P.every} months to hold the result, plus daily home care.`]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ const sl=n=>stageOf(n)[1];$('cases').innerHTML=nearest(p).map(c=>`<tr><td>#${c.id}</td><td>${c.sex=='m'?'Male':'Female'}, ${c.age}</td><td>${sl(c.stage)}</td><td>${DURL[c.dur]}</td><td>${PROTO[c.proto][0]}</td><td class="n">${fmt(c.out)}</td></tr>`).join('')}
+
+$('sexSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sex=b.dataset.v;document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed',x==b));fillStages();render()});
+['age','loss','stage','dur','proto','adh','month'].forEach(id=>$(id).addEventListener('input',render));
+$('upBtn').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{st.photo=im;st.mask=document.createElement('canvas');st.mask.width=st.mask.height=S;
+ const t=document.createElement('canvas');t.width=t.height=40;const tc=t.getContext('2d');tc.drawImage(im,0,0,40,40);const d=tc.getImageData(0,0,40,40).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i]+d[i+1]+d[i+2],d[i],d[i+1],d[i+2]]);px.sort((a,b)=>a[0]-b[0]);const k=px.slice(0,Math.max(1,px.length*.15|0)),avg=j=>Math.round(k.reduce((s,x)=>s+x[j],0)/k.length);st.hair=`rgb(${avg(1)},${avg(2)},${avg(3)})`;
+ $('modeCap').textContent='paint thinning area';$('sampleBtn').hidden=$('clearMask').hidden=false;render()};im.src=URL.createObjectURL(f);e.target.value=''};
+$('sampleBtn').onclick=()=>{st.photo=null;$('modeCap').textContent='sample scalp';$('sampleBtn').hidden=$('clearMask').hidden=true;render()};
+$('clearMask').onclick=()=>{st.mask.getContext('2d').clearRect(0,0,S,S);render()};
+let painting=false;const cv0=$('cv0');
+const paint=e=>{if(!painting||!st.photo)return;const r=cv0.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*S,y=(e.clientY-r.top)/r.height*S,m=st.mask.getContext('2d');m.fillStyle='#23804c';m.beginPath();m.arc(x,y,S*.05,0,Math.PI*2);m.fill();render()};
+cv0.addEventListener('pointerdown',e=>{if(!st.photo)return;painting=true;cv0.setPointerCapture(e.pointerId);paint(e)});cv0.addEventListener('pointermove',paint);
+['pointerup','pointercancel'].forEach(ev=>cv0.addEventListener(ev,()=>painting=false));
+fillStages();render();
+}
+</script>
+</body>
+</html>
