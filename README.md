@@ -35,6 +35,18 @@ method in `hairoutlook/imaging/measure.py`, and the forecast uses the placeholde
 area: outcomes by protocol, advised against completed, forecast calibration, and the illustration series
 measured against the forecast. Its cohort is synthetic; only the illustration measurement is real.
 
+### GitHub Pages site
+
+`.github/workflows/pages.yml` publishes the demo as a static site on every push to `main` that touches
+`web/`. The customer demo is the site root and the advisor area sits under `/advisor/`:
+
+- `/` — customer demo
+- `/advisor/` — advisor customer files
+- `/advisor/analysis.html` — data analysis
+
+`python scripts/build_site.py` assembles the same site locally into `_site/`. To switch the site on, set
+Settings → Pages → Source to "GitHub Actions" once, then run the workflow.
+
 To use real image models, copy `.env.example` to `.env`, fill in keys, and
 `pip install -e ".[seedream,openai]"`.
 
