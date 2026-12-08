@@ -131,9 +131,9 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 <section class="band gal" id="comparison"><div class="wrap">
   <div id="photoStudy">
     <div class="study-heading"><h2 data-t="studyTitle">איך נראה שיער מלא יותר?</h2>
-    <p data-t="studyNote">בחרו חודש כדי לראות כיצד השינוי המשוער בדוגמה נראה בהמחשת AI.</p></div>
+    <p data-t="studyNote">שבע הדמיות AI של אותה דמות, במרווחים של שלושה חודשים. התוצאות משתנות מאדם לאדם.</p></div>
     <div class="reveal" id="reveal">
-      <div class="month-base"></div><div class="less"></div>
+      <div class="less"></div>
       <span class="photo-tag baseline" data-t="baseline">נקודת ההתחלה</span>
       <span class="photo-tag fuller" id="photoMonth"></span>
       <div class="divider"><span>‹ ›</span></div>
@@ -142,8 +142,9 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
     <p id="wipeHint" data-t="wipeHint">גררו את הקו כדי להשוות את צפיפות השיער</p>
   </div>
   <div class="mrow est"><label for="month"><span data-t="month">חודש</span> <output id="monthOut" for="month">9</output></label>
-    <input type="range" id="month" min="0" max="18" step="1" value="9">
+    <input type="range" id="month" min="0" max="18" step="3" value="9">
   </div>
+  <div id="checkpoints" class="checkpoints" dir="ltr"></div>
   <details id="schematic"><summary data-t="timelineTitle">הצגת תחזית הצפיפות לפי חודש</summary><div class="timeline-body">
   <div class="shot"><span class="badge num" id="badge">9</span>
     <canvas id="cv0" width="560" height="560" aria-label="today"></canvas><canvas id="cv1" width="560" height="560" aria-label="projection"></canvas></div>
@@ -223,9 +224,9 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-weight:400}.top{b
 <style>
 .study-heading,#wipeHint{text-align:center}.study-heading h2{font-size:clamp(28px,4vw,48px);color:var(--deep)}
 .study-heading p,#wipeHint{font-size:14px;color:var(--head)}.study-heading p{margin:10px 0 22px}
-.reveal{--split:50%;position:relative;isolation:isolate;max-width:650px;margin:auto;aspect-ratio:1;overflow:hidden;border-radius:24px;background:#6a594a url('assets/crown-study.webp') right center / 200% 100% no-repeat;direction:ltr;box-shadow:0 12px 36px #19392c24}
-.mrow label{white-space:nowrap;font-weight:500}.mrow output{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}.reveal .month-base{position:absolute;inset:0;background:url('assets/crown-study.webp') left center / 200% 100% no-repeat;opacity:var(--baseline-opacity,1)}
-.reveal .less{position:absolute;inset:0;background:url('assets/crown-study.webp') left center / 200% 100% no-repeat;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.reveal{--split:50%;position:relative;isolation:isolate;max-width:650px;margin:auto;aspect-ratio:1;overflow:hidden;border-radius:24px;background:#6a594a var(--frame,url('assets/crown-9.webp')) center / cover no-repeat;direction:ltr;box-shadow:0 12px 36px #19392c24}
+.mrow label{white-space:nowrap;font-weight:500}.mrow output{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}.checkpoints{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(2px,1vw,10px);max-width:650px;margin:12px auto}.checkpoints button{border:2px solid transparent;border-radius:8px;background:none;padding:2px;cursor:pointer}.checkpoints button[aria-pressed=true]{border-color:var(--teal);background:var(--card)}.checkpoints img{width:100%;display:block;aspect-ratio:1;border-radius:4px}.checkpoints span{font-size:13px;font-weight:600}
+.reveal .less{position:absolute;inset:0;background:url('assets/crown-0.webp') center / cover no-repeat;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .reveal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;direction:ltr}
 .reveal:focus-within{outline:3px solid var(--teal);outline-offset:4px}
 .divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}
@@ -260,7 +261,7 @@ const T={he:{
  caseHead:['מקרה','מין וגיל','שלב','משך','פרוטוקול','שערות לסמ״ר, חודש 0 עד 6','שינוי'],
  ev:[['+25%','עלייה בצפיפות','בסיכום של 17 קבוצות מחקר עלתה הצפיפות אחרי PRP מכ-142 לכ-178 שערות לסמ״ר. קבוצות צעירות השתפרו יותר.'],['+25','שערות לסמ״ר מעל פלצבו','PRP הוסיף צפיפות אך לא שינה בעקביות את עובי השערה. גברים הגיבו חזק יותר.'],['II–V','שלבי נורווד מתאימים','זו הקבוצה המתוארת כאידיאלית. iPRF נראה מועיל אך נחקר פחות; ערכי האקסוזומים ונוגדי ה-DHT כאן הם הערכה ראשונית.'],['6','חודשים: מכאן נשירה כרונית','הראיות לטיפול בנשירה כרונית מבוססות על מחקר פיילוט קטן, ולכן הטווח שם רחב.']],evLink:'למחקר'},
 en:{
- studyTitle:'What could fuller hair look like?',studyNote:'Choose a month to see an AI illustration of the sample’s estimated progress.', baseline:'Starting point',fuller:'Fuller look',wipeHint:'Drag the divider to compare crown coverage',timelineTitle:'Explore the density forecast by month',
+ studyTitle:'What could fuller hair look like?',studyNote:'Explore seven AI-generated views of one fictional crown, three months apart. Individual results vary.', baseline:'Starting point',fuller:'Fuller look',wipeHint:'Drag the divider to compare crown coverage',timelineTitle:'Explore the density forecast by month',
  heroEyebrow:'YOUR HAIR. YOUR CONFIDENCE. YOUR NEXT CHAPTER.',
  heroTitle:'Imagine fuller hair. Feel like you again.',
  heroLede:'Every new chapter starts with a little possibility. Explore what a personal journey towards fuller-looking hair could look like.',
@@ -404,25 +405,34 @@ function render(){const p=params(),month=+$('month').value,r=model(p),aga=p.loss
  document.body.classList.toggle('noest',!r.ok);document.body.classList.toggle('nopic',p.loss=='unk');$('planSec').hidden=!r.ok;$('caseSec').hidden=!(r.ok&&aga);
  $('scope').hidden=!r.note;$('scope').textContent=r.note?t(r.note):'';
  const showStudy = r.ok && aga && p.sex==='m' && p.stage==='N3V' && $('hc').value==='dark';
- if ($('photoStudy').hidden === showStudy) $('schematic').open = !showStudy;
+ $('schematic').hidden = showStudy;
+ $('checkpoints').hidden = !showStudy;
+ $('month').step = showStudy ? '3' : '1';
  $('photoStudy').hidden = !showStudy;
  if (!showStudy) $('schematic').open = true;
  const c0=$('cv0').getContext('2d'),c1=$('cv1').getContext('2d');
  if(!r.ok){last=null;if(p.loss!='unk')draw(c0,p,0);return}
  const {g,sd,base}=r,m=curve(g,month),sdm=sd*Math.min(1,month/6),P=plan(r);
+ if (showStudy && month % 3 !== 0) {
+   $('month').value = Math.round(month / 3) * 3;
+   return render();
+ }
  const monthLabel = t('month') + ' ' + month;
  $('monthOut').value = month;
  $('month').setAttribute('aria-valuetext', monthLabel);
  $('photoMonth').textContent = monthLabel;
- // The two editorial images illustrate the featured profile at baseline and at plateau.
- const featuredGain = PG.iprf * STAGES.m[2].f * DUR[0] * ADH[2] * ageF(32);
- const progress = Math.min(1, Math.max(0, m / curve(featuredGain, 18)));
- $('reveal').style.setProperty('--baseline-opacity', 1 - progress);
+ if (showStudy) {
+   $('reveal').style.setProperty('--frame', `url("assets/crown-${month}.webp")`);
+   for (const button of $('checkpoints').children) {
+     button.setAttribute('aria-pressed', Number(button.value) === month);
+     button.setAttribute('aria-label', t('month') + ' ' + button.value);
+   }
+ }
  $('cap1').textContent=t('cap1')(month);$('badge').textContent=month;
  $('capBig').textContent=t('capBig')(month);$('big').textContent=month==0?'0%':fmt(m);$('abs').textContent=`${base} → ${Math.round(base*(1+m/100))}`;
  $('range').textContent=month==0?'–':`${fmt(m-1.28*sdm)} … ${fmt(m+1.28*sdm)}`;
  $('prob').textContent=(month===0 ? 0 : Math.round(50*(1+erf((m-1000/base)/(sdm*Math.SQRT2)))))+'%';
- last={g,sd,month,P,meds:p.meds};drawChart();draw(c0,p,0);draw(c1,p,m);
+ last={g,sd,month,P,meds:p.meds};drawChart();if (!showStudy) {draw(c0,p,0);draw(c1,p,m);}
  $('planSub').textContent=t('planSub')(P.nInd,P.every,p.meds);
  $('tl').innerHTML=[...Array(19).keys()].map(x=>`<div class="${P.ind.includes(x)?'ind':P.mnt.includes(x)?'mnt':''} ${P.chk.includes(x)?'ck':''}">${x}</div>`).join('');
  const pi=PK.indexOf(p.proto),open=[...document.querySelectorAll('#steps details')].map(d=>d.open);
@@ -442,6 +452,17 @@ $('resetSample').addEventListener('click',()=>{
  Object.entries({age:32,loss:'aga',stage:'N3V',dur:0,teDur:0,teSev:1,proto:'iprf',adh:2,meds:0,hc:'dark',month:9}).forEach(([id,v])=>$(id).value=v);
  render();
 });
+for (let month = 0; month <= 18; month += 3) {
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.value = month;
+ button.innerHTML = `<img src="assets/crown-${month}.webp" alt=""><span>${month}</span>`;
+ button.addEventListener('click', () => {
+   $('month').value = month;
+   render();
+ });
+ $('checkpoints').append(button);
+}
 $('wipe').addEventListener('input',e=>{
  $('reveal').style.setProperty('--split',e.target.value+'%');
 });
