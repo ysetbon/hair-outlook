@@ -1,346 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hair Outlook Advisor Case Page</title>
-<meta name="claude:search" content="A demo of an advisor back office for a hair treatment forecasting tool, built around one made-up case. The advisor picks a customer, sees the intake, a crown photo with quality checks, a dot map of hair coverage, a forecast graph with a range, and candidate simulation images that are measured and accepted or rejected, then approves and opens a customer presentation. Calm clinic look in white, steel blue-grey and teal with gold accents.">
+<meta name="claude:search" content="A demo of an advisor area for a hair treatment forecasting tool, in Hebrew with an English switch, built around made-up cases. The advisor picks a customer, sees a preview of what the customer will be shown, opens five checks behind it (intake, photo quality, hair map, forecast, image check), approves, and opens a full-screen customer presentation. A second tab links to a data analysis page. Calm clinic look in white, steel blue-grey and teal with gold accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@300;400;500&family=Noto+Sans+Hebrew:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Same voice as the customer demo: calm private clinic, thin type, steel blue-grey, teal ink, gold strokes.
-   LAYOUT: a working desk. Customer rail on the left, one case on the right as six numbered steps in pipeline order. */
+/* Same voice as the customer site: calm private clinic, thin type, steel blue-grey, teal ink, gold strokes, one squared corner.
+   LAYOUT: a working desk. Summary first, detail on demand, one clear next action. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f3f6f8,#0f191d);--card:light-dark(#fff,#15232a);--ink:light-dark(#274651,#dfeaee);--head:light-dark(#507588,#a9c3ce);
-  --pale:light-dark(#d9e3e8,#22343c);--mid:light-dark(#a1bac5,#3d5863);--line:light-dark(#8eadb9,#56747f);--teal:light-dark(#2e778c,#7cc4d6);
-  --gold:#e3a947;--goldink:light-dark(#8a5c06,#e3a947);--goldsoft:light-dark(#fbf1dc,#33290f);
-  --ok:light-dark(#1d7a4c,#63c796);--oksoft:light-dark(#e2f3ea,#13301f);--bad:light-dark(#a53f38,#ee9089);--badsoft:light-dark(#f9e6e4,#3a1b18);
+  --bg:light-dark(#f4f7f9,#0f191d);--card:light-dark(#fff,#15232a);--ink:light-dark(#274651,#dfeaee);--head:light-dark(#507588,#a9c3ce);
+  --pale:light-dark(#dde6ea,#22343c);--mid:light-dark(#a1bac5,#3d5863);--line:light-dark(#8eadb9,#56747f);--teal:light-dark(#2e778c,#7cc4d6);
+  --gold:#e3a947;--goldink:light-dark(#8a5c06,#e3a947);--goldsoft:light-dark(#fbf3e1,#2e2610);
+  --ok:light-dark(#1d7a4c,#63c796);--oksoft:light-dark(#e4f4eb,#13301f);--bad:light-dark(#a53f38,#ee9089);--badsoft:light-dark(#f9e8e6,#3a1b18);
   --hair:light-dark(#274651,#cfe0e7);--scalp:light-dark(#eef3f5,#1b2b32);
-  --band:light-dark(rgba(46,119,140,.14),rgba(124,196,214,.16));--band2:light-dark(rgba(46,119,140,.26),rgba(124,196,214,.3))}
+  --s1:light-dark(#0892b6,#35a3bf);--s2:light-dark(#c2860f,#c38a1e);
+  --band:light-dark(rgba(8,146,182,.13),rgba(53,163,191,.16));--band2:light-dark(rgba(8,146,182,.26),rgba(53,163,191,.32))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.55 'Noto Sans Hebrew',system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 'Noto Sans Hebrew',system-ui,sans-serif}
 h1,h2,h3{font-weight:300;line-height:1.2;text-wrap:balance;margin:0;color:var(--head)}
-p{margin:0}b,strong{font-weight:500}
+p{margin:0}b,strong{font-weight:500}a{color:var(--teal)}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
-.num{font-variant-numeric:tabular-nums}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
 .muted{color:var(--head)}.small{font-size:13px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;direction:ltr;unicode-bidi:isolate;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.top{background:var(--card);box-shadow:0 2px 14px rgba(20,40,50,.12);padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
-.brand{line-height:1}.brand b{display:block;font:300 22px Kodchasan,sans-serif;letter-spacing:.14em;color:var(--teal)}
+.top{background:var(--card);box-shadow:0 1px 0 var(--pale),0 2px 14px rgba(20,40,50,.08);padding:0 max(3vw,16px)}
+.top .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;min-height:64px}
+.brand{direction:ltr;line-height:1;padding:10px 0}.brand b{display:block;font:300 22px Kodchasan,sans-serif;letter-spacing:.14em;color:var(--teal)}
 .brand span{font:400 10px Kodchasan,sans-serif;letter-spacing:.28em;color:var(--goldink)}
-.who{font-size:13px;color:var(--head)}
-.notice{background:var(--goldsoft);color:var(--goldink);font-size:13px;font-weight:400;padding:8px max(3vw,16px);text-align:center}
+.tabs{display:flex;align-self:stretch;gap:4px;margin-inline-end:auto}
+.tabs a{display:flex;align-items:center;padding:0 14px;text-decoration:none;color:var(--head);font-weight:400;border-bottom:3px solid transparent;border-top:3px solid transparent;min-height:48px}
+.tabs a:hover{color:var(--teal)}
+.tabs a[aria-current=page]{color:var(--teal);border-bottom-color:var(--gold)}
+.tools{display:flex;gap:10px;align-items:center;padding:8px 0}
+.ghost,.lang{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:10px 0 10px 10px;background:none;font-size:13px;font-weight:400;text-decoration:none;color:var(--ink);cursor:pointer}
+.ghost:hover,.lang:hover{border-color:var(--teal);color:var(--teal)}
+.demo{max-width:1240px;margin:0 auto;padding:10px max(3vw,16px) 0;font-size:13px;color:var(--head)}
+.demo b{color:var(--goldink);font-weight:500}
 
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;padding:20px max(2vw,16px) 64px;align-items:start}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
-.rail{display:flex;flex-direction:column;gap:10px}
-@media(min-width:901px){.rail{position:sticky;top:16px}}
-.lbl{font:400 11px Kodchasan,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--head)}
-.cust{display:flex;flex-direction:column;gap:2px;text-align:start;background:var(--card);border:1px solid var(--pale);border-radius:12px 0 12px 12px;padding:10px 12px;cursor:pointer}
-.cust b{font:400 15px Kodchasan,sans-serif;letter-spacing:.06em;color:var(--teal)}
-.cust span{font-size:13px;color:var(--head)}
-.cust[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--gold)}
-.cust:hover{border-color:var(--line)}
-
-.work{display:flex;flex-direction:column;gap:16px}
-.card{background:var(--card);border:1px solid var(--pale);border-radius:16px 0 16px 16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
-.chead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
-.chead .n{font:400 13px Kodchasan,sans-serif;letter-spacing:.1em;color:var(--goldink)}
-.chead h2{font:300 20px Kodchasan,'Noto Sans Hebrew',sans-serif;margin-inline-end:auto}
+.lbl{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--head)}
+.card{background:var(--card);border:1px solid var(--pale);border-radius:18px 0 18px 18px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.card>h2{font:300 21px Kodchasan,'Noto Sans Hebrew',sans-serif}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:400;border-radius:8px 0 8px 8px;padding:2px 9px;white-space:nowrap;border:1px solid transparent}
 .chip.ok{color:var(--ok);background:var(--oksoft)}.chip.bad{color:var(--bad);background:var(--badsoft)}
-.chip.wait{color:var(--goldink);background:var(--goldsoft)}.chip.tag{color:var(--head);border-color:var(--pale)}
-.casehead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.casehead h1{font:300 26px Kodchasan,sans-serif;letter-spacing:.04em;color:var(--teal)}
-.casehead .meta{margin-inline-end:auto}
-.steps{display:flex;flex-wrap:wrap;gap:6px 8px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
-.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:14px}
-.kv dt{color:var(--head)}.kv dd{margin:0}
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
-.box{background:var(--bg);border-radius:10px 0 10px 10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:14px}
-.photo{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:520px){.photo{grid-template-columns:minmax(0,1fr)}}
-img{max-width:100%;display:block}
-.ph{border-radius:12px 0 12px 12px;overflow:hidden;aspect-ratio:1;background:var(--pale)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
-.checks li{display:flex;gap:8px;align-items:baseline}
-.checks .y{color:var(--ok);font-weight:500}.checks .x{color:var(--bad);font-weight:500}
-
-.monthbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--pale);border-radius:16px 0 16px 16px;padding:10px 16px}
-@media(min-width:901px){.monthbar{position:sticky;top:8px;z-index:3;box-shadow:0 4px 14px rgba(20,40,50,.08)}}
-.seg{display:flex;border:2px solid var(--line);border-radius:12px 0 12px 12px;overflow:hidden}
-.seg button{border:0;background:none;cursor:pointer;min-width:42px;min-height:36px;padding:0 10px;font-size:15px}
+.chip.wait{color:var(--goldink);background:var(--goldsoft)}.chip.tag{color:var(--head);border-color:var(--pale)}.chip.idle{color:var(--head);background:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);background:none;border-radius:12px 0 12px 12px;min-height:44px;padding:0 20px;cursor:pointer;font-weight:400;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--teal)}
+.btn.go{background:var(--teal);border-color:var(--teal);color:var(--card)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#274651;font-weight:500}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px 0 12px 12px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;cursor:pointer;min-width:42px;min-height:38px;padding:0 12px;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--head);color:var(--card);font-weight:400}
-
-.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
-.mapc{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
-.mapc svg{width:100%;max-width:230px;height:auto}
-.mapc .cap{font-size:13px;font-weight:400}
-.mapc .val{font:400 20px Kodchasan,sans-serif;color:var(--teal)}
-.hm .scalp{fill:var(--scalp)}.hm .dot{fill:var(--hair)}.hm .zr{fill:none;stroke:var(--gold);stroke-width:.5;stroke-dasharray:1.4 1.2}
-.hm .none{font:400 4px 'Noto Sans Hebrew',sans-serif;fill:var(--head)}
-
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:start;padding:7px 10px;border-bottom:1px solid var(--pale);vertical-align:top}
-th{font:400 11px Kodchasan,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--head);white-space:nowrap}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--pale);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--head);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:end;white-space:nowrap}
-
-.fore{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:820px){.fore{grid-template-columns:minmax(0,1fr)}}
-.fore>div{display:flex;flex-direction:column;gap:10px}
+img{max-width:100%;display:block}
+svg{direction:ltr}
 .cw{position:relative}
 .chart{display:block;width:100%;height:auto}
 .chart .grid{stroke:var(--pale);stroke-width:1}
 .chart .ax{font:400 11px 'Noto Sans Hebrew',sans-serif;fill:var(--head);font-variant-numeric:tabular-nums}
 .chart .b1{fill:var(--band)}.chart .b2{fill:var(--band2)}
-.chart .med{stroke:var(--teal);stroke-width:2;fill:none}
+.chart .med{stroke:var(--s1);stroke-width:2;fill:none;stroke-linejoin:round}
 .chart .sel{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
-.chart .pt{fill:var(--teal);stroke:var(--card);stroke-width:2}
-.chart .cand{fill:var(--gold);stroke:var(--card);stroke-width:2}
+.chart .pt{fill:var(--s1);stroke:var(--card);stroke-width:2}
+.chart .p2{fill:var(--s2);stroke:var(--card);stroke-width:2}
+.chart .l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round}
 .chart .hov{stroke:var(--mid);stroke-width:1}
 .chart .dl{font:400 12px 'Noto Sans Hebrew',sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:12.5px;line-height:1.4;padding:6px 9px;border-radius:8px 0 8px 8px;white-space:nowrap;transform:translate(-50%,-112%);display:none;font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--head)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
-.big{font:300 30px Kodchasan,sans-serif;color:var(--teal);line-height:1.1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:12.5px;line-height:1.45;padding:6px 10px;border-radius:8px 0 8px 8px;white-space:nowrap;transform:translate(-50%,-112%);display:none;z-index:4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--head)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.big{font:300 34px Kodchasan,'Noto Sans Hebrew',sans-serif;color:var(--teal);line-height:1.1}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 40px;font-size:12.5px;color:var(--head)}
 
-.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;max-width:1240px;margin:0 auto;padding:18px max(3vw,16px) 28px;align-items:start}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.rail{display:flex;flex-direction:column;gap:8px}
+@media(min-width:901px){.rail{position:sticky;top:16px}}
+@media(max-width:900px){.rail .list{flex-direction:row;overflow-x:auto;padding-bottom:4px}.rail .cust{min-width:190px}}
+.rail .list{display:flex;flex-direction:column;gap:8px}
+.cust{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--pale);border-radius:12px 0 12px 12px;padding:10px 12px;cursor:pointer}
+.cust i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.cust i.bad{background:var(--bad)}
+.cust b{font:400 15px Kodchasan,sans-serif;letter-spacing:.06em;color:var(--teal);direction:ltr;text-align:start;unicode-bidi:plaintext}
+.cust span{grid-column:2;font-size:13px;color:var(--head)}
+.cust[aria-pressed=true]{border-color:var(--teal);background:var(--bg);box-shadow:inset 0 0 0 1px var(--teal)}
+.cust:hover{border-color:var(--line)}
+.work{display:flex;flex-direction:column;gap:16px}
+
+.casehead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.casehead h1{font:300 28px Kodchasan,sans-serif;letter-spacing:.04em;color:var(--teal);direction:ltr}
+.casehead .meta{margin-inline-end:auto}
+.hero{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero>div{display:flex;flex-direction:column;gap:12px}
+.cmp{position:relative;aspect-ratio:1;border-radius:16px 0 16px 16px;overflow:hidden;background:var(--pale);width:100%}
+.cmp>img,.cmp .stack{position:absolute;inset:0;width:100%;height:100%}
+.cmp>img,.stack img{object-fit:cover}
+.stack{position:relative;aspect-ratio:1;border-radius:8px 0 8px 8px;overflow:hidden;background:var(--pale)}
+.cmp .stack{border-radius:0;aspect-ratio:auto}
+.stack img{position:absolute;inset:0;width:100%;height:100%}
+.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);pointer-events:none}
+.cmp .wm{position:absolute;inset:auto 0 9px 0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.3em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}
+.cmp .tg{position:absolute;top:9px;font-size:11.5px;font-weight:400;background:rgba(15,25,29,.72);color:#fff;padding:2px 9px;border-radius:6px 0 6px 6px;pointer-events:none}
+.cmp .tg.a{inset-inline-start:9px}.cmp .tg.b{inset-inline-end:9px}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:30px;margin:0}
+.empty{background:var(--goldsoft);color:var(--goldink);border-radius:14px 0 14px 14px;padding:16px 18px;font-weight:400;aspect-ratio:1;display:flex;align-items:center;text-align:center;justify-content:center}
+.field{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.plan{display:flex;flex-wrap:wrap;gap:8px}
+.plan span{background:var(--bg);border-radius:10px 0 10px 10px;padding:6px 12px;font-size:14px}
+.sum{display:flex;flex-wrap:wrap;gap:6px 8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;border-top:1px solid var(--pale);margin-top:2px}
+.actions .btn.gold{margin-inline-start:auto}
+
+.rows{display:flex;flex-direction:column;border:1px solid var(--pale);border-radius:14px 0 14px 14px;overflow:hidden}
+.rows details{border-bottom:1px solid var(--pale)}.rows details:last-child{border-bottom:0}
+.rows summary{display:grid;grid-template-columns:30px minmax(120px,220px) minmax(0,1fr) auto 16px;gap:4px 12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.rows summary::-webkit-details-marker{display:none}
+.rows summary:hover{background:var(--bg)}
+.rows summary .n{font:400 13px Kodchasan,sans-serif;color:var(--goldink);direction:ltr}
+.rows summary .nm{font-weight:500}
+.rows summary .res{color:var(--head);font-size:14px}
+.rows summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);justify-self:center;margin-top:-4px}
+.rows details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.rows details[open] summary{background:var(--bg)}
+@media(max-width:640px){.rows summary{grid-template-columns:30px minmax(0,1fr) auto 16px}.rows summary .res{grid-column:2/4;grid-row:2}}
+.body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.rowhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.rowhead h2{margin-inline-end:auto}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.box{background:var(--bg);border-radius:10px 0 10px 10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.photo{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:520px){.photo{grid-template-columns:minmax(0,1fr)}}
+.ph{border-radius:12px 0 12px 12px;overflow:hidden;aspect-ratio:1;background:var(--pale)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:14px;margin:0}
+.kv dt{color:var(--head)}.kv dd{margin:0}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.checks li{display:flex;gap:9px;align-items:baseline}
+.checks .y{color:var(--ok);font-weight:500}.checks .x{color:var(--bad);font-weight:500}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.mapc{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
+.mapc svg{width:100%;max-width:210px;height:auto}
+.mapc .cap{font-size:13px;font-weight:400}
+.mapc .val{font-size:19px;color:var(--teal)}
+.hm .scalp{fill:var(--scalp)}.hm .dot{fill:var(--hair)}.hm .zr{fill:none;stroke:var(--gold);stroke-width:.5;stroke-dasharray:1.4 1.2}
+.fore{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.fore{grid-template-columns:minmax(0,1fr)}}
+.fore>div{display:flex;flex-direction:column;gap:10px}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px}
 .cand{display:flex;flex-direction:column;gap:5px;background:var(--bg);border:2px solid transparent;border-radius:12px 0 12px 12px;padding:6px 6px 9px;font-size:13px}
 .cand.pick{border-color:var(--ok);background:var(--oksoft)}
-.cand .nm{font:400 13px Kodchasan,sans-serif;letter-spacing:.08em;color:var(--head)}
-.stack{position:relative;aspect-ratio:1;border-radius:8px 0 8px 8px;overflow:hidden;background:var(--pale)}
-.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cand .chip{align-self:flex-start}
-.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start}
-@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}}
-.sim>div{display:flex;flex-direction:column;gap:10px}
-.cmp{position:relative;aspect-ratio:1;border-radius:14px 0 14px 14px;overflow:hidden;background:var(--pale);width:100%;max-width:340px}
-.cmp>img,.cmp .stack{position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto}
-.cmp>img{object-fit:cover}
-.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);pointer-events:none}
-.cmp .wm{position:absolute;inset:auto 0 8px 0;text-align:center;font:500 12px Kodchasan,sans-serif;letter-spacing:.3em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
-.cmp .tg{position:absolute;top:8px;font-size:11px;font-weight:400;background:rgba(15,25,29,.7);color:#fff;padding:2px 8px;border-radius:6px 0 6px 6px;pointer-events:none}
-.cmp .tg.a{left:8px}.cmp .tg.b{right:8px}
-input[type=range]{width:100%;max-width:340px;accent-color:var(--gold);min-height:32px}
-.empty{background:var(--goldsoft);color:var(--goldink);border-radius:12px 0 12px 12px;padding:14px 16px;font-weight:400}
-
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{border:2px solid var(--line);background:none;border-radius:12px 0 12px 12px;min-height:42px;padding:0 18px;cursor:pointer;font-weight:400}
-.btn:hover{border-color:var(--teal)}
-.btn.go{background:var(--teal);border-color:var(--teal);color:var(--card)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-textarea{width:100%;min-height:64px;border:2px solid var(--pale);border-radius:12px 0 12px 12px;background:transparent;padding:8px 10px;resize:vertical}
+.cand .nm{font-weight:500;color:var(--head)}
+textarea{width:100%;min-height:60px;border:2px solid var(--pale);border-radius:12px 0 12px 12px;background:transparent;padding:8px 10px;resize:vertical}
 .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
-.log li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
-.log time{color:var(--head);font-variant-numeric:tabular-nums}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px}
+.log time{color:var(--head);font-variant-numeric:tabular-nums;direction:ltr}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.two>div{display:flex;flex-direction:column;gap:8px}
+.status{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--pale);border-radius:14px 0 14px 14px;overflow:hidden}
+.status li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--pale)}
+.status li:last-child{border-bottom:0}
+.status .n{font:400 13px Kodchasan,sans-serif;color:var(--goldink);direction:ltr}
+.next{background:var(--bg);border-inline-start:3px solid var(--gold);border-radius:0 0 12px 0;padding:12px 16px}
 
-dialog{border:0;border-radius:24px 0 24px 24px;padding:0;background:var(--card);color:var(--ink);width:min(680px,94vw);max-height:92vh}
-dialog::backdrop{background:rgba(10,20,24,.6)}
-.pres{padding:26px clamp(18px,4vw,36px) 30px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
-.pres h2{font:300 26px Kodchasan,sans-serif;color:var(--teal)}
-.pres h2::after{content:"";display:block;width:110px;height:16px;margin:8px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M2 14C26 2 80 -1 118 4 88 7 46 10 2 14Z' fill='%23e3a947'/%3E%3C/svg%3E") center/contain no-repeat}
-.pres .plan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pres .plan span{background:var(--bg);border-radius:10px 0 10px 10px;padding:6px 12px;font-size:14px}
+dialog{border:0;padding:0;margin:0;background:var(--card);color:var(--ink);width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
+dialog::backdrop{background:var(--card)}
+.pres{min-height:100%;display:flex;flex-direction:column}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);box-shadow:0 1px 0 var(--pale)}
+.pmain{flex:1;display:grid;grid-template-columns:minmax(0,440px) minmax(0,420px);gap:clamp(24px,5vw,64px);align-items:center;justify-content:center;padding:28px max(4vw,16px) 36px}
+@media(max-width:860px){.pmain{grid-template-columns:minmax(0,440px);align-content:start}}
+.pmain>div{display:flex;flex-direction:column;gap:14px}
+.ptitle{font:300 clamp(26px,3.4vw,36px) Kodchasan,'Noto Sans Hebrew',sans-serif;color:var(--head)}
+.ptitle::after{content:"";display:block;width:124px;height:18px;margin-top:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M2 14C26 2 80 -1 118 4 88 7 46 10 2 14Z' fill='%23e3a947'/%3E%3C/svg%3E") center/contain no-repeat}
+.pbig{font:300 clamp(52px,7vw,76px) Kodchasan,sans-serif;color:var(--teal);line-height:1}
+.psteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.psteps li{display:flex;gap:10px;align-items:baseline}
+.psteps li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);transform:translateY(-1px)}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><b>HAIR OUTLOOK</b><span>ADVISOR BACK OFFICE · DEMO</span></div>
-  <div class="who">Signed in as Demo Advisor · 8 Dec 2026</div>
-</header>
-<div class="notice">Demo with made-up cases. The photos are AI-generated illustrations from the demo set, not real customers.</div>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>HAIR OUTLOOK</b><span>ADVISOR AREA · DEMO</span></div>
+  <nav class="tabs" data-ta="navLabel">
+    <a data-link="cases" aria-current="page" data-t="navCases"></a>
+    <a data-link="data" data-t="navData"></a>
+  </nav>
+  <div class="tools"><a class="ghost" data-link="site" data-t="navSite"></a><button class="lang" id="lang" type="button">English</button></div>
+</div></header>
+<p class="demo" data-t="demo"></p>
 
 <div class="app">
-  <nav class="rail" aria-label="Customers">
-    <div class="lbl">Customers</div>
-    <button class="cust" data-case="a" aria-pressed="true"><b>C-0193</b><span>Ready to review</span></button>
-    <button class="cust" data-case="b" aria-pressed="false"><b>C-0188</b><span>Waiting for a new photo</span></button>
-    <button class="cust" data-case="c" aria-pressed="false"><b>C-0171</b><span>Outside the forecast scope</span></button>
-    <p class="small muted">Customers appear by clinic code. Names stay in the clinic's own system.</p>
-  </nav>
+  <aside class="rail">
+    <div class="lbl" data-t="customers"></div>
+    <div class="list">
+      <button class="cust" type="button" data-case="a" aria-pressed="true"><i></i><b>C-0193</b><span data-t="stA"></span></button>
+      <button class="cust" type="button" data-case="b" aria-pressed="false"><i class="bad"></i><b>C-0188</b><span data-t="stB"></span></button>
+      <button class="cust" type="button" data-case="c" aria-pressed="false"><i class="bad"></i><b>C-0171</b><span data-t="stC"></span></button>
+    </div>
+    <p class="small muted" data-t="railNote"></p>
+  </aside>
 
-  <!-- ================= Case A: the full made-up case ================= -->
+  <!-- ============ Case A ============ -->
   <main class="work" id="case-a">
-    <div class="card">
-      <div class="casehead">
-        <h1>C-0193</h1>
-        <div class="meta">Man, 38 · Pattern hair loss · Norwood 3 Vertex · thinning for 1 to 2 years</div>
-        <span class="chip wait" id="status">Waiting for your review</span>
-      </div>
-      <div class="steps" id="steps"></div>
-    </div>
-
-    <section class="card" aria-labelledby="h1a">
-      <div class="chead"><span class="n">01</span><h2 id="h1a">Intake</h2><span class="chip tag">Scripted</span></div>
-      <div class="boxes">
-        <div class="box"><span class="lbl">Advised</span><span><b>iPRF</b>, 3 sessions one month apart</span><span class="muted">Maintenance every 6 months. Checkpoints at months 4, 6 and 12.</span></div>
-        <div class="box"><span class="lbl">Customer chose</span><span><b>iPRF</b>, as advised</span><span class="muted">Home care: some days, not daily.</span></div>
-        <div class="box"><span class="lbl">Already taking</span><span><b>Minoxidil 5%</b> foam, daily, for 14 months</span><span class="muted">No finasteride. No supplements.</span></div>
-      </div>
-      <p class="small muted">Advised and taken are stored apart, because the forecast should learn from what was actually done. The placeholder model does not adjust for minoxidil yet.</p>
-    </section>
-
-    <section class="card" aria-labelledby="h2a">
-      <div class="chead"><span class="n">02</span><h2 id="h2a">Photo and quality gate</h2><span class="chip tag">Scripted</span><span class="chip ok">Passed</span></div>
-      <div class="photo">
-        <div class="ph"><img data-src="crown-0.webp" width="440" height="440" alt="Crown of a head seen from above, with a thinning patch at the vertex"></div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <dl class="kv"><dt>View</dt><dd>Crown, from above</dd><dt>Taken</dt><dd>2 Dec 2026, month 0</dd><dt>Other views</dt><dd>Top and front hairline not uploaded</dd></dl>
-          <ul class="checks">
-            <li><span class="y">Pass</span>View recognised as crown</li>
-            <li><span class="y">Pass</span>Sharp enough to see single strands</li>
-            <li><span class="y">Pass</span>Lighting even across the head</li>
-            <li><span class="y">Pass</span>Hair dry and not styled over the patch</li>
-            <li><span class="y">Pass</span>Head centred, ready to align to the template</li>
-          </ul>
-          <p class="small muted">The quality gate is not built yet, so these results are written by hand for the demo.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="monthbar">
-      <span class="lbl" id="mlab">Forecast month</span>
-      <div class="seg" id="months" role="group" aria-labelledby="mlab"></div>
-      <span class="small muted">Steps 03 to 06 follow this month.</span>
-    </div>
-
-    <section class="card" aria-labelledby="h3a">
-      <div class="chead"><span class="n">03</span><h2 id="h3a">Hair Map</h2><span class="chip tag">Measured from the images</span></div>
-      <p>Each dot is one cell of scalp. A bigger dot means more hair covers it. The gold ring separates the treated vertex zone from the outer ring, which is the customer's own reference.</p>
-      <div class="maps">
-        <div class="mapc"><svg class="hm" id="m-today" viewBox="12 9 73 79" role="img" aria-label="Hair map measured from today's photo"></svg><span class="cap">Today, measured from the photo</span><span class="val num" id="v-today"></span></div>
-        <div class="mapc"><svg class="hm" id="m-fore" viewBox="12 9 73 79" role="img" aria-label="Forecast hair map"></svg><span class="cap" id="c-fore"></span><span class="val num" id="v-fore"></span></div>
-        <div class="mapc"><svg class="hm" id="m-cand" viewBox="12 9 73 79" role="img" aria-label="Hair map measured from the chosen image"></svg><span class="cap" id="c-cand"></span><span class="val num" id="v-cand"></span></div>
-      </div>
-      <div class="tw"><table>
-        <thead><tr><th>Zone</th><th class="r">Today</th><th class="r" id="th-f">Forecast</th><th class="r">Check band</th><th class="r">Chosen image</th></tr></thead>
-        <tbody id="zt"></tbody>
-      </table></div>
-      <p class="small muted">Coverage is the share of the zone where hair hides the scalp, measured with the brightness method in <code>imaging/measure.py</code>. The method only suits dark hair on light skin and will be replaced.</p>
-    </section>
-
-    <section class="card" aria-labelledby="h4a">
-      <div class="chead"><span class="n">04</span><h2 id="h4a">Forecast</h2><span class="chip tag">Placeholder model</span></div>
-      <div class="fore">
+    <section class="card">
+      <div class="casehead"><h1>C-0193</h1><div class="meta" data-t="metaA"></div><span class="chip wait" id="status"></span></div>
+      <div class="hero">
         <div>
-          <div class="small muted">Change in hair count in the treated zone, compared with today (%)</div>
-          <div class="cw"><svg class="chart" id="chart" viewBox="0 0 560 270" role="img" aria-label="Forecast over 18 months with a range"></svg><div class="tip" id="tip"></div></div>
-          <div class="legend"><span><i style="background:var(--band)"></i>8 in 10 customers (P10 to P90)</span><span><i style="background:var(--band2)"></i>Check band (P25 to P75)</span><span><i style="background:var(--gold);border-radius:50%"></i>Chosen image, as measured</span></div>
-        </div>
-        <div>
-          <div><div class="big num" id="f-big"></div><div id="f-range" class="num"></div></div>
-          <dl class="kv"><dt>Chance of a visible response</dt><dd class="num" id="f-prob"></dd><dt>Model</dt><dd>baseline priors v0</dd></dl>
-          <div class="lbl">Similar cases · synthetic cohort</div>
-          <div class="tw"><table>
-            <thead><tr><th>Case</th><th>Profile</th><th class="r">Month 6</th></tr></thead>
-            <tbody>
-              <tr><td>S-041</td><td>M, 36, N3V, iPRF</td><td class="r num">+31%</td></tr>
-              <tr><td>S-112</td><td>M, 41, N3V, iPRF</td><td class="r num">+18%</td></tr>
-              <tr><td>S-077</td><td>M, 34, N3, iPRF</td><td class="r num">+38%</td></tr>
-              <tr><td>S-203</td><td>M, 39, N3V, iPRF</td><td class="r num">+9%</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
-      <p class="small muted">The curve uses the placeholder numbers in <code>estimator/baseline.py</code>, so the range is wide. Similar cases are invented until the clinic cohort exists.</p>
-    </section>
-
-    <section class="card" aria-labelledby="h5a">
-      <div class="chead"><span class="n">05</span><h2 id="h5a">Simulation and check</h2><span class="chip tag">Measured from the images</span><span class="chip" id="simchip"></span></div>
-      <div class="sim">
-        <div>
-          <p id="simtext"></p>
-          <div class="cands" id="cands"></div>
-          <p class="small muted">The six candidates stand in for image model output: AI-generated illustrations from the demo set, three of them blended. Each one is measured the same way as the photo. A candidate passes when the vertex zone lands inside the check band and the outer ring moves by less than 2 points.</p>
-        </div>
-        <div>
+          <div class="lbl" data-t="pvLabel"></div>
           <div class="cmp" id="cmp">
-            <img data-src="crown-0.webp" width="440" height="440" alt="Before photo">
-            <div class="stack" id="cmpTop"></div>
-            <div class="bar" id="cmpBar"></div>
-            <span class="tg a">Today</span><span class="tg b" id="cmpTag"></span>
-            <span class="wm">SIMULATION</span>
+            <img data-src="crown-0.webp" width="440" height="440" alt="">
+            <div class="stack" id="cmpTop"></div><div class="bar" id="cmpBar"></div>
+            <span class="tg a" data-t="today"></span><span class="tg b" id="cmpTag"></span><span class="wm" data-t="wm"></span>
           </div>
-          <label class="small muted" for="cmpR">Drag to compare today with the chosen image</label>
-          <input type="range" id="cmpR" min="0" max="100" value="50">
-          <div class="empty" id="noimg" hidden>No reliable image for this month. The customer sees the forecast graph and the plan, without a picture.</div>
+          <input type="range" id="cmpR" min="0" max="100" value="50" data-ta="cmpAria">
+          <div class="empty" id="noimg" hidden data-t="noimg"></div>
         </div>
-      </div>
-    </section>
-
-    <section class="card" aria-labelledby="h6a">
-      <div class="chead"><span class="n">06</span><h2 id="h6a">Your review</h2><span class="chip wait" id="revchip">Not decided</span></div>
-      <div class="two">
-        <div style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div class="field"><span class="lbl" id="mlab" data-t="monthLabel"></span><div class="seg" id="months" role="group" aria-labelledby="mlab"></div></div>
+          <div><div class="big" id="pvBig"></div><div id="pvRange"></div></div>
+          <div class="plan"><span data-t="plan1"></span><span data-t="plan2"></span><span data-t="plan3"></span></div>
+          <div><div class="lbl" data-t="sumLabel"></div><div class="sum" id="sum" style="margin-top:6px"></div></div>
           <p id="revtext"></p>
-          <label class="small muted" for="note">Note for the case file</label>
-          <textarea id="note" placeholder="For example: customer asked about the crown only"></textarea>
-          <div class="btns">
-            <button class="btn go" id="approve" type="button">Approve for the customer</button>
-            <button class="btn" id="reject" type="button">Reject</button>
-            <button class="btn" id="present" type="button" disabled>Present to customer</button>
+          <div class="actions">
+            <button class="btn go" id="approve" type="button"></button>
+            <button class="btn" id="reject" type="button" data-t="reject"></button>
+            <button class="btn gold" id="present" type="button" disabled data-t="present"></button>
           </div>
-          <p class="small muted" id="preshint">Presenting unlocks after you approve. The customer sees approved content only.</p>
+          <p class="small muted" id="preshint"></p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="lbl">Case log</div>
-          <ol class="log" id="log"></ol>
-        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="rowhead"><h2 data-t="checksTitle" style="font:300 21px Kodchasan,'Noto Sans Hebrew',sans-serif"></h2><button class="ghost" id="expand" type="button"></button></div>
+      <div class="rows" id="rows">
+        <details><summary><span class="n">01</span><span class="nm" data-t="r1"></span><span class="res" data-t="r1res"></span><span class="chip ok" data-t="ok"></span></summary>
+          <div class="body">
+            <div class="boxes">
+              <div class="box"><span class="lbl" data-t="advised"></span><span data-t="advised1"></span><span class="muted" data-t="advised2"></span></div>
+              <div class="box"><span class="lbl" data-t="chose"></span><span data-t="chose1"></span><span class="muted" data-t="chose2"></span></div>
+              <div class="box"><span class="lbl" data-t="taking"></span><span data-t="taking1"></span><span class="muted" data-t="taking2"></span></div>
+            </div>
+            <p class="small muted" data-t="r1note"></p>
+          </div></details>
+        <details><summary><span class="n">02</span><span class="nm" data-t="r2"></span><span class="res" data-t="r2res"></span><span class="chip ok" data-t="ok"></span></summary>
+          <div class="body">
+            <div class="photo">
+              <div class="ph"><img data-src="crown-0.webp" width="440" height="440" alt=""></div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <dl class="kv"><dt data-t="kView"></dt><dd data-t="vView"></dd><dt data-t="kTaken"></dt><dd data-t="vTaken"></dd><dt data-t="kOther"></dt><dd data-t="vOther"></dd></dl>
+                <ul class="checks">
+                  <li><span class="y" data-t="pass"></span><span data-t="q1"></span></li>
+                  <li><span class="y" data-t="pass"></span><span data-t="q2"></span></li>
+                  <li><span class="y" data-t="pass"></span><span data-t="q3"></span></li>
+                  <li><span class="y" data-t="pass"></span><span data-t="q4"></span></li>
+                  <li><span class="y" data-t="pass"></span><span data-t="q5"></span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small muted" data-t="r2note"></p>
+          </div></details>
+        <details><summary><span class="n">03</span><span class="nm" data-t="r3"></span><span class="res" id="r3res"></span><span class="chip ok" data-t="ok"></span></summary>
+          <div class="body">
+            <p data-t="mapIntro"></p>
+            <div class="maps">
+              <div class="mapc"><svg class="hm" id="m-today" viewBox="12 9 73 79" role="img" data-ta="mapA1"></svg><span class="cap" data-t="mapToday"></span><span class="val" id="v-today"></span></div>
+              <div class="mapc"><svg class="hm" id="m-fore" viewBox="12 9 73 79" role="img" data-ta="mapA2"></svg><span class="cap" id="c-fore"></span><span class="val" id="v-fore"></span></div>
+              <div class="mapc"><svg class="hm" id="m-cand" viewBox="12 9 73 79" role="img" data-ta="mapA3"></svg><span class="cap" id="c-cand"></span><span class="val" id="v-cand"></span></div>
+            </div>
+            <div class="tw"><table><thead><tr><th data-t="thZone"></th><th class="r" data-t="today"></th><th class="r" id="th-f"></th><th class="r" data-t="thBand"></th><th class="r" data-t="thPick"></th></tr></thead><tbody id="zt"></tbody></table></div>
+            <p class="small muted" data-t="r3note"></p>
+          </div></details>
+        <details><summary><span class="n">04</span><span class="nm" data-t="r4"></span><span class="res" id="r4res"></span><span class="chip ok" data-t="ok"></span></summary>
+          <div class="body">
+            <div class="fore">
+              <div>
+                <div class="small muted" data-t="chartTitle"></div>
+                <div class="cw"><svg class="chart" id="chart" viewBox="0 0 560 270" role="img" data-ta="chartAria"></svg><div class="tip" id="tip"></div></div>
+                <div class="small muted" style="text-align:center" data-t="xTitle"></div>
+                <div class="legend"><span><i style="background:var(--s1);height:3px;vertical-align:4px"></i><span data-t="lgMed"></span></span><span><i style="background:var(--band)"></i><span data-t="lgWide"></span></span><span><i style="background:var(--band2)"></i><span data-t="lgCheck"></span></span><span><i style="background:var(--s2);border-radius:50%"></i><span data-t="lgPick"></span></span></div>
+              </div>
+              <div>
+                <dl class="kv"><dt data-t="kProb"></dt><dd id="f-prob"></dd><dt data-t="kModel"></dt><dd data-t="vModel"></dd></dl>
+                <div class="lbl" data-t="similar"></div>
+                <div class="tw"><table><thead><tr><th data-t="thCase"></th><th data-t="thProfile"></th><th class="r" data-t="thM6"></th></tr></thead>
+                  <tbody><tr><td><span class="num">S-041</span></td><td data-t="sim1"></td><td class="r"><span class="num">+31%</span></td></tr>
+                  <tr><td><span class="num">S-112</span></td><td data-t="sim2"></td><td class="r"><span class="num">+18%</span></td></tr>
+                  <tr><td><span class="num">S-077</span></td><td data-t="sim3"></td><td class="r"><span class="num">+38%</span></td></tr>
+                  <tr><td><span class="num">S-203</span></td><td data-t="sim4"></td><td class="r"><span class="num">+9%</span></td></tr></tbody></table></div>
+              </div>
+            </div>
+            <p class="small muted" data-t="r4note"></p>
+          </div></details>
+        <details><summary><span class="n">05</span><span class="nm" data-t="r5"></span><span class="res" id="r5res"></span><span class="chip" id="r5chip"></span></summary>
+          <div class="body">
+            <p id="simtext"></p>
+            <div class="cands" id="cands"></div>
+            <p class="small muted" data-t="r5note"></p>
+          </div></details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-t="logTitle"></h2>
+      <div class="two">
+        <div><label class="lbl" for="note" data-t="noteLabel"></label><textarea id="note"></textarea><p class="small muted" data-t="noteHint"></p></div>
+        <div><ol class="log" id="log"></ol></div>
       </div>
     </section>
   </main>
 
-  <!-- ================= Case B: stopped at the quality gate ================= -->
+  <!-- ============ Case B ============ -->
   <main class="work" id="case-b" hidden>
-    <div class="card"><div class="casehead"><h1>C-0188</h1><div class="meta">Woman, 44 · Pattern hair loss · Ludwig 2 · thinning for 2 to 5 years</div><span class="chip bad">Stopped at step 02</span></div></div>
     <section class="card">
-      <div class="chead"><span class="n">02</span><h2>Photo and quality gate</h2><span class="chip tag">Scripted</span><span class="chip bad">Retake needed</span></div>
-      <ul class="checks">
-        <li><span class="y">Pass</span>View recognised as top of head</li>
-        <li><span class="y">Pass</span>Sharp enough to see single strands</li>
-        <li><span class="x">Fail</span>Hair is wet. Wet hair clumps and shows more scalp than there is.</li>
-        <li><span class="x">Fail</span>Strong light from one side. The part line is in shadow.</li>
+      <div class="casehead"><h1>C-0188</h1><div class="meta" data-t="metaB"></div><span class="chip bad" data-t="chipB"></span></div>
+      <div class="next"><b data-t="nextLabel"></b> <span data-t="nextB"></span></div>
+      <ul class="status">
+        <li><span class="n">01</span><span data-t="r1"></span><span class="chip ok" data-t="ok"></span></li>
+        <li><span class="n">02</span><span data-t="r2"></span><span class="chip bad" data-t="retake"></span></li>
+        <li><span class="n">03</span><span data-t="r3"></span><span class="chip idle" data-t="waiting"></span></li>
+        <li><span class="n">04</span><span data-t="r4"></span><span class="chip idle" data-t="waiting"></span></li>
+        <li><span class="n">05</span><span data-t="r5"></span><span class="chip idle" data-t="waiting"></span></li>
       </ul>
-      <p>Ask the customer to come back with dry, unstyled hair and retake the photo in the ring light. Nothing after this step runs until a photo passes, because a bad photo would give a wrong map and a wrong forecast.</p>
+    </section>
+    <section class="card">
+      <h2 data-t="r2"></h2>
+      <ul class="checks">
+        <li><span class="y" data-t="pass"></span><span data-t="b1"></span></li>
+        <li><span class="y" data-t="pass"></span><span data-t="q2"></span></li>
+        <li><span class="x" data-t="fail"></span><span data-t="b3"></span></li>
+        <li><span class="x" data-t="fail"></span><span data-t="b4"></span></li>
+      </ul>
+      <p data-t="bWhy"></p>
+      <p class="small muted" data-t="r2note"></p>
     </section>
   </main>
 
-  <!-- ================= Case C: outside scope ================= -->
+  <!-- ============ Case C ============ -->
   <main class="work" id="case-c" hidden>
-    <div class="card"><div class="casehead"><h1>C-0171</h1><div class="meta">Man, 57 · Pattern hair loss · Norwood 6 · thinning for more than 5 years</div><span class="chip bad">No forecast</span></div></div>
     <section class="card">
-      <div class="chead"><span class="n">04</span><h2>Forecast</h2><span class="chip bad">Outside scope</span></div>
-      <p>Advanced, long-standing loss is outside what the model may quote numbers for. No forecast and no simulation are produced.</p>
-      <p>Suggested next step: a physician consult. The Hair Map from today's photo is still saved, so any later visit can be compared with it.</p>
-      <p class="small muted">The same rule blocks patchy hair loss and acute shedding. It comes from <code>check_scope</code> in <code>estimator/baseline.py</code>.</p>
+      <div class="casehead"><h1>C-0171</h1><div class="meta" data-t="metaC"></div><span class="chip bad" data-t="chipC"></span></div>
+      <div class="next"><b data-t="nextLabel"></b> <span data-t="nextC"></span></div>
+      <ul class="status">
+        <li><span class="n">01</span><span data-t="r1"></span><span class="chip ok" data-t="ok"></span></li>
+        <li><span class="n">02</span><span data-t="r2"></span><span class="chip ok" data-t="ok"></span></li>
+        <li><span class="n">03</span><span data-t="r3"></span><span class="chip ok" data-t="saved"></span></li>
+        <li><span class="n">04</span><span data-t="r4"></span><span class="chip bad" data-t="noScope"></span></li>
+        <li><span class="n">05</span><span data-t="r5"></span><span class="chip idle" data-t="notMade"></span></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2 data-t="cTitle"></h2>
+      <p data-t="c1"></p><p data-t="c2"></p>
+      <p class="small muted" data-t="c3"></p>
     </section>
   </main>
 </div>
+<p class="foot" data-t="foot"></p>
 
 <dialog id="dlg" aria-labelledby="ptitle">
   <div class="pres">
-    <div class="brand"><b>HAIR OUTLOOK</b></div>
-    <h2 id="ptitle"></h2>
-    <div class="cmp" id="pcmp" style="max-width:300px">
-      <img data-src="crown-0.webp" width="440" height="440" alt="Today">
-      <div class="stack" id="pTop"></div>
-      <div class="bar" id="pBar"></div>
-      <span class="tg a">Today</span><span class="tg b" id="pTag"></span>
-      <span class="wm">SIMULATION</span>
+    <div class="pbar"><div class="brand"><b>HAIR OUTLOOK</b></div><button class="btn" id="pclose" type="button" data-t="pclose"></button></div>
+    <div class="pmain">
+      <div id="pimg">
+        <div class="cmp" id="pcmp">
+          <img data-src="crown-0.webp" width="440" height="440" alt="">
+          <div class="stack" id="pTop"></div><div class="bar" id="pBar"></div>
+          <span class="tg a" data-t="today"></span><span class="tg b" id="pTag"></span><span class="wm" data-t="wm"></span>
+        </div>
+        <input type="range" id="pR" min="0" max="100" value="50" data-ta="cmpAria">
+        <p class="small muted" data-t="pDrag" style="text-align:center"></p>
+      </div>
+      <div>
+        <h2 class="ptitle" id="ptitle"></h2>
+        <div><div class="pbig"><span class="num" id="pBig"></span></div><div style="font-size:18px" data-t="pWhat"></div></div>
+        <p id="pRange" style="font-size:17px"></p>
+        <div class="lbl" data-t="pPlan"></div>
+        <ul class="psteps"><li data-t="plan1"></li><li data-t="plan2"></li><li data-t="plan3"></li></ul>
+        <p class="small muted" data-t="pNote"></p>
+      </div>
     </div>
-    <input type="range" id="pR" min="0" max="100" value="50" aria-label="Drag to compare today with the simulation" style="max-width:300px">
-    <div><div class="big num" id="p-big"></div><div class="num" id="p-range"></div></div>
-    <div class="plan"><span>3 iPRF sessions, one month apart</span><span>Check-ups at months 4, 6 and 12</span><span>Maintenance every 6 months</span></div>
-    <p class="small muted">The picture is a simulation based on an estimate. It is not a promise, and results differ from person to person.</p>
-    <button class="btn" id="pclose" type="button">Close presentation</button>
   </div>
 </dialog>
 
@@ -348,156 +402,269 @@ dialog::backdrop{background:rgba(10,20,24,.6)}
 (function(){
 var ASSET="../demo/assets/";
 var D={"t":0.27,"cx":214,"cy":214,"rx":150,"ry":165,"zr":0.68,"step":17.0,"cells":[[39.66,14.48,0],[43.52,14.48,0],[47.39,14.48,0],[51.25,14.48,0],[55.11,14.48,0],[58.98,14.48,0],[33.86,17.83,0],[37.73,17.83,0],[41.59,17.83,0],[45.45,17.83,0],[49.32,17.83,0],[53.18,17.83,0],[57.05,17.83,0],[60.91,17.83,0],[64.77,17.83,0],[28.07,21.17,0],[31.93,21.17,0],[35.8,21.17,0],[39.66,21.17,0],[43.52,21.17,0],[47.39,21.17,0],[51.25,21.17,0],[55.11,21.17,0],[58.98,21.17,0],[62.84,21.17,0],[66.7,21.17,0],[26.14,24.52,0],[30.0,24.52,0],[33.86,24.52,0],[37.73,24.52,0],[41.59,24.52,1],[45.45,24.52,1],[49.32,24.52,1],[53.18,24.52,1],[57.05,24.52,0],[60.91,24.52,0],[64.77,24.52,0],[68.64,24.52,0],[72.5,24.52,0],[24.2,27.87,0],[28.07,27.87,0],[31.93,27.87,0],[35.8,27.87,1],[39.66,27.87,1],[43.52,27.87,1],[47.39,27.87,1],[51.25,27.87,1],[55.11,27.87,1],[58.98,27.87,1],[62.84,27.87,0],[66.7,27.87,0],[70.57,27.87,0],[74.43,27.87,0],[22.27,31.21,0],[26.14,31.21,0],[30.0,31.21,0],[33.86,31.21,1],[37.73,31.21,1],[41.59,31.21,1],[45.45,31.21,1],[49.32,31.21,1],[53.18,31.21,1],[57.05,31.21,1],[60.91,31.21,1],[64.77,31.21,1],[68.64,31.21,0],[72.5,31.21,0],[76.36,31.21,0],[20.34,34.56,0],[24.2,34.56,0],[28.07,34.56,0],[31.93,34.56,1],[35.8,34.56,1],[39.66,34.56,1],[43.52,34.56,1],[47.39,34.56,1],[51.25,34.56,1],[55.11,34.56,1],[58.98,34.56,1],[62.84,34.56,1],[66.7,34.56,1],[70.57,34.56,0],[74.43,34.56,0],[78.3,34.56,0],[18.41,37.9,0],[22.27,37.9,0],[26.14,37.9,0],[30.0,37.9,1],[33.86,37.9,1],[37.73,37.9,1],[41.59,37.9,1],[45.45,37.9,1],[49.32,37.9,1],[53.18,37.9,1],[57.05,37.9,1],[60.91,37.9,1],[64.77,37.9,1],[68.64,37.9,1],[72.5,37.9,0],[76.36,37.9,0],[20.34,41.25,0],[24.2,41.25,0],[28.07,41.25,1],[31.93,41.25,1],[35.8,41.25,1],[39.66,41.25,1],[43.52,41.25,1],[47.39,41.25,1],[51.25,41.25,1],[55.11,41.25,1],[58.98,41.25,1],[62.84,41.25,1],[66.7,41.25,1],[70.57,41.25,1],[74.43,41.25,0],[78.3,41.25,0],[18.41,44.6,0],[22.27,44.6,0],[26.14,44.6,1],[30.0,44.6,1],[33.86,44.6,1],[37.73,44.6,1],[41.59,44.6,1],[45.45,44.6,1],[49.32,44.6,1],[53.18,44.6,1],[57.05,44.6,1],[60.91,44.6,1],[64.77,44.6,1],[68.64,44.6,1],[72.5,44.6,0],[76.36,44.6,0],[80.23,44.6,0],[16.48,47.94,0],[20.34,47.94,0],[24.2,47.94,0],[28.07,47.94,1],[31.93,47.94,1],[35.8,47.94,1],[39.66,47.94,1],[43.52,47.94,1],[47.39,47.94,1],[51.25,47.94,1],[55.11,47.94,1],[58.98,47.94,1],[62.84,47.94,1],[66.7,47.94,1],[70.57,47.94,1],[74.43,47.94,0],[78.3,47.94,0],[18.41,51.29,0],[22.27,51.29,0],[26.14,51.29,1],[30.0,51.29,1],[33.86,51.29,1],[37.73,51.29,1],[41.59,51.29,1],[45.45,51.29,1],[49.32,51.29,1],[53.18,51.29,1],[57.05,51.29,1],[60.91,51.29,1],[64.77,51.29,1],[68.64,51.29,1],[72.5,51.29,0],[76.36,51.29,0],[80.23,51.29,0],[16.48,54.63,0],[20.34,54.63,0],[24.2,54.63,0],[28.07,54.63,1],[31.93,54.63,1],[35.8,54.63,1],[39.66,54.63,1],[43.52,54.63,1],[47.39,54.63,1],[51.25,54.63,1],[55.11,54.63,1],[58.98,54.63,1],[62.84,54.63,1],[66.7,54.63,1],[70.57,54.63,1],[74.43,54.63,0],[78.3,54.63,0],[18.41,57.98,0],[22.27,57.98,0],[26.14,57.98,0],[30.0,57.98,1],[33.86,57.98,1],[37.73,57.98,1],[41.59,57.98,1],[45.45,57.98,1],[49.32,57.98,1],[53.18,57.98,1],[57.05,57.98,1],[60.91,57.98,1],[64.77,57.98,1],[68.64,57.98,1],[72.5,57.98,0],[76.36,57.98,0],[80.23,57.98,0],[20.34,61.33,0],[24.2,61.33,0],[28.07,61.33,0],[31.93,61.33,1],[35.8,61.33,1],[39.66,61.33,1],[43.52,61.33,1],[47.39,61.33,1],[51.25,61.33,1],[55.11,61.33,1],[58.98,61.33,1],[62.84,61.33,1],[66.7,61.33,1],[70.57,61.33,0],[74.43,61.33,0],[78.3,61.33,0],[22.27,64.67,0],[26.14,64.67,0],[30.0,64.67,0],[33.86,64.67,1],[37.73,64.67,1],[41.59,64.67,1],[45.45,64.67,1],[49.32,64.67,1],[53.18,64.67,1],[57.05,64.67,1],[60.91,64.67,1],[64.77,64.67,1],[68.64,64.67,0],[72.5,64.67,0],[76.36,64.67,0],[24.2,68.02,0],[28.07,68.02,0],[31.93,68.02,0],[35.8,68.02,1],[39.66,68.02,1],[43.52,68.02,1],[47.39,68.02,1],[51.25,68.02,1],[55.11,68.02,1],[58.98,68.02,1],[62.84,68.02,1],[66.7,68.02,0],[70.57,68.02,0],[74.43,68.02,0],[26.14,71.36,0],[30.0,71.36,0],[33.86,71.36,0],[37.73,71.36,0],[41.59,71.36,1],[45.45,71.36,1],[49.32,71.36,1],[53.18,71.36,1],[57.05,71.36,1],[60.91,71.36,0],[64.77,71.36,0],[68.64,71.36,0],[72.5,71.36,0],[28.07,74.71,0],[31.93,74.71,0],[35.8,74.71,0],[39.66,74.71,0],[43.52,74.71,0],[47.39,74.71,0],[51.25,74.71,0],[55.11,74.71,0],[58.98,74.71,0],[62.84,74.71,0],[66.7,74.71,0],[70.57,74.71,0],[30.0,78.05,0],[33.86,78.05,0],[37.73,78.05,0],[41.59,78.05,0],[45.45,78.05,0],[49.32,78.05,0],[53.18,78.05,0],[57.05,78.05,0],[60.91,78.05,0],[64.77,78.05,0],[35.8,81.4,0],[39.66,81.4,0],[43.52,81.4,0],[47.39,81.4,0],[51.25,81.4,0],[55.11,81.4,0],[58.98,81.4,0]],"today":{"v":56.9,"r":98.9,"d":[0.99,0.96,0.89,0.95,0.99,1.0,0.93,0.99,1.0,0.94,0.84,0.87,0.97,0.99,0.98,0.99,1.0,0.98,1.0,0.94,0.96,0.83,0.76,0.95,0.97,0.97,1.0,1.0,1.0,1.0,1.0,0.99,0.99,0.93,0.92,0.97,0.99,1.0,0.99,1.0,1.0,1.0,0.99,0.96,0.9,0.78,0.84,0.63,0.82,0.91,0.98,0.97,0.99,1.0,1.0,1.0,1.0,0.78,0.53,0.23,0.2,0.22,0.29,0.37,0.77,0.99,0.99,1.0,1.0,1.0,1.0,1.0,0.81,0.2,0.02,0.01,0.01,0.06,0.07,0.39,0.94,0.99,0.99,1.0,0.99,1.0,1.0,1.0,0.98,0.48,0.02,0.0,0.0,0.0,0.02,0.16,0.66,0.98,0.96,0.99,1.0,1.0,1.0,1.0,0.92,0.34,0.01,0.0,0.0,0.0,0.0,0.07,0.76,0.99,1.0,1.0,1.0,1.0,1.0,0.98,0.79,0.57,0.1,0.0,0.0,0.0,0.0,0.0,0.19,0.82,0.98,1.0,1.0,0.96,1.0,1.0,1.0,0.85,0.27,0.09,0.0,0.0,0.0,0.0,0.0,0.04,0.6,0.92,1.0,1.0,1.0,1.0,1.0,1.0,0.87,0.31,0.01,0.0,0.0,0.0,0.0,0.06,0.54,0.96,1.0,1.0,1.0,0.8,1.0,1.0,1.0,0.99,0.77,0.21,0.0,0.0,0.0,0.0,0.06,0.49,0.95,0.99,1.0,1.0,0.95,1.0,1.0,1.0,0.99,0.84,0.38,0.09,0.12,0.08,0.21,0.68,0.96,0.99,1.0,1.0,0.99,0.99,1.0,1.0,1.0,1.0,0.97,0.76,0.6,0.55,0.64,0.91,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.98,0.96,0.91,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0]},"cands":[{"v":60.6,"r":99.0,"d":[1.0,0.98,0.88,0.96,0.99,1.0,0.95,0.99,1.0,0.94,0.8,0.88,0.98,1.0,0.99,0.99,1.0,0.97,1.0,0.92,0.95,0.84,0.79,0.96,0.98,0.97,1.0,1.0,1.0,1.0,1.0,0.98,1.0,0.96,0.94,0.98,0.99,1.0,1.0,1.0,1.0,1.0,0.99,0.98,0.94,0.89,0.93,0.73,0.94,0.97,0.98,0.98,0.99,1.0,1.0,1.0,1.0,0.85,0.61,0.34,0.39,0.31,0.5,0.73,0.92,0.99,0.99,1.0,1.0,1.0,1.0,1.0,0.82,0.27,0.04,0.02,0.03,0.15,0.17,0.63,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.97,0.51,0.03,0.0,0.0,0.03,0.05,0.24,0.72,0.99,1.0,1.0,1.0,1.0,1.0,0.98,0.91,0.43,0.01,0.0,0.0,0.0,0.02,0.1,0.8,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.8,0.56,0.1,0.0,0.0,0.0,0.0,0.0,0.27,0.91,1.0,1.0,1.0,0.96,1.0,1.0,1.0,0.87,0.27,0.09,0.0,0.01,0.05,0.06,0.0,0.06,0.68,0.98,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.42,0.02,0.01,0.02,0.02,0.0,0.11,0.67,0.98,1.0,1.0,1.0,0.81,1.0,1.0,1.0,1.0,0.91,0.37,0.01,0.0,0.0,0.0,0.09,0.62,1.0,1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,0.92,0.48,0.13,0.18,0.14,0.22,0.74,0.98,1.0,1.0,1.0,0.99,0.99,0.99,1.0,1.0,1.0,0.98,0.83,0.73,0.72,0.77,0.92,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"id":"A","base":0,"over":1,"alpha":0.5},{"v":66.6,"r":98.7,"d":[1.0,0.98,0.89,0.96,0.99,1.0,0.93,0.98,1.0,0.94,0.78,0.88,0.98,1.0,0.99,0.99,1.0,0.95,0.99,0.91,0.93,0.85,0.8,0.95,0.97,0.97,1.0,1.0,1.0,1.0,1.0,0.98,1.0,0.96,0.93,0.96,0.98,1.0,0.99,1.0,1.0,1.0,0.98,0.97,0.97,0.98,0.97,0.83,0.96,0.95,0.95,0.98,0.98,1.0,1.0,1.0,0.99,0.84,0.76,0.68,0.71,0.53,0.73,0.94,0.91,0.98,0.98,1.0,1.0,1.0,1.0,1.0,0.85,0.51,0.37,0.28,0.17,0.34,0.51,0.86,0.98,0.99,1.0,1.0,1.0,1.0,1.0,1.0,0.95,0.62,0.28,0.14,0.07,0.15,0.24,0.53,0.81,0.99,0.99,1.0,1.0,1.0,1.0,0.92,0.8,0.57,0.13,0.02,0.08,0.04,0.1,0.23,0.87,0.98,0.98,1.0,1.0,1.0,1.0,0.96,0.76,0.56,0.22,0.04,0.02,0.04,0.04,0.01,0.41,0.95,0.99,0.99,1.0,0.97,1.0,1.0,1.0,0.84,0.32,0.22,0.09,0.08,0.18,0.24,0.04,0.13,0.71,0.95,1.0,1.0,1.0,1.0,1.0,0.97,0.89,0.52,0.15,0.1,0.1,0.08,0.05,0.19,0.77,0.96,0.99,1.0,1.0,0.82,1.0,1.0,1.0,0.99,0.92,0.65,0.13,0.01,0.01,0.01,0.16,0.75,0.99,0.98,1.0,1.0,0.95,1.0,1.0,1.0,0.98,0.96,0.69,0.24,0.27,0.25,0.29,0.78,0.99,0.99,1.0,1.0,0.99,0.99,0.97,1.0,1.0,1.0,0.99,0.89,0.82,0.82,0.87,0.93,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"id":"B","base":1,"over":null,"alpha":0},{"v":70.4,"r":99.0,"d":[1.0,0.99,0.91,0.97,1.0,1.0,0.93,0.99,1.0,0.95,0.8,0.89,0.98,1.0,0.99,0.99,1.0,0.97,1.0,0.91,0.93,0.85,0.8,0.96,0.98,0.97,1.0,1.0,1.0,1.0,1.0,0.98,1.0,0.96,0.94,0.99,0.99,1.0,1.0,1.0,1.0,1.0,0.99,0.98,0.98,0.99,0.99,0.91,0.98,0.97,0.97,0.99,0.99,1.0,1.0,1.0,1.0,0.88,0.8,0.76,0.8,0.69,0.85,0.99,0.96,0.99,0.99,1.0,1.0,1.0,1.0,1.0,0.88,0.51,0.35,0.31,0.26,0.52,0.75,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.97,0.68,0.31,0.11,0.06,0.18,0.37,0.72,0.9,1.0,1.0,1.0,1.0,1.0,1.0,0.96,0.89,0.74,0.2,0.02,0.04,0.05,0.15,0.31,0.92,1.0,1.0,1.0,1.0,1.0,1.0,0.98,0.82,0.69,0.37,0.06,0.02,0.03,0.02,0.02,0.5,0.97,0.99,1.0,1.0,0.97,1.0,1.0,1.0,0.9,0.42,0.38,0.15,0.1,0.19,0.21,0.02,0.18,0.78,0.97,1.0,1.0,1.0,1.0,1.0,1.0,0.93,0.58,0.24,0.15,0.13,0.1,0.05,0.26,0.85,0.99,1.0,1.0,1.0,0.81,1.0,1.0,1.0,1.0,0.98,0.81,0.24,0.02,0.02,0.02,0.22,0.85,1.0,0.99,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.84,0.32,0.31,0.33,0.38,0.86,1.0,1.0,1.0,1.0,0.99,0.99,0.99,1.0,1.0,1.0,1.0,0.93,0.87,0.88,0.91,0.96,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"id":"C","base":1,"over":3,"alpha":0.3},{"v":75.5,"r":99.1,"d":[1.0,0.99,0.92,0.97,1.0,1.0,0.93,0.99,0.99,0.96,0.83,0.89,0.98,1.0,0.99,0.99,1.0,0.98,1.0,0.91,0.95,0.86,0.78,0.96,0.98,0.97,1.0,1.0,1.0,1.0,1.0,0.98,1.0,0.96,0.94,0.99,0.99,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.99,1.0,1.0,0.96,0.99,0.98,0.99,1.0,0.99,1.0,1.0,1.0,1.0,0.91,0.84,0.82,0.88,0.9,0.95,0.99,0.98,1.0,0.99,1.0,1.0,1.0,1.0,1.0,0.9,0.53,0.37,0.36,0.45,0.76,0.92,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.98,0.75,0.4,0.12,0.09,0.29,0.58,0.81,0.93,1.0,1.0,1.0,1.0,1.0,1.0,0.98,0.95,0.86,0.38,0.03,0.03,0.11,0.21,0.41,0.96,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.85,0.85,0.65,0.17,0.02,0.02,0.01,0.07,0.64,0.98,1.0,1.0,1.0,0.96,1.0,1.0,1.0,0.94,0.53,0.65,0.34,0.16,0.25,0.24,0.04,0.31,0.87,0.98,1.0,1.0,1.0,1.0,1.0,1.0,0.95,0.7,0.51,0.36,0.31,0.28,0.13,0.4,0.93,0.99,1.0,1.0,1.0,0.81,1.0,1.0,1.0,1.0,1.0,0.93,0.49,0.1,0.05,0.11,0.38,0.91,1.0,0.99,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.91,0.47,0.4,0.52,0.53,0.9,1.0,1.0,1.0,1.0,0.99,0.99,1.0,1.0,1.0,1.0,1.0,0.97,0.92,0.95,0.95,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"id":"D","base":1,"over":3,"alpha":0.6},{"v":82.8,"r":99.0,"d":[0.99,0.98,0.91,0.96,0.99,1.0,0.9,0.99,0.99,0.96,0.85,0.9,0.96,0.99,0.98,0.99,0.99,0.98,1.0,0.91,0.95,0.84,0.76,0.93,0.96,0.96,1.0,1.0,1.0,1.0,1.0,0.98,1.0,0.94,0.91,0.97,0.99,1.0,1.0,1.0,1.0,1.0,1.0,0.98,0.99,1.0,1.0,0.95,0.96,0.98,0.99,0.99,0.98,1.0,1.0,1.0,1.0,0.92,0.85,0.85,0.92,0.96,0.96,0.98,0.99,1.0,0.99,1.0,1.0,1.0,1.0,1.0,0.91,0.57,0.47,0.47,0.66,0.89,0.98,0.99,1.0,1.0,0.99,1.0,1.0,1.0,1.0,1.0,1.0,0.8,0.51,0.21,0.23,0.5,0.76,0.9,0.96,1.0,0.98,0.99,1.0,1.0,1.0,0.99,0.98,0.89,0.56,0.12,0.1,0.29,0.39,0.71,0.97,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.88,0.92,0.89,0.53,0.11,0.08,0.03,0.36,0.86,0.98,1.0,1.0,1.0,0.97,1.0,1.0,1.0,0.96,0.73,0.87,0.67,0.37,0.33,0.3,0.11,0.58,0.93,0.99,1.0,1.0,1.0,1.0,1.0,0.98,0.97,0.84,0.79,0.74,0.75,0.61,0.43,0.62,0.96,0.98,0.99,1.0,1.0,0.8,1.0,1.0,1.0,1.0,1.0,0.97,0.82,0.47,0.31,0.51,0.67,0.93,0.99,0.98,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.96,0.7,0.56,0.71,0.74,0.93,1.0,1.0,1.0,1.0,0.99,0.99,1.0,1.0,1.0,1.0,1.0,0.99,0.95,0.96,0.96,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"id":"E","base":3,"over":null,"alpha":0},{"v":95.3,"r":99.0,"d":[1.0,0.97,0.91,0.94,0.99,1.0,0.92,0.98,0.99,0.94,0.82,0.88,0.99,1.0,0.99,0.99,1.0,0.95,1.0,0.92,0.92,0.85,0.85,0.98,0.98,0.98,1.0,1.0,1.0,1.0,1.0,0.98,0.98,0.95,0.98,0.98,1.0,1.0,0.99,1.0,1.0,1.0,1.0,0.98,1.0,1.0,1.0,0.99,0.98,0.99,1.0,0.97,0.98,1.0,1.0,1.0,1.0,0.97,0.99,1.0,0.98,0.98,0.95,0.97,0.99,1.0,0.98,1.0,1.0,1.0,1.0,1.0,0.98,0.97,1.0,0.96,0.96,0.96,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.96,0.98,0.96,0.93,0.96,0.98,0.99,0.99,1.0,0.99,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.9,0.79,0.81,0.71,0.87,0.98,1.0,1.0,1.0,0.99,1.0,1.0,1.0,1.0,0.97,0.95,0.92,0.74,0.6,0.5,0.38,0.93,0.99,0.99,1.0,1.0,0.99,0.96,1.0,1.0,1.0,1.0,0.92,0.91,0.73,0.61,0.75,0.71,0.73,0.98,0.98,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.97,0.96,0.87,0.91,0.95,0.95,0.98,1.0,1.0,0.99,1.0,1.0,0.8,1.0,1.0,1.0,1.0,1.0,0.99,0.98,0.89,0.86,0.95,0.91,1.0,1.0,0.98,0.99,1.0,0.95,1.0,1.0,1.0,1.0,1.0,0.99,0.89,0.89,0.97,0.94,0.99,1.0,1.0,1.0,1.0,0.99,0.99,0.98,1.0,1.0,1.0,1.0,0.99,0.98,0.99,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"id":"F","base":6,"over":null,"alpha":0}]};
+var T={he:{
+ title:"Hair Outlook · אזור יועצים",navLabel:"ניווט באזור היועצים",navCases:"תיקי לקוחות",navData:"ניתוח נתונים",navSite:"לאתר הלקוחות",
+ demo:"<b>הדגמה.</b> המקרים בדויים, והתמונות הן איורים שנוצרו ב-AI ואינן של לקוחות אמיתיים.",
+ customers:"לקוחות",stA:"ממתין לאישורך",stB:"נדרש צילום חדש",stC:"מחוץ לתחום התחזית",
+ railNote:"הלקוחות מופיעים לפי קוד המרפאה. השמות נשארים במערכת המרפאה.",
+ metaA:"גבר, 38 · התקרחות דפוסית · נורווד 3V · הידלדלות של שנה עד שנתיים",
+ metaB:"אישה, 44 · התקרחות דפוסית · לודוויג 2 · הידלדלות של 2 עד 5 שנים",
+ metaC:"גבר, 57 · התקרחות דפוסית · נורווד 6 · הידלדלות של יותר מ-5 שנים",
+ pvLabel:"מה הלקוח יראה",today:"היום",wm:"הדמיה",month:function(m){return"חודש "+m;},cmpAria:"גרירה להשוואה בין היום להדמיה",
+ noimg:"אין תמונה אמינה לחודש הזה. הלקוח יראה את התחזית ואת תוכנית הטיפול, בלי תמונה.",
+ monthLabel:"חודש להצגה",pvBig:function(g,m){return N(g)+" בחודש "+m;},pvRange:function(a,b){return"כמות השיער באזור המטופל. טווח צפוי: "+N(a)+" עד "+N(b);},
+ plan1:"3 טיפולי iPRF בהפרש של חודש",plan2:"ביקורות בחודשים 4, 6 ו-12",plan3:"טיפול תחזוקה כל 6 חודשים",
+ sumLabel:"בדיקות מאחורי התצוגה",s1:"פרטים",s2:"צילום",s3:"מפת שיער",s4:"תחזית",s5ok:"תמונה",s5no:"אין תמונה",
+ revImg:function(m,id,c,g){return"האישור חל על התחזית לחודש "+m+" יחד עם תמונה "+id+", שנמדדה "+N(c)+" מול צפי של "+N(g)+".";},
+ revNo:function(m){return"אף תמונה לא עברה את הבדיקה לחודש "+m+". אפשר לאשר את התחזית בלבד.";},
+ approve:"אישור להצגה",approveNo:"אישור התחזית בלבד",reject:"דחייה",present:"הצגה ללקוח",
+ hint0:"ההצגה נפתחת רק אחרי אישור. הלקוח רואה תוכן מאושר בלבד.",hint1:function(m,img){return"הלקוח יראה את חודש "+m+(img?" עם התמונה שנבחרה.":" בלי תמונה.");},hintR:"התוכן נדחה ולא יוצג ללקוח. אפשר לבחור חודש אחר.",
+ stWait:"ממתין לאישורך",stOk:"אושר, מוכן להצגה",stNo:"נדחה, לא יוצג ללקוח",
+ checksTitle:"הבדיקות מאחורי התצוגה",expand:"פתיחת הכול",collapse:"סגירת הכול",ok:"תקין",pass:"עבר",fail:"נכשל",
+ r1:"פרטי הלקוח וההמלצה",r1res:"iPRF, 3 טיפולים · נוטל מינוקסידיל",r2:"צילום ובקרת איכות",r2res:"צילום קודקוד · 5 מתוך 5 בדיקות עברו",
+ r3:"מפת שיער",r3res:function(v){return"כיסוי בקודקוד היום: "+N(v);},r4:"תחזית",r4res:function(g,m,a,b){return N(g)+" בחודש "+m+" · טווח "+N(a)+" עד "+N(b);},
+ r5:"הדמיה ובדיקה",r5ok:function(id,n){return"תמונה "+id+" נבחרה · "+n+" מתוך 6 עברו";},r5no:"אף תמונה לא עברה את הבדיקה",r5chipOk:"נבחרה תמונה",r5chipNo:"אין תמונה",
+ advised:"הומלץ",advised1:"<b>iPRF</b>, 3 טיפולים בהפרש של חודש",advised2:"תחזוקה כל 6 חודשים. ביקורות בחודשים 4, 6 ו-12.",
+ chose:"הלקוח בחר",chose1:"<b>iPRF</b>, לפי ההמלצה",chose2:"טיפול ביתי: בחלק מהימים, לא כל יום.",
+ taking:"נוטל כיום",taking1:"<b>מינוקסידיל 5%</b> קצף, כל יום, 14 חודשים",taking2:"ללא פינסטריד. ללא תוספים.",
+ r1note:"ההמלצה ומה שבוצע בפועל נשמרים בנפרד, כי התחזית צריכה ללמוד ממה שנעשה באמת. המודל הזמני עדיין לא מתחשב במינוקסידיל.",
+ kView:"זווית",vView:"קודקוד, מלמעלה",kTaken:"צולם",vTaken:"2 בדצמבר 2026, חודש 0",kOther:"זוויות נוספות",vOther:"צילום עליון וקו שיער קדמי לא הועלו",
+ q1:"הזווית זוהתה כקודקוד",q2:"חד מספיק כדי לראות שערות בודדות",q3:"תאורה אחידה על כל הראש",q4:"שיער יבש, לא מסורק מעל האזור הדליל",q5:"הראש במרכז, מוכן ליישור לתבנית",
+ r2note:"בקרת האיכות עדיין לא נבנתה. התוצאות כאן נכתבו ידנית לצורך ההדגמה.",
+ mapIntro:"כל נקודה היא תא אחד בקרקפת. נקודה גדולה יותר פירושה שיותר שיער מכסה את התא. הטבעת הזהובה מפרידה בין אזור הקודקוד המטופל לבין הטבעת החיצונית, שמשמשת ייחוס של הלקוח עצמו.",
+ mapA1:"מפת שיער שנמדדה מהצילום של היום",mapA2:"מפת השיער הצפויה",mapA3:"מפת שיער שנמדדה מהתמונה שנבחרה",
+ mapToday:"היום, נמדד מהצילום",mapFore:function(m){return"חודש "+m+", לפי התחזית";},mapCand:function(id){return"תמונה "+id+", נמדדה מהתמונה";},mapNone:"לא נבחרה תמונה",vertex:function(v){return"קודקוד "+N(v);},none:"אין",
+ thZone:"אזור",thFore:function(m){return"תחזית, חודש "+m;},thBand:"טווח הבדיקה",thPick:"התמונה שנבחרה",zV:"קודקוד, אזור מטופל",zR:"טבעת חיצונית, ייחוס",within2:"עד 2 נקודות",to:" עד ",
+ r3note:"הכיסוי הוא החלק מהאזור שבו השיער מסתיר את הקרקפת. הוא נמדד מהתמונות בשיטת הבהירות שב-<code>imaging/measure.py</code>. השיטה מתאימה רק לשיער כהה על עור בהיר ותוחלף.",
+ chartTitle:"שינוי בכמות השיער באזור המטופל לעומת היום (%)",chartAria:"תחזית ל-18 חודשים עם טווח",xTitle:"חודשים מהטיפול הראשון",
+ lgMed:"צפי",lgWide:"8 מכל 10 לקוחות",lgCheck:"טווח הבדיקה",lgPick:"התמונה שנבחרה, כפי שנמדדה",
+ tipM:function(m,g,a,b){return"חודש "+m+"<br>צפי "+N(g)+"<br>טווח "+N(a)+" עד "+N(b);},
+ kProb:"סיכוי לתגובה נראית לעין",kModel:"מודל",vModel:"מספרי בסיס זמניים, גרסה 0",similar:"מקרים דומים · נתונים סינתטיים",thCase:"מקרה",thProfile:"פרופיל",thM6:"חודש 6",
+ sim1:"גבר, 36, נורווד 3V, iPRF",sim2:"גבר, 41, נורווד 3V, iPRF",sim3:"גבר, 34, נורווד 3, iPRF",sim4:"גבר, 39, נורווד 3V, iPRF",
+ r4note:"העקומה מבוססת על המספרים הזמניים שב-<code>estimator/baseline.py</code>, ולכן הטווח רחב. המקרים הדומים בדויים עד שיהיה מאגר של המרפאה.",
+ simOk:function(m,tg,lo,hi,id,rej){return"יעד לחודש "+m+": כיסוי של "+N(tg)+" בקודקוד, טווח בדיקה "+N(lo)+" עד "+N(hi)+". תמונה <b>"+id+"</b> הקרובה ביותר ליעד ונבחרה. "+rej+" תמונות נדחו.";},
+ simNo:function(m,tg,lo,hi){return"יעד לחודש "+m+": כיסוי של "+N(tg)+" בקודקוד, טווח בדיקה "+N(lo)+" עד "+N(hi)+". הטווח צר בשלב מוקדם כל כך, ואף תמונה לא נכנסה אליו.";},
+ cand:function(id){return"תמונה "+id;},candV:function(v,c){return"קודקוד "+N(v)+" · "+N(c);},picked:"נבחרה",passed:"עברה",rejected:"נדחתה",
+ whyMore:"יותר שיער מהתחזית",whyLess:"פחות שינוי מהתחזית",whyOut:"שינוי מחוץ לאזור המטופל",
+ r5note:"שש התמונות ממלאות את מקום הפלט של מודל התמונות: איורים שנוצרו ב-AI מתוך סדרת ההדגמה, שלושה מהם מיזוג של שני איורים. כל תמונה נמדדת באותה שיטה כמו הצילום. תמונה עוברת כשהכיסוי בקודקוד נופל בתוך טווח הבדיקה (P25 עד P75) והטבעת החיצונית זזה בפחות מ-2 נקודות.",
+ logTitle:"יומן התיק",noteLabel:"הערה לתיק",noteHint:"ההערה נשמרת ביומן יחד עם האישור או הדחייה.",
+ lg1:"צילום הקודקוד הועלה ועבר את בקרת האיכות",lg2:function(v,r){return"מפת השיער נמדדה: קודקוד "+N(v)+", טבעת חיצונית "+N(r);},lg3:"התחזית חושבה במודל הזמני",lg4:"6 תמונות נוצרו ונמדדו",
+ lgApprove:function(m,id){return"חודש "+m+" אושר"+(id?" עם תמונה "+id:", תחזית בלבד")+" על ידי יועץ ההדגמה";},lgReject:function(m){return"חודש "+m+" נדחה על ידי יועץ ההדגמה";},lgPresent:function(m){return"חודש "+m+" הוצג ללקוח";},lgNote:"הערה: ",
+ nextLabel:"הצעד הבא:",chipB:"נעצר בבקרת האיכות",nextB:"לבקש מהלקוחה להגיע עם שיער יבש ולא מעוצב, ולצלם שוב מול תאורת הטבעת.",retake:"נדרש צילום חדש",waiting:"ממתין",
+ b1:"הזווית זוהתה כצילום עליון",b3:"השיער רטוב. שיער רטוב נדבק לקבוצות וחושף יותר קרקפת ממה שיש באמת.",b4:"אור חזק מצד אחד. קו השביל נמצא בצל.",
+ bWhy:"שום שלב אחרי הצילום לא רץ עד שצילום עובר, כי צילום גרוע נותן מפה שגויה ותחזית שגויה.",
+ chipC:"אין תחזית",nextC:"להפנות לייעוץ רופא על אפשרויות אחרות.",saved:"נשמרה",noScope:"מחוץ לתחום",notMade:"לא הופקה",
+ cTitle:"למה אין תחזית",c1:"התקרחות מתקדמת וממושכת נמצאת מחוץ לתחום שבו המודל רשאי לנקוב במספרים. לא מופקות תחזית או הדמיה.",
+ c2:"מפת השיער מהצילום של היום נשמרת בכל זאת, כדי שאפשר יהיה להשוות אליה בכל ביקור עתידי.",
+ c3:"אותו כלל חוסם גם קרחות עגולות ונשירה חריפה. מקורו ב-<code>check_scope</code> שב-<code>estimator/baseline.py</code>.",
+ foot:"בדף הזה נמדדו באמת מפת השיער ובדיקת התמונות. התחזית מבוססת על מספרים זמניים, ובקרת האיכות והמקרים הדומים בדויים.",
+ pclose:"סיום ההצגה",pDrag:"גררו כדי להשוות בין היום להדמיה",ptitle:function(m){return"התחזית שלכם לחודש "+m;},pWhat:"בכמות השיער באזור המטופל",
+ pRange:function(a,b){return"רוב האנשים עם פרופיל דומה נמצאים בין "+N(a)+" לבין "+N(b)+".";},pPlan:"התוכנית שלכם",
+ pNote:"התמונה היא הדמיה המבוססת על הערכה. היא אינה הבטחה, והתוצאות משתנות מאדם לאדם."
+},en:{
+ title:"Hair Outlook · Advisor area",navLabel:"Advisor area navigation",navCases:"Customer files",navData:"Data analysis",navSite:"Customer site",
+ demo:"<b>Demo.</b> The cases are made up, and the photos are AI-generated illustrations, not real customers.",
+ customers:"Customers",stA:"Waiting for your approval",stB:"New photo needed",stC:"Outside the forecast scope",
+ railNote:"Customers appear by clinic code. Names stay in the clinic's own system.",
+ metaA:"Man, 38 · Pattern hair loss · Norwood 3V · thinning for 1 to 2 years",
+ metaB:"Woman, 44 · Pattern hair loss · Ludwig 2 · thinning for 2 to 5 years",
+ metaC:"Man, 57 · Pattern hair loss · Norwood 6 · thinning for more than 5 years",
+ pvLabel:"What the customer will see",today:"Today",wm:"SIMULATION",month:function(m){return"Month "+m;},cmpAria:"Drag to compare today with the simulation",
+ noimg:"No reliable image for this month. The customer sees the forecast and the treatment plan, without a picture.",
+ monthLabel:"Month to present",pvBig:function(g,m){return N(g)+" at month "+m;},pvRange:function(a,b){return"Hair count in the treated zone. Expected range: "+N(a)+" to "+N(b);},
+ plan1:"3 iPRF sessions, one month apart",plan2:"Check-ups at months 4, 6 and 12",plan3:"Maintenance session every 6 months",
+ sumLabel:"Checks behind this view",s1:"Details",s2:"Photo",s3:"Hair map",s4:"Forecast",s5ok:"Image",s5no:"No image",
+ revImg:function(m,id,c,g){return"Approval covers the forecast for month "+m+" together with image "+id+", which measures "+N(c)+" against an expected "+N(g)+".";},
+ revNo:function(m){return"No image passed the check for month "+m+". You can approve the forecast on its own.";},
+ approve:"Approve for presentation",approveNo:"Approve forecast only",reject:"Reject",present:"Present to customer",
+ hint0:"Presenting unlocks after approval. The customer sees approved content only.",hint1:function(m,img){return"The customer will see month "+m+(img?" with the chosen image.":" without a picture.");},hintR:"Rejected and will not be shown to the customer. You can pick another month.",
+ stWait:"Waiting for your approval",stOk:"Approved, ready to present",stNo:"Rejected, not shown to the customer",
+ checksTitle:"The checks behind this view",expand:"Open all",collapse:"Close all",ok:"OK",pass:"Pass",fail:"Fail",
+ r1:"Customer details and advice",r1res:"iPRF, 3 sessions · takes minoxidil",r2:"Photo and quality check",r2res:"Crown photo · 5 of 5 checks passed",
+ r3:"Hair map",r3res:function(v){return"Vertex coverage today: "+N(v);},r4:"Forecast",r4res:function(g,m,a,b){return N(g)+" at month "+m+" · range "+N(a)+" to "+N(b);},
+ r5:"Simulation and check",r5ok:function(id,n){return"Image "+id+" chosen · "+n+" of 6 passed";},r5no:"No image passed the check",r5chipOk:"Image chosen",r5chipNo:"No image",
+ advised:"Advised",advised1:"<b>iPRF</b>, 3 sessions one month apart",advised2:"Maintenance every 6 months. Check-ups at months 4, 6 and 12.",
+ chose:"Customer chose",chose1:"<b>iPRF</b>, as advised",chose2:"Home care: some days, not daily.",
+ taking:"Already taking",taking1:"<b>Minoxidil 5%</b> foam, daily, for 14 months",taking2:"No finasteride. No supplements.",
+ r1note:"The advice and what was actually done are stored apart, because the forecast should learn from what really happened. The placeholder model does not adjust for minoxidil yet.",
+ kView:"View",vView:"Crown, from above",kTaken:"Taken",vTaken:"2 Dec 2026, month 0",kOther:"Other views",vOther:"Top and front hairline not uploaded",
+ q1:"View recognised as crown",q2:"Sharp enough to see single strands",q3:"Lighting even across the head",q4:"Hair dry and not styled over the thin area",q5:"Head centred, ready to align to the template",
+ r2note:"The quality check is not built yet. These results were written by hand for the demo.",
+ mapIntro:"Each dot is one cell of scalp. A bigger dot means more hair covers that cell. The gold ring separates the treated vertex zone from the outer ring, which is the customer's own reference.",
+ mapA1:"Hair map measured from today's photo",mapA2:"Forecast hair map",mapA3:"Hair map measured from the chosen image",
+ mapToday:"Today, measured from the photo",mapFore:function(m){return"Month "+m+", by the forecast";},mapCand:function(id){return"Image "+id+", measured from the image";},mapNone:"No image chosen",vertex:function(v){return"Vertex "+N(v);},none:"None",
+ thZone:"Zone",thFore:function(m){return"Forecast, month "+m;},thBand:"Check band",thPick:"Chosen image",zV:"Vertex, treated zone",zR:"Outer ring, reference",within2:"within 2 points",to:" to ",
+ r3note:"Coverage is the share of the zone where hair hides the scalp. It is measured from the images with the brightness method in <code>imaging/measure.py</code>. The method only suits dark hair on light skin and will be replaced.",
+ chartTitle:"Change in hair count in the treated zone, compared with today (%)",chartAria:"Forecast over 18 months with a range",xTitle:"Months since the first session",
+ lgMed:"Expected",lgWide:"8 in 10 customers",lgCheck:"Check band",lgPick:"Chosen image, as measured",
+ tipM:function(m,g,a,b){return"Month "+m+"<br>Expected "+N(g)+"<br>Range "+N(a)+" to "+N(b);},
+ kProb:"Chance of a visible response",kModel:"Model",vModel:"Placeholder baseline numbers, version 0",similar:"Similar cases · synthetic data",thCase:"Case",thProfile:"Profile",thM6:"Month 6",
+ sim1:"Man, 36, Norwood 3V, iPRF",sim2:"Man, 41, Norwood 3V, iPRF",sim3:"Man, 34, Norwood 3, iPRF",sim4:"Man, 39, Norwood 3V, iPRF",
+ r4note:"The curve uses the placeholder numbers in <code>estimator/baseline.py</code>, so the range is wide. The similar cases are invented until the clinic has its own cohort.",
+ simOk:function(m,tg,lo,hi,id,rej){return"Target for month "+m+": vertex coverage "+N(tg)+", check band "+N(lo)+" to "+N(hi)+". Image <b>"+id+"</b> is closest to the target and was chosen. "+rej+" images were rejected.";},
+ simNo:function(m,tg,lo,hi){return"Target for month "+m+": vertex coverage "+N(tg)+", check band "+N(lo)+" to "+N(hi)+". The band is narrow this early and no image landed inside it.";},
+ cand:function(id){return"Image "+id;},candV:function(v,c){return"Vertex "+N(v)+" · "+N(c);},picked:"Chosen",passed:"Passed",rejected:"Rejected",
+ whyMore:"More hair than the forecast",whyLess:"Less change than the forecast",whyOut:"Changed outside the treated zone",
+ r5note:"The six images stand in for image model output: AI-generated illustrations from the demo series, three of them a blend of two illustrations. Each one is measured the same way as the photo. An image passes when vertex coverage lands inside the check band (P25 to P75) and the outer ring moves by less than 2 points.",
+ logTitle:"Case log",noteLabel:"Note for the case file",noteHint:"The note is saved in the log together with the approval or rejection.",
+ lg1:"Crown photo uploaded and passed the quality check",lg2:function(v,r){return"Hair map measured: vertex "+N(v)+", outer ring "+N(r);},lg3:"Forecast computed with the placeholder model",lg4:"6 images generated and measured",
+ lgApprove:function(m,id){return"Month "+m+" approved"+(id?" with image "+id:", forecast only")+" by Demo Advisor";},lgReject:function(m){return"Month "+m+" rejected by Demo Advisor";},lgPresent:function(m){return"Month "+m+" presented to the customer";},lgNote:"Note: ",
+ nextLabel:"Next step:",chipB:"Stopped at the quality check",nextB:"Ask the customer to come back with dry, unstyled hair and retake the photo in the ring light.",retake:"New photo needed",waiting:"Waiting",
+ b1:"View recognised as top of head",b3:"Hair is wet. Wet hair clumps and shows more scalp than there is.",b4:"Strong light from one side. The part line is in shadow.",
+ bWhy:"Nothing after the photo runs until a photo passes, because a bad photo gives a wrong map and a wrong forecast.",
+ chipC:"No forecast",nextC:"Refer to a physician consult about other options.",saved:"Saved",noScope:"Outside scope",notMade:"Not produced",
+ cTitle:"Why there is no forecast",c1:"Advanced, long-standing loss is outside what the model may quote numbers for. No forecast and no simulation are produced.",
+ c2:"The hair map from today's photo is still saved, so any later visit can be compared with it.",
+ c3:"The same rule blocks patchy hair loss and acute shedding. It comes from <code>check_scope</code> in <code>estimator/baseline.py</code>.",
+ foot:"On this page the hair map and the image check are measured for real. The forecast uses placeholder numbers, and the quality check and similar cases are scripted.",
+ pclose:"End presentation",pDrag:"Drag to compare today with the simulation",ptitle:function(m){return"Your outlook at month "+m;},pWhat:"hair count in the treated zone",
+ pRange:function(a,b){return"Most people with a similar profile land between "+N(a)+" and "+N(b)+".";},pPlan:"Your plan",
+ pNote:"The picture is a simulation based on an estimate. It is not a promise, and results differ from person to person."
+}};
+var LINKS={cases:"index.html",data:"analysis.html",site:"../demo/index.html"};
 var NS="http://www.w3.org/2000/svg";
 function $(id){return document.getElementById(id);}
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
-Array.prototype.forEach.call(document.querySelectorAll("img[data-src]"),function(i){i.src=ASSET+i.dataset.src;});
-
-/* ---- placeholder forecast, same numbers as estimator/baseline.py: iPRF 24.0 x Norwood 3 factor 1.1 ---- */
-var TAU=2.2,G6=26.4,SD6=0.45*G6+6,NORM=1-Math.exp(-6/TAU),MONTHS=[1,3,6,9,12,15,18];
+function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f);}
+var lang="he";try{var sv=localStorage.getItem("ho-lang");if(sv==="en"||sv==="he")lang=sv;}catch(e){}
+function t(k){var v=T[lang][k];if(typeof v==="function")return v.apply(null,Array.prototype.slice.call(arguments,1));return v===undefined?k:v;}
+function N(s){return'<span class="num">'+s+"</span>";}
+function sg(v){return(v>=0?"+":"")+Math.round(v)+"%";}
+function pc(v){return Math.round(v)+"%";}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="he"?"rtl":"ltr";
+  each("[data-t]",function(e){e.innerHTML=t(e.dataset.t);});
+  each("[data-ta]",function(e){e.setAttribute("aria-label",t(e.dataset.ta));});
+  $("lang").textContent=lang==="he"?"English":"עברית";
+  document.title=t("title");
+  render();
+}
+each("a[data-link]",function(a){if(a.getAttribute("aria-current"))return;var u=LINKS[a.dataset.link];a.href=u;if(/^https?:/.test(u)){a.target="_blank";a.rel="noopener";}});
+$("lang").addEventListener("click",function(){lang=lang==="he"?"en":"he";try{localStorage.setItem("ho-lang",lang);}catch(e){}applyLang();});
+/* placeholder forecast, same numbers as estimator/baseline.py: iPRF 24.0 x Norwood 3 factor 1.1 */
+var TAU=2.2,G6=26.4,SD6=0.45*G6+6,NORM=1-Math.exp(-6/TAU);
 function med(m){return G6*(1-Math.exp(-m/TAU))/NORM;}
 function sd(m){return SD6*Math.min(1,m/6);}
 function q(m,z){return med(m)+z*sd(m);}
-function ncdf(x){var t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p;}
-function sg(v){return(v>=0?"+":"")+Math.round(v)+"%";}
-function pc(v){return v.toFixed(0)+"%";}
-var V0=D.today.v,R0=D.today.r;
+function bandPath(X,Y,z){var a=[],b=[];for(var m=0;m<=18;m+=0.25){a.push(X(m).toFixed(1)+" "+Y(q(m,z)).toFixed(1));b.unshift(X(m).toFixed(1)+" "+Y(q(m,-z)).toFixed(1));}return"M"+a.concat(b).join("L")+"Z";}
+function medPath(X,Y){var a=[];for(var m=0;m<=18;m+=0.25)a.push(X(m).toFixed(1)+" "+Y(med(m)).toFixed(1));return"M"+a.join("L");}
+
+each("img[data-src]",function(i){i.src=ASSET+i.dataset.src;});
+function ncdf(x){var k=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*k*(0.3193815+k*(-0.3565638+k*(1.781478+k*(-1.821256+k*1.330274))));return x>0?1-p:p;}
+var MONTHS=[1,3,6,9,12,15,18],V0=D.today.v,R0=D.today.r;
 function cov(g){return Math.min(100,V0*(1+g/100));}
 D.cands.forEach(function(c){c.change=100*(c.v/V0-1);});
+var month=6,decision=null,pick=null,LOG=[["09:12","lg1"],["09:12","lg2",pc(V0),pc(R0)],["09:13","lg3"],["09:14","lg4"]];
 
-var month=6,decision=null,pick=null;
-
-/* ---- the check: same rule as imaging/simulate.py, on real measurements ---- */
+/* the check: same rule as imaging/simulate.py, on real measurements */
 function check(m){
   var lo=cov(q(m,-0.674)),hi=cov(q(m,0.674)),tg=cov(med(m)),best=null;
   var rows=D.cands.map(function(c){
-    var ringOk=Math.abs(c.r-R0)<2,why="";
-    if(!ringOk)why="Changed outside the treated zone";
-    else if(c.v>hi)why="More hair than the forecast";
-    else if(c.v<lo)why="Less change than the forecast";
-    var ok=!why,err=Math.abs(c.v-tg);
-    if(ok&&(!best||err<best.err))best={c:c,err:err};
-    return{c:c,ok:ok,why:why};
+    var why=Math.abs(c.r-R0)>=2?"whyOut":c.v>hi?"whyMore":c.v<lo?"whyLess":"",err=Math.abs(c.v-tg);
+    if(!why&&(!best||err<best.err))best={c:c,err:err};
+    return{c:c,ok:!why,why:why};
   });
   return{lo:lo,hi:hi,tg:tg,rows:rows,best:best?best.c:null};
 }
-
-/* ---- hair map ---- */
 var ECX=D.cx/4.4,ECY=D.cy/4.4,ERX=D.rx/4.4,ERY=D.ry/4.4;
-function drawMap(svg,dens,msg){
+function drawMap(svg,dens){
   while(svg.firstChild)svg.removeChild(svg.firstChild);
   el("ellipse",{cx:ECX,cy:ECY,rx:ERX,ry:ERY,class:"scalp"},svg);
-  if(!dens){var t=el("text",{x:ECX,y:ECY,"text-anchor":"middle",class:"none"},svg);t.textContent=msg;return;}
-  D.cells.forEach(function(c,i){el("circle",{cx:c[0],cy:c[1],r:(0.22+1.62*dens[i]).toFixed(2),class:"dot"},svg);});
+  if(dens)D.cells.forEach(function(c,i){el("circle",{cx:c[0],cy:c[1],r:(0.22+1.62*dens[i]).toFixed(2),class:"dot"},svg);});
   el("ellipse",{cx:ECX,cy:ECY,rx:ERX*D.zr,ry:ERY*D.zr,class:"zr"},svg);
 }
 function foreDens(g){return D.today.d.map(function(d,i){return D.cells[i][2]?Math.min(1,d*(1+g/100)):d;});}
-
-/* ---- candidate image: one illustration, or two stacked with opacity (the blend that was measured) ---- */
 function stackHTML(c){
-  var h='<img src="'+ASSET+'crown-'+c.base+'.webp" alt="">';
-  if(c.over!==null)h+='<img src="'+ASSET+'crown-'+c.over+'.webp" alt="" style="opacity:'+c.alpha+'">';
+  var h='<img src="'+ASSET+"crown-"+c.base+'.webp" alt="">';
+  if(c.over!==null)h+='<img src="'+ASSET+"crown-"+c.over+'.webp" alt="" style="opacity:'+c.alpha+'">';
   return h;
 }
+function setCmp(top,bar,tag,range,c){
+  top.innerHTML=stackHTML(c);tag.innerHTML=t("month",month);
+  function upd(){var v=+range.value,rtl=lang==="he";top.style.clipPath=rtl?"inset(0 "+v+"% 0 0)":"inset(0 0 0 "+v+"%)";bar.style.left=rtl?"auto":v+"%";bar.style.right=rtl?v+"%":"auto";}
+  range.oninput=upd;upd();
+}
 
-/* ---- chart ---- */
-var ch=$("chart"),W=560,H=270,L=40,R=16,T=12,B=36,YMAX=60;
-function X(m){return L+m/18*(W-L-R);}function Y(v){return T+(1-v/YMAX)*(H-T-B);}
-[0,20,40,60].forEach(function(v){el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:"grid"},ch);var t=el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",class:"ax"},ch);t.textContent=(v?"+":"")+v;});
-[0,3,6,9,12,15,18].forEach(function(m){var t=el("text",{x:X(m),y:H-B+16,"text-anchor":"middle",class:"ax"},ch);t.textContent=m;});
-var xt=el("text",{x:(L+W-R)/2,y:H-3,"text-anchor":"middle",class:"ax"},ch);xt.textContent="Months since the first session";
-function bandPath(z){var a=[],b=[];for(var m=0;m<=18;m+=0.25){a.push(X(m).toFixed(1)+" "+Y(q(m,z)).toFixed(1));b.unshift(X(m).toFixed(1)+" "+Y(q(m,-z)).toFixed(1));}return"M"+a.concat(b).join("L")+"Z";}
-el("path",{d:bandPath(1.28),class:"b1"},ch);el("path",{d:bandPath(0.674),class:"b2"},ch);
-var ln=[];for(var mm=0;mm<=18;mm+=0.25)ln.push(X(mm).toFixed(1)+" "+Y(med(mm)).toFixed(1));
-el("path",{d:"M"+ln.join("L"),class:"med"},ch);
-var hov=el("line",{y1:T,y2:H-B,class:"hov",visibility:"hidden"},ch),sel=el("line",{y1:T,y2:H-B,class:"sel"},ch);
-var pt=el("circle",{r:5.5,class:"pt"},ch),cpt=el("circle",{r:5.5,class:"cand"},ch),dl=el("text",{class:"dl"},ch),cdl=el("text",{class:"dl"},ch);
-var hit=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"},ch),tip=$("tip");
+/* chart */
+var ch=$("chart"),W=560,H=270,L=40,R=16,TT=12,B=24,YMAX=60;
+function X(m){return L+m/18*(W-L-R);}function Y(v){return TT+(1-v/YMAX)*(H-TT-B);}
+[0,20,40,60].forEach(function(v){el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:"grid"},ch);var a=el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",class:"ax"},ch);a.textContent=(v?"+":"")+v;});
+[0,3,6,9,12,15,18].forEach(function(m){var a=el("text",{x:X(m),y:H-B+16,"text-anchor":"middle",class:"ax"},ch);a.textContent=m;});
+el("path",{d:bandPath(X,Y,1.28),class:"b1"},ch);el("path",{d:bandPath(X,Y,0.674),class:"b2"},ch);el("path",{d:medPath(X,Y),class:"med"},ch);
+var hov=el("line",{y1:TT,y2:H-B,class:"hov",visibility:"hidden"},ch),sel=el("line",{y1:TT,y2:H-B,class:"sel"},ch);
+var pt=el("circle",{r:5.5,class:"pt"},ch),cpt=el("circle",{r:5.5,class:"p2"},ch),dl=el("text",{class:"dl"},ch),cdl=el("text",{class:"dl"},ch);
+var hit=el("rect",{x:L,y:TT,width:W-L-R,height:H-TT-B,fill:"transparent"},ch),tip=$("tip");
 hit.addEventListener("pointermove",function(ev){
   var r=ch.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*W,m=Math.max(0,Math.min(18,Math.round((px-L)/(W-L-R)*18)));
   hov.setAttribute("x1",X(m));hov.setAttribute("x2",X(m));hov.setAttribute("visibility","visible");
   tip.style.display="block";tip.style.left=(X(m)/W*100)+"%";tip.style.top=(Y(q(m,1.28))/H*100)+"%";
-  tip.innerHTML="Month "+m+"<br>Expected "+sg(med(m))+"<br>Range "+sg(q(m,-1.28))+" to "+sg(q(m,1.28));
+  tip.innerHTML=t("tipM",m,sg(med(m)),sg(q(m,-1.28)),sg(q(m,1.28)));
 });
 hit.addEventListener("pointerleave",function(){tip.style.display="none";hov.setAttribute("visibility","hidden");});
 
-/* ---- log ---- */
-var LOG=[["09:12","Crown photo uploaded and passed the quality gate"],["09:12","Hair Map measured: vertex "+pc(V0)+", outer ring "+pc(R0)],["09:13","Forecast computed with baseline priors v0"],["09:14","6 candidate images generated and measured"]];
-function addLog(t){var d=new Date(),h=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);LOG.push([h,t]);drawLog();}
-function drawLog(){$("log").innerHTML=LOG.map(function(l){return"<li><time>"+l[0]+"</time><span>"+l[1]+"</span></li>";}).join("");}
+MONTHS.forEach(function(m){var b=document.createElement("button");b.type="button";b.textContent=m;b.dataset.m=m;
+  b.addEventListener("click",function(){month=m;decision=null;render();});$("months").appendChild(b);});
+function addLog(){var d=new Date(),a=[("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)].concat(Array.prototype.slice.call(arguments));LOG.push(a);}
+function esc(s){return s.replace(/[<>&]/g,"");}
 
-/* ---- month buttons ---- */
-MONTHS.forEach(function(m){var b=document.createElement("button");b.type="button";b.textContent=m;b.setAttribute("aria-pressed",m===month?"true":"false");
-  b.addEventListener("click",function(){month=m;decision=null;Array.prototype.forEach.call($("months").children,function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});draw();});$("months").appendChild(b);});
-
-function setCmp(top,bar,tag,range,c){
-  top.innerHTML=c?stackHTML(c):"";tag.textContent="Month "+month;
-  function upd(){var v=+range.value;top.style.clipPath="inset(0 0 0 "+v+"%)";bar.style.left=v+"%";}
-  range.oninput=upd;upd();
-}
-
-function draw(){
-  var k=check(month),g=med(month);pick=k.best;
+function render(){
+  var k=check(month),g=med(month),lo=q(month,-1.28),hi=q(month,1.28);pick=k.best;
   var passed=k.rows.filter(function(r){return r.ok;}).length;
-  /* steps strip */
-  $("steps").innerHTML=[["01 Intake","ok"],["02 Photo passed","ok"],["03 Hair Map measured","ok"],["04 Forecast ready","ok"],
-    ["05 "+(pick?passed+" of 6 images passed":"No image passed"),pick?"ok":"bad"],
-    ["06 "+(decision==="approved"?"Approved":decision==="rejected"?"Rejected":"Your review"),decision==="approved"?"ok":decision==="rejected"?"bad":"wait"]]
-    .map(function(s){return'<span class="chip '+s[1]+'">'+s[0]+"</span>";}).join("");
+  each("#months button",function(b){b.setAttribute("aria-pressed",+b.dataset.m===month?"true":"false");});
+  /* preview */
+  $("cmp").hidden=!pick;$("cmpR").hidden=!pick;$("noimg").hidden=!!pick;
+  if(pick)setCmp($("cmpTop"),$("cmpBar"),$("cmpTag"),$("cmpR"),pick);
+  $("pvBig").innerHTML=t("pvBig",sg(g),month);$("pvRange").innerHTML=t("pvRange",sg(lo),sg(hi));
+  $("sum").innerHTML=["s1","s2","s3","s4"].map(function(s){return'<span class="chip ok">'+t(s)+"</span>";}).join("")+'<span class="chip '+(pick?"ok":"wait")+'">'+t(pick?"s5ok":"s5no")+"</span>";
+  $("revtext").innerHTML=pick?t("revImg",month,pick.id,sg(pick.change),sg(g)):t("revNo",month);
+  $("approve").textContent=t(pick?"approve":"approveNo");
+  var st=decision==="approved"?["ok","stOk"]:decision==="rejected"?["bad","stNo"]:["wait","stWait"];
+  $("status").className="chip "+st[0];$("status").textContent=t(st[1]);
+  $("present").disabled=decision!=="approved";$("approve").disabled=decision==="approved";
+  $("preshint").innerHTML=decision==="approved"?t("hint1",month,!!pick):decision==="rejected"?t("hintR"):t("hint0");
+  /* row summaries */
+  $("r3res").innerHTML=t("r3res",pc(V0));$("r4res").innerHTML=t("r4res",sg(g),month,sg(lo),sg(hi));
+  $("r5res").innerHTML=pick?t("r5ok",pick.id,passed):t("r5no");$("r5chip").className="chip "+(pick?"ok":"wait");$("r5chip").textContent=t(pick?"r5chipOk":"r5chipNo");
+  $("expand").textContent=t(document.querySelector("#rows details:not([open])")?"expand":"collapse");
   /* maps */
-  drawMap($("m-today"),D.today.d);$("v-today").textContent="Vertex "+pc(V0);
-  drawMap($("m-fore"),foreDens(g));$("c-fore").textContent="Month "+month+", expected by the forecast";$("v-fore").textContent="Vertex "+pc(k.tg);
-  drawMap($("m-cand"),pick?pick.d:null,"No image passed");
-  $("c-cand").textContent=pick?"Candidate "+pick.id+", measured from the image":"Chosen image";$("v-cand").textContent=pick?"Vertex "+pc(pick.v):"None";
-  $("th-f").textContent="Forecast, month "+month;
-  $("zt").innerHTML="<tr><td>Vertex, treated</td><td class='r num'>"+pc(V0)+"</td><td class='r num'>"+pc(k.tg)+"</td><td class='r num'>"+pc(k.lo)+" to "+pc(k.hi)+"</td><td class='r num'>"+(pick?pc(pick.v):"none")+"</td></tr>"+
-    "<tr><td>Outer ring, reference</td><td class='r num'>"+pc(R0)+"</td><td class='r num'>"+pc(R0)+"</td><td class='r num'>within 2 points</td><td class='r num'>"+(pick?pc(pick.r):"none")+"</td></tr>";
+  drawMap($("m-today"),D.today.d);$("v-today").innerHTML=t("vertex",pc(V0));
+  drawMap($("m-fore"),foreDens(g));$("c-fore").innerHTML=t("mapFore",month);$("v-fore").innerHTML=t("vertex",pc(k.tg));
+  drawMap($("m-cand"),pick?pick.d:null);$("c-cand").innerHTML=pick?t("mapCand",pick.id):t("mapNone");$("v-cand").innerHTML=pick?t("vertex",pc(pick.v)):t("none");
+  $("th-f").innerHTML=t("thFore",month);
+  $("zt").innerHTML="<tr><td>"+t("zV")+"</td><td class='r'>"+N(pc(V0))+"</td><td class='r'>"+N(pc(k.tg))+"</td><td class='r'>"+N(pc(k.lo))+t("to")+N(pc(k.hi))+"</td><td class='r'>"+(pick?N(pc(pick.v)):t("none"))+"</td></tr>"+
+    "<tr><td>"+t("zR")+"</td><td class='r'>"+N(pc(R0))+"</td><td class='r'>"+N(pc(R0))+"</td><td class='r'>"+t("within2")+"</td><td class='r'>"+(pick?N(pc(pick.r)):t("none"))+"</td></tr>";
   /* forecast */
-  $("f-big").textContent=sg(g)+" at month "+month;$("f-range").textContent="Range "+sg(q(month,-1.28))+" to "+sg(q(month,1.28));
-  $("f-prob").textContent=Math.round(100*ncdf((G6-5)/SD6))+"%";
+  $("f-prob").innerHTML=N(Math.round(100*ncdf((G6-5)/SD6))+"%");
   sel.setAttribute("x1",X(month));sel.setAttribute("x2",X(month));pt.setAttribute("cx",X(month));pt.setAttribute("cy",Y(g));
   var right=month>14;
-  dl.setAttribute("x",X(month)+(right?-10:10));dl.setAttribute("text-anchor",right?"end":"start");dl.setAttribute("y",Y(g)-9);dl.textContent="Expected "+sg(g);
-  if(pick){cpt.setAttribute("visibility","visible");cdl.setAttribute("visibility","visible");cpt.setAttribute("cx",X(month));cpt.setAttribute("cy",Y(pick.change));
-    cdl.setAttribute("x",X(month)+(right?-10:10));cdl.setAttribute("text-anchor",right?"end":"start");cdl.setAttribute("y",Y(pick.change)+17);cdl.textContent="Image "+sg(pick.change);}
-  else{cpt.setAttribute("visibility","hidden");cdl.setAttribute("visibility","hidden");}
+  dl.setAttribute("x",X(month)+(right?-10:10));dl.setAttribute("text-anchor",right?"end":"start");dl.setAttribute("y",Y(g)-9);dl.textContent=sg(g);
+  cpt.setAttribute("visibility",pick?"visible":"hidden");cdl.setAttribute("visibility",pick?"visible":"hidden");
+  if(pick){cpt.setAttribute("cx",X(month));cpt.setAttribute("cy",Y(pick.change));cdl.setAttribute("x",X(month)+(right?-10:10));cdl.setAttribute("text-anchor",right?"end":"start");cdl.setAttribute("y",Y(pick.change)+17);cdl.textContent=sg(pick.change);}
   /* simulation */
-  $("simchip").className="chip "+(pick?"ok":"bad");$("simchip").textContent=pick?passed+" of 6 passed":"None passed";
-  $("simtext").innerHTML=pick?"Target for month "+month+": vertex coverage <b class='num'>"+pc(k.tg)+"</b>, check band <b class='num'>"+pc(k.lo)+" to "+pc(k.hi)+"</b>. Candidate <b>"+pick.id+"</b> is closest to the target and was chosen. "+(6-passed)+" were rejected."
-    :"Target for month "+month+": vertex coverage <b class='num'>"+pc(k.tg)+"</b>, check band <b class='num'>"+pc(k.lo)+" to "+pc(k.hi)+"</b>. The band is narrow this early and no candidate landed inside it.";
-  $("cands").innerHTML=k.rows.map(function(r){var c=r.c,cls=c===pick?" pick":r.ok?"":" out";
-    return'<div class="cand'+cls+'"><div class="stack">'+stackHTML(c)+'</div><span class="nm">CANDIDATE '+c.id+'</span><span class="num">Vertex '+pc(c.v)+" · "+sg(c.change)+'</span>'+
-      (c===pick?'<span class="chip ok">Chosen</span>':r.ok?'<span class="chip ok">Passed</span>':'<span class="chip bad">Rejected</span><span class="small muted">'+r.why+"</span>")+"</div>";}).join("");
-  $("cmp").hidden=!pick;$("cmpR").hidden=!pick;document.querySelector("label[for=cmpR]").hidden=!pick;$("noimg").hidden=!!pick;
-  if(pick)setCmp($("cmpTop"),$("cmpBar"),$("cmpTag"),$("cmpR"),pick);
-  /* review */
-  $("revtext").innerHTML=pick?"You are approving the forecast for month "+month+" together with candidate <b>"+pick.id+"</b>, which measures <b class='num'>"+sg(pick.change)+"</b> against an expected <b class='num'>"+sg(g)+"</b>."
-    :"No image passed the check for month "+month+". You can approve the forecast on its own, and the customer will see the graph and plan without a picture.";
-  $("approve").textContent=pick?"Approve for the customer":"Approve forecast only";
-  var st=decision==="approved"?["ok","Approved"]:decision==="rejected"?["bad","Rejected"]:["wait","Not decided"];
-  $("revchip").className="chip "+st[0];$("revchip").textContent=st[1];
-  $("status").className="chip "+st[0];$("status").textContent=decision==="approved"?"Approved, ready to present":decision==="rejected"?"Rejected, not shown to the customer":"Waiting for your review";
-  $("present").disabled=decision!=="approved";
-  $("preshint").textContent=decision==="approved"?"The customer will see month "+month+(pick?" with the chosen image.":" without a picture."):"Presenting unlocks after you approve. The customer sees approved content only.";
-  drawLog();
+  $("simtext").innerHTML=pick?t("simOk",month,pc(k.tg),pc(k.lo),pc(k.hi),pick.id,6-passed):t("simNo",month,pc(k.tg),pc(k.lo),pc(k.hi));
+  $("cands").innerHTML=k.rows.map(function(r){var c=r.c;
+    return'<div class="cand'+(c===pick?" pick":"")+'"><div class="stack">'+stackHTML(c)+'</div><span class="nm">'+t("cand",c.id)+"</span><span>"+t("candV",pc(c.v),sg(c.change))+"</span>"+
+      (c===pick?'<span class="chip ok">'+t("picked")+"</span>":r.ok?'<span class="chip ok">'+t("passed")+"</span>":'<span class="chip bad">'+t("rejected")+'</span><span class="small muted">'+t(r.why)+"</span>")+"</div>";}).join("");
+  /* log */
+  $("log").innerHTML=LOG.map(function(l){var s=t.apply(null,l.slice(1,4));if(l[4])s+=". "+t("lgNote")+l[4];return"<li><time>"+l[0]+"</time><span>"+s+"</span></li>";}).join("");
+  /* presentation text */
+  $("ptitle").innerHTML=t("ptitle",month);$("pBig").textContent=sg(g);$("pRange").innerHTML=t("pRange",sg(lo),sg(hi));
+  $("pimg").hidden=!pick;if(pick&&$("dlg").open)setCmp($("pTop"),$("pBar"),$("pTag"),$("pR"),pick);
 }
-$("approve").addEventListener("click",function(){decision="approved";var n=$("note").value.trim();addLog("Approved month "+month+(pick?" with candidate "+pick.id:", forecast only")+" by Demo Advisor"+(n?". Note: "+n.replace(/[<>&]/g,""):""));draw();});
-$("reject").addEventListener("click",function(){decision="rejected";var n=$("note").value.trim();addLog("Rejected month "+month+" by Demo Advisor"+(n?". Note: "+n.replace(/[<>&]/g,""):""));draw();});
+$("approve").addEventListener("click",function(){decision="approved";addLog("lgApprove",month,pick?pick.id:"",esc($("note").value.trim()));render();});
+$("reject").addEventListener("click",function(){decision="rejected";addLog("lgReject",month,"",esc($("note").value.trim()));render();});
 $("present").addEventListener("click",function(){
-  $("ptitle").textContent="Your outlook at month "+month;
-  $("p-big").textContent="About "+sg(med(month))+" hair count";$("p-range").textContent="Most people like you land between "+sg(q(month,-1.28))+" and "+sg(q(month,1.28));
-  $("pcmp").hidden=!pick;$("pR").hidden=!pick;if(pick)setCmp($("pTop"),$("pBar"),$("pTag"),$("pR"),pick);
-  addLog("Presented month "+month+" to the customer");
-  var d=$("dlg");if(d.showModal)d.showModal();else d.setAttribute("open","");
+  addLog("lgPresent",month);var d=$("dlg");if(d.showModal)d.showModal();else d.setAttribute("open","");render();
+  if(pick)setCmp($("pTop"),$("pBar"),$("pTag"),$("pR"),pick);
 });
 $("pclose").addEventListener("click",function(){$("dlg").close();});
-
-/* ---- customer rail ---- */
-Array.prototype.forEach.call(document.querySelectorAll(".cust"),function(b){b.addEventListener("click",function(){
-  Array.prototype.forEach.call(document.querySelectorAll(".cust"),function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
+$("expand").addEventListener("click",function(){var open=!!document.querySelector("#rows details:not([open])");each("#rows details",function(d){d.open=open;});render();});
+each("#rows details",function(d){d.addEventListener("toggle",function(){$("expand").textContent=t(document.querySelector("#rows details:not([open])")?"expand":"collapse");});});
+each(".cust",function(b){b.addEventListener("click",function(){
+  each(".cust",function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
   ["a","b","c"].forEach(function(k){$("case-"+k).hidden=k!==b.dataset.case;});
 });});
-draw();
+applyLang();
 })();
 </script>
 </body>
