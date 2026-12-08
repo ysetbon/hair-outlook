@@ -39,6 +39,18 @@ An image model alone doesn't know what +22% density looks like. So:
 
 `scripts/backtest_images.py` proves it on real before/after pairs.
 
+## Next steps
+
+The demo page (`web/demo/index.html`) is ahead of the Python package. Bring the package in line with it:
+
+1. Port the page's rules to `hairoutlook/estimator/baseline.py` and `data/schema.py`: questions depend on the
+   diagnosis (stage only for pattern hair loss; duration and severity for shedding), no estimate for acute
+   shedding, patchy loss, undiagnosed cases or Norwood 6-7, the clinic's protocol list (iPRF, iPRF + anti-DHT,
+   iPRF + exosomes, exosomes, PRP), a medication flag, and hairs/cm² output with a +10 hairs/cm² response threshold.
+2. Serve the page from the API and add a "photoreal" button that calls `/simulate`.
+3. Confirm the current Seedream and GPT Image model ids in `.env.example`.
+4. Replace the Otsu scalp measurement with a model trained on the clinic's ring-standardised photos.
+
 ## Docs
 
 - [Architecture](docs/architecture.md)
