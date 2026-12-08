@@ -131,21 +131,24 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 <section class="band gal" id="comparison"><div class="wrap">
   <div id="photoStudy">
     <div class="study-heading"><h2 data-t="studyTitle">איך נראה שיער מלא יותר?</h2>
-    <p data-t="studyNote">המחשה שנוצרה ב־AI של שתי דרגות צפיפות בקודקוד.</p></div>
+    <p data-t="studyNote">בחרו חודש כדי לראות כיצד השינוי המשוער בדוגמה נראה בהמחשת AI.</p></div>
     <div class="reveal" id="reveal">
-      <div class="less"></div>
+      <div class="month-base"></div><div class="less"></div>
       <span class="photo-tag baseline" data-t="baseline">נקודת ההתחלה</span>
-      <span class="photo-tag fuller" data-t="fuller">מראה מלא יותר</span>
+      <span class="photo-tag fuller" id="photoMonth"></span>
       <div class="divider"><span>‹ ›</span></div>
       <input id="wipe" type="range" min="0" max="100" value="50" aria-labelledby="wipeHint">
     </div>
     <p id="wipeHint" data-t="wipeHint">גררו את הקו כדי להשוות את צפיפות השיער</p>
   </div>
+  <div class="mrow est"><label for="month"><span data-t="month">חודש</span> <output id="monthOut" for="month">9</output></label>
+    <input type="range" id="month" min="0" max="18" step="1" value="9">
+  </div>
   <details id="schematic"><summary data-t="timelineTitle">הצגת תחזית הצפיפות לפי חודש</summary><div class="timeline-body">
   <div class="shot"><span class="badge num" id="badge">9</span>
     <canvas id="cv0" width="560" height="560" aria-label="today"></canvas><canvas id="cv1" width="560" height="560" aria-label="projection"></canvas></div>
   <div class="caps cap"><span data-t="today">היום</span><span id="cap1"></span></div>
-  <div class="mrow est"><span data-t="month">חודש</span><input type="range" id="month" min="0" max="18" value="9" aria-label="month"></div>
+
   <p class="fine" data-t="picNote">איור של השינוי בצפיפות לפי מודל הדגמה עם נתוני דוגמה. אינו צילום או הבטחה לתוצאה. התאמה אישית לטיפול מתחילה באבחון מקצועי.</p>
 </div></details></div></section>
 
@@ -221,6 +224,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-weight:400}.top{b
 .study-heading,#wipeHint{text-align:center}.study-heading h2{font-size:clamp(28px,4vw,48px);color:var(--deep)}
 .study-heading p,#wipeHint{font-size:14px;color:var(--head)}.study-heading p{margin:10px 0 22px}
 .reveal{--split:50%;position:relative;isolation:isolate;max-width:650px;margin:auto;aspect-ratio:1;overflow:hidden;border-radius:24px;background:#6a594a url('assets/crown-study.webp') right center / 200% 100% no-repeat;direction:ltr;box-shadow:0 12px 36px #19392c24}
+.mrow label{white-space:nowrap;font-weight:500}.mrow output{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}.reveal .month-base{position:absolute;inset:0;background:url('assets/crown-study.webp') left center / 200% 100% no-repeat;opacity:var(--baseline-opacity,1)}
 .reveal .less{position:absolute;inset:0;background:url('assets/crown-study.webp') left center / 200% 100% no-repeat;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .reveal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;direction:ltr}
 .reveal:focus-within{outline:3px solid var(--teal);outline-offset:4px}
@@ -256,7 +260,7 @@ const T={he:{
  caseHead:['מקרה','מין וגיל','שלב','משך','פרוטוקול','שערות לסמ״ר, חודש 0 עד 6','שינוי'],
  ev:[['+25%','עלייה בצפיפות','בסיכום של 17 קבוצות מחקר עלתה הצפיפות אחרי PRP מכ-142 לכ-178 שערות לסמ״ר. קבוצות צעירות השתפרו יותר.'],['+25','שערות לסמ״ר מעל פלצבו','PRP הוסיף צפיפות אך לא שינה בעקביות את עובי השערה. גברים הגיבו חזק יותר.'],['II–V','שלבי נורווד מתאימים','זו הקבוצה המתוארת כאידיאלית. iPRF נראה מועיל אך נחקר פחות; ערכי האקסוזומים ונוגדי ה-DHT כאן הם הערכה ראשונית.'],['6','חודשים: מכאן נשירה כרונית','הראיות לטיפול בנשירה כרונית מבוססות על מחקר פיילוט קטן, ולכן הטווח שם רחב.']],evLink:'למחקר'},
 en:{
- studyTitle:'What could fuller hair look like?',studyNote:'AI illustration of two levels of crown coverage.', baseline:'Starting point',fuller:'Fuller look',wipeHint:'Drag the divider to compare crown coverage',timelineTitle:'Explore the density forecast by month',
+ studyTitle:'What could fuller hair look like?',studyNote:'Choose a month to see an AI illustration of the sample’s estimated progress.', baseline:'Starting point',fuller:'Fuller look',wipeHint:'Drag the divider to compare crown coverage',timelineTitle:'Explore the density forecast by month',
  heroEyebrow:'YOUR HAIR. YOUR CONFIDENCE. YOUR NEXT CHAPTER.',
  heroTitle:'Imagine fuller hair. Feel like you again.',
  heroLede:'Every new chapter starts with a little possibility. Explore what a personal journey towards fuller-looking hair could look like.',
@@ -406,10 +410,18 @@ function render(){const p=params(),month=+$('month').value,r=model(p),aga=p.loss
  const c0=$('cv0').getContext('2d'),c1=$('cv1').getContext('2d');
  if(!r.ok){last=null;if(p.loss!='unk')draw(c0,p,0);return}
  const {g,sd,base}=r,m=curve(g,month),sdm=sd*Math.min(1,month/6),P=plan(r);
+ const monthLabel = t('month') + ' ' + month;
+ $('monthOut').value = month;
+ $('month').setAttribute('aria-valuetext', monthLabel);
+ $('photoMonth').textContent = monthLabel;
+ // The two editorial images illustrate the featured profile at baseline and at plateau.
+ const featuredGain = PG.iprf * STAGES.m[2].f * DUR[0] * ADH[2] * ageF(32);
+ const progress = Math.min(1, Math.max(0, m / curve(featuredGain, 18)));
+ $('reveal').style.setProperty('--baseline-opacity', 1 - progress);
  $('cap1').textContent=t('cap1')(month);$('badge').textContent=month;
  $('capBig').textContent=t('capBig')(month);$('big').textContent=month==0?'0%':fmt(m);$('abs').textContent=`${base} → ${Math.round(base*(1+m/100))}`;
  $('range').textContent=month==0?'–':`${fmt(m-1.28*sdm)} … ${fmt(m+1.28*sdm)}`;
- $('prob').textContent=Math.round(50*(1+erf((g-1000/base)/(sd*Math.SQRT2))))+'%';
+ $('prob').textContent=(month===0 ? 0 : Math.round(50*(1+erf((m-1000/base)/(sdm*Math.SQRT2)))))+'%';
  last={g,sd,month,P,meds:p.meds};drawChart();draw(c0,p,0);draw(c1,p,m);
  $('planSub').textContent=t('planSub')(P.nInd,P.every,p.meds);
  $('tl').innerHTML=[...Array(19).keys()].map(x=>`<div class="${P.ind.includes(x)?'ind':P.mnt.includes(x)?'mnt':''} ${P.chk.includes(x)?'ck':''}">${x}</div>`).join('');
@@ -420,7 +432,8 @@ function render(){const p=params(),month=+$('month').value,r=model(p),aga=p.loss
 }
 let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
 $('sexSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sample=false;st.sex=b.dataset.v;document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed',x==b));fillStages();sched()});
-['age','loss','stage','dur','teDur','teSev','proto','adh','meds','hc','month'].forEach(id=>$(id).addEventListener('input',()=>{st.sample=false;sched()}));
+['age','loss','stage','dur','teDur','teSev','proto','adh','meds','hc'].forEach(id=>$(id).addEventListener('input',()=>{st.sample=false;sched()}));
+$('month').addEventListener('input',sched);
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='lang'){st.lang=st.lang=='he'?'en':'he';applyLang();render();return}
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));const s=$(b.dataset.go);if(!s.hidden)s.scrollIntoView({behavior:'smooth'})});
 $('resetSample').addEventListener('click',()=>{
