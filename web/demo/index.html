@@ -40,9 +40,11 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 .nav button{background:none;border:0;border-inline-start:1px solid var(--ink);padding:2px 12px;font-size:14px;cursor:pointer;min-height:28px}
 .nav button:first-child{border:0}.nav button.on{box-shadow:0 12px 0 -10px var(--gold)}
 .nav .lang{border:1px solid var(--line);border-radius:10px 0 10px 10px;margin-inline-start:10px;font-size:13px;min-height:32px}
+.nav .adv{display:inline-flex;align-items:center;border:1px solid var(--gold);border-radius:10px 0 10px 10px;margin-inline-start:8px;padding:2px 14px;font-size:13px;font-weight:400;min-height:32px;text-decoration:none;color:var(--teal)}
+.nav .adv:hover{background:var(--gold);color:#274651}
 </style>
 <header class="top"><div class="wrap">
-  <nav class="nav" id="nav"><button data-go="est" class="on" data-t="nav1">התחזית</button><button data-go="planSec" data-t="nav2">תוכנית טיפול</button><button data-go="caseSec" data-t="nav3">מקרים דומים</button><button data-go="evid" data-t="nav4">הבסיס המדעי</button><button class="lang" id="lang">English</button></nav>
+  <nav class="nav" id="nav"><button data-go="est" class="on" data-t="nav1">התחזית</button><button data-go="planSec" data-t="nav2">תוכנית טיפול</button><button data-go="caseSec" data-t="nav3">מקרים דומים</button><button data-go="evid" data-t="nav4">הבסיס המדעי</button><button class="lang" id="lang">English</button><a class="adv" href="../advisor/index.html" data-t="navAdv">אזור יועצים</a></nav>
   <div class="brand"><b>HAIR OUTLOOK</b><span>EXPECTATION ESTIMATOR · DEMO</span></div>
 </div></header>
 
@@ -265,7 +267,7 @@ en:{
  portraitAlt:'Illustrative portrait of a smiling man with full, textured dark hair',
  lang:'עברית',stageM:'Norwood stage',stageF:'Ludwig stage',front:'forehead',
  capBig:m=>`Expected hair density change in the thinning zone · month ${m}`,cap1:m=>`Month ${m} · median projection`,
- nav1:'Outlook',nav2:'Programme',nav3:'Similar cases',nav4:'Evidence',formTitle:'Your next chapter starts here',
+ navAdv:'Advisor area',nav1:'Outlook',nav2:'Programme',nav3:'Similar cases',nav4:'Evidence',formTitle:'Your next chapter starts here',
  fLoss:'Diagnosis (from the trichological exam)',fSex:'Sex',male:'Male',female:'Female',fAge:'Age',fDur:'Thinning for how long?',fTeDur:'Shedding for how long?',fTeSev:'How much thinner does the hair look?',fProto:'Protocol',fAdh:'Home care adherence',fMeds:'Medication alongside',fHc:'Hair colour (for the picture)',
  resTitle:'Explore your possibilities',kAbs:'Hairs per cm²',kRange:'Likely range (80% of patients)',kProb:'Chance of +10 hairs/cm² or more',today:'Today',month:'Month',
  picNote:'Density illustration from a demo model using sample data. Not a photograph or a promised result. A personal treatment plan starts with a professional assessment.',
