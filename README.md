@@ -24,6 +24,29 @@ python scripts/train_estimator.py --synthetic --out models/quantile.pkl
 
 Open `web/demo/index.html` in a browser for the clickable demo.
 
+Open `web/advisor/index.html` for the advisor area demo (Hebrew by default, with an English switch). The
+customer files page leads with what the customer will see for one made-up case, keeps the intake, quality
+gate, Hair Map, forecast and simulation checks in expandable rows, and opens a full-screen customer
+presentation once the advisor approves. It reuses the AI-generated crown illustrations in
+`web/demo/assets/`; the Hair Map and check numbers are measured from those images with the brightness
+method in `hairoutlook/imaging/measure.py`, and the forecast uses the placeholder priors.
+
+`web/advisor/analysis.html` is the data analysis page, reached from the tabs at the top of the advisor
+area: outcomes by protocol, advised against completed, forecast calibration, and the illustration series
+measured against the forecast. Its cohort is synthetic; only the illustration measurement is real.
+
+### GitHub Pages site
+
+`.github/workflows/pages.yml` publishes the demo as a static site on every push to `main` that touches
+`web/`. The customer demo is the site root and the advisor area sits under `/advisor/`:
+
+- `/` — customer demo
+- `/advisor/` — advisor customer files
+- `/advisor/analysis.html` — data analysis
+
+`python scripts/build_site.py` assembles the same site locally into `_site/`. To switch the site on, set
+Settings → Pages → Source to "GitHub Actions" once, then run the workflow.
+
 To use real image models, copy `.env.example` to `.env`, fill in keys, and
 `pip install -e ".[seedream,openai]"`.
 

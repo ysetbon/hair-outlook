@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hair Outlook Data Analysis</title>
+<meta name="claude:search" content="A demo data analysis page for the advisor area of a hair treatment forecasting tool, in Hebrew with an English switch. It shows a synthetic cohort: summary figures, hair count change at month 6 by protocol, advised against completed treatment, a forecast calibration check with a scatter plot, a measured series from demo illustrations against the forecast range, and a table by protocol, with a protocol filter. Calm clinic look in white, steel blue-grey and teal with gold accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@300;400;500&family=Noto+Sans+Hebrew:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same look as the customer site: warm paper, forest green ink, bronze accents, thin type, pill buttons,
+   pale sage panels, gold brush stroke under headings, round medallions.
+   LAYOUT: a working desk. Summary first, detail on demand, one clear next action. */
+:root{color-scheme:light;
+  --bg:#faf8f3;--card:#fffefa;--ink:#253f39;--head:#345a50;--pale:#eaf0e9;--mid:#b8c9bc;--line:#b3c6ba;--teal:#215c48;--deep:#183e32;
+  --rule:#dce5d9;--gold:#bc9256;--goldink:#8a6327;--goldsoft:#f6efe2;
+  --ok:#215c48;--oksoft:#e3efe6;--bad:#a04a3c;--badsoft:#f7e9e4;
+  --hair:#183e32;--scalp:#eef1ea;
+  --s1:#215c48;--s2:#b5802f;--band:rgba(33,92,72,.13);--band2:rgba(33,92,72,.27)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'Noto Sans Hebrew',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.2;text-wrap:balance;margin:0;color:var(--head)}
+p{margin:0}b,strong{font-weight:600}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+.muted{color:var(--head)}.small{font-size:13px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--card);border-bottom:1px solid #dde3d9;padding:14px max(4vw,16px);z-index:5}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.top .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{direction:ltr;line-height:1}.brand b{display:block;font:300 21px Kodchasan,sans-serif;letter-spacing:.14em;color:var(--teal)}
+.brand span{font:400 9px Kodchasan,sans-serif;letter-spacing:.3em;color:var(--gold)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
+.nav a.tab{display:inline-flex;align-items:center;border-inline-start:1px solid var(--ink);padding:2px 12px;font-size:14px;min-height:28px;text-decoration:none}
+.nav a.tab:first-child{border:0}
+.nav a.tab[aria-current=page]{box-shadow:0 12px 0 -10px var(--gold)}
+.nav a.tab:hover{color:var(--teal)}
+.nav .lang{border:1px solid var(--line);border-radius:10px 0 10px 10px;margin-inline-start:10px;padding:2px 12px;font-size:13px;min-height:32px;background:none;cursor:pointer}
+.nav .adv{display:inline-flex;align-items:center;border:1px solid var(--gold);border-radius:10px 0 10px 10px;margin-inline-start:8px;padding:2px 14px;font-size:13px;min-height:32px;text-decoration:none;color:var(--teal)}
+.nav .adv:hover{background:var(--gold);color:#253f39}
+@media(max-width:760px){.top .wrap{justify-content:center}.brand{order:-1;text-align:center;width:100%}.nav{justify-content:center}.nav a.tab{padding-inline:8px;font-size:13px}}
+.demo{max-width:1240px;margin:0 auto;padding:14px max(4vw,16px) 0;font-size:13px;color:var(--head);text-align:center}
+.demo b{color:var(--goldink);font-weight:600}
+
+.sw{text-align:center;font-size:clamp(26px,3.2vw,36px);color:var(--head)}
+.sw::after{content:"";display:block;width:124px;height:12px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M2 14C26 2 80 -1 118 4 88 7 46 10 2 14Z' fill='%23e3a947'/%3E%3C/svg%3E") center/contain no-repeat}
+.lede{text-align:center;max-width:62ch;margin:14px auto 0;color:var(--head)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:26px 28px 28px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:600px){.card{padding:20px 16px 22px;border-radius:20px}}
+.card>h2,.chead h2{font-size:24px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;border-radius:20px;padding:3px 11px;white-space:nowrap;border:1px solid transparent}
+.chip.ok{color:var(--ok);background:var(--oksoft);border-color:#cfe0d4}.chip.bad{color:var(--bad);background:var(--badsoft);border-color:#ecd3cb}
+.chip.wait{color:var(--goldink);background:var(--goldsoft);border-color:#e6d6ba}.chip.tag{color:var(--head);border-color:var(--line)}.chip.idle{color:var(--head);background:var(--pale)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:transparent;border-radius:40px;min-height:46px;padding:0 24px;cursor:pointer;font-size:15px;text-decoration:none;color:var(--ink);transition:background .2s,transform .2s}
+.btn:hover{background:var(--pale)}
+.btn.go{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:0 8px 24px #183e3215}
+.btn.go:hover{background:#2a6752;transform:translateY(-2px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1c332d;font-weight:500;box-shadow:0 8px 24px #bc925626}
+.btn.gold:hover{background:#c9a167;transform:translateY(-2px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap;background:var(--card)}
+.seg button{border:0;background:none;cursor:pointer;min-width:44px;min-height:42px;padding:0 13px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--head);color:#fff}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--pale);vertical-align:top}
+th{font-size:13px;font-weight:500;color:var(--head);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:end;white-space:nowrap}
+img{max-width:100%;display:block}
+svg{direction:ltr}
+.cw{position:relative}
+.chart{display:block;width:100%;height:auto}
+.chart .grid{stroke:var(--pale);stroke-width:1}
+.chart .ax{font:400 11px 'Noto Sans Hebrew',sans-serif;fill:var(--head);font-variant-numeric:tabular-nums}
+.chart .b1{fill:var(--band)}.chart .b2{fill:var(--band2)}
+.chart .med{stroke:var(--s1);stroke-width:2.5;fill:none;stroke-linejoin:round}
+.chart .sel{stroke:var(--gold);stroke-width:1.5}
+.chart .pt{fill:var(--s1);stroke:var(--card);stroke-width:2}
+.chart .p2{fill:var(--s2);stroke:var(--card);stroke-width:2}
+.chart .l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round}
+.chart .hov{stroke:var(--mid);stroke-width:1}
+.chart .dl{font:500 12px 'Noto Sans Hebrew',sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--deep);color:#fff;font-size:12.5px;line-height:1.45;padding:6px 11px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-112%);display:none;z-index:4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--head)}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.big{font:400 clamp(38px,4.6vw,52px)/1.05 Kodchasan,'Noto Sans Hebrew',sans-serif;color:var(--teal)}
+.note{padding:14px 18px;border:1px solid var(--head);border-radius:8px;border-inline-start:6px solid var(--gold)}
+.foot{background:var(--deep);color:#e7eff2;text-align:center;font-size:13px;padding:22px 16px;margin-top:36px}
+
+.page{max-width:1240px;margin:0 auto;padding:34px max(4vw,16px) 48px;display:flex;flex-direction:column;gap:22px}
+.phead{display:flex;flex-direction:column;align-items:center;gap:22px}
+.filter{display:flex;flex-direction:column;gap:6px;align-items:center}
+.meds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:26px 22px;margin:6px 0 10px}
+.med{text-align:center}
+.med i{display:grid;place-items:center;width:128px;height:128px;margin:0 auto 12px;border:1px solid var(--ink);border-radius:50%;background:var(--pale);font:300 32px Kodchasan,sans-serif;color:var(--teal);font-style:normal;direction:ltr}
+.med h3{font-size:20px;margin-bottom:4px}.med p{font-size:13px;color:var(--head);min-height:1.6em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:22px;align-items:start}
+.chead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.chead h2{margin-inline-end:auto}
+.rc{position:relative;display:flex;flex-direction:column;gap:2px}
+.rrow{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 54px;gap:10px;align-items:center;padding:5px 6px;border-radius:8px}
+.rrow:hover{background:var(--pale)}
+.rrow.dim{opacity:.45}
+.rrow .nm{font-size:14px;line-height:1.25}.rrow .nm small{display:block;color:var(--head);font-size:12px}
+.rrow .val{font-weight:500;text-align:end}
+.trk{position:relative;height:26px}
+.trk .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.trk .thin{position:absolute;top:12px;height:2px;background:var(--s1);opacity:.55;border-radius:1px}
+.trk .thick{position:absolute;top:8px;height:10px;background:var(--s1);border-radius:4px}
+.trk .dot{position:absolute;top:6px;width:14px;height:14px;margin-inline-start:-7px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
+.trk .bar{position:absolute;top:5px;height:16px;inset-inline-start:0;background:var(--s1);border-start-end-radius:4px;border-end-end-radius:4px}
+.axis{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 54px;gap:10px;padding:0 6px}
+.axis>div{position:relative;height:18px;border-top:1px solid var(--pale)}
+.axis>div>span{position:absolute;top:3px;transform:translateX(-50%);font-size:11px;color:var(--head);font-variant-numeric:tabular-nums}
+[dir=rtl] .axis>div>span{transform:translateX(50%)}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:26px;align-items:start}
+@media(max-width:820px){.cal{grid-template-columns:minmax(0,1fr)}}
+.cal>div{display:flex;flex-direction:column;gap:14px}
+.meter{display:flex;flex-direction:column;gap:5px}
+.meter .top2{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.meter .top2 b{font:400 24px Kodchasan,sans-serif;color:var(--teal)}
+.mt{position:relative;height:12px;background:var(--pale);border-radius:6px}
+.mt i{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--s1);border-radius:6px}
+.mt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.sc .pt{fill:var(--s1);opacity:.55}
+.sc .diag{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3}
+.sc .hl{fill:none;stroke:var(--ink);stroke-width:1.5}
+.mgrid{display:grid;grid-template-columns:minmax(0,760px) minmax(170px,1fr);gap:32px;align-items:center;margin-top:14px}
+.mside{display:flex;flex-direction:column;gap:16px;border-inline-start:1px solid var(--mid);padding-inline-start:26px}
+.mside h3{margin:0;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--teal)}
+.mstat{display:flex;gap:12px;align-items:center}.mstat i{flex:none;width:6px;height:40px;border-radius:3px}
+.mstat b{display:block;font:400 30px Kodchasan,sans-serif;color:var(--teal);line-height:1.1}.mstat em{font-style:normal;font-size:13px;color:var(--head)}
+@media(max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr)}.mside{border:0;padding:0;flex-direction:row;flex-wrap:wrap;gap:14px 26px}.mside h3{width:100%}}
+.find{padding:14px 18px;border:1px solid var(--head);border-radius:8px;border-inline-start:6px solid var(--gold)}
+.cases{background:var(--pale);border-top:2px solid var(--gold);padding:48px max(5vw,16px) 56px}
+.cases .wrap{max-width:1040px;margin:0 auto}
+.tbl{background:var(--card);border-radius:0 0 0 48px;padding:8px 18px 18px;margin-top:26px}
+[dir=ltr] .tbl{border-radius:0 0 48px 0}
+.foot{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav class="nav" data-ta="navLabel">
+    <a class="tab" data-link="cases" data-t="navCases"></a>
+    <a class="tab" data-link="data" aria-current="page" data-t="navData"></a>
+    <button class="lang" id="lang" type="button">English</button>
+    <a class="adv" data-link="site" data-t="navSite"></a>
+  </nav>
+  <div class="brand"><b>HAIR OUTLOOK</b><span>ADVISOR AREA · DEMO</span></div>
+</div></header>
+<p class="demo" data-t="demo"></p>
+
+<main class="page">
+  <div class="phead">
+    <div><h1 class="sw" data-t="h1"></h1><p class="lede" data-t="lede"></p></div>
+    <div class="filter"><span class="lbl" id="flab" data-t="fLabel"></span><div class="seg" id="filter" role="group" aria-labelledby="flab"></div></div>
+  </div>
+
+  <div class="meds" id="tiles"></div>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="chead"><h2 data-t="c1"></h2><span class="chip tag" data-t="synth"></span></div>
+      <div class="rc" id="c1"></div>
+      <div class="legend"><span data-t="c1l1"></span><span data-t="c1l2"></span><span data-t="c1l3"></span></div>
+    </section>
+    <section class="card">
+      <div class="chead"><h2 data-t="c2"></h2><span class="chip tag" data-t="synth"></span></div>
+      <p class="small muted" data-t="c2sub"></p>
+      <div class="rc" id="c2"></div>
+      <p class="small muted" data-t="c2note"></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="chead"><h2 data-t="c3"></h2><span class="chip tag" data-t="synth"></span></div>
+    <div class="cal">
+      <div>
+        <div id="meters" style="display:flex;flex-direction:column;gap:18px"></div>
+        <p class="small muted" data-t="c3note"></p>
+      </div>
+      <div>
+        <div class="small muted" data-t="scY"></div>
+        <div class="cw"><svg class="chart sc" id="sc" viewBox="0 0 400 300" role="img" data-ta="scAria"></svg><div class="tip" id="tip2"></div></div>
+        <div class="small muted" style="text-align:center" data-t="scX"></div>
+        <div class="legend"><span><i style="background:var(--s1);border-radius:50%;width:10px;height:10px"></i><span data-t="scL1"></span></span><span><i style="background:var(--ink);height:2px;vertical-align:4px"></i><span data-t="scL2"></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="chead"><h2 data-t="c4"></h2><span class="chip tag" data-t="measured"></span></div>
+    <div class="find" data-t="c4find"></div>
+    <div class="mgrid">
+      <div>
+        <div class="small muted" data-t="c4y"></div>
+        <div class="cw"><svg class="chart" id="mc" viewBox="0 0 560 280" role="img" data-ta="mcAria"></svg><div class="tip" id="tip3"></div></div>
+        <div class="small muted" style="text-align:center" data-t="xTitle"></div>
+        <div class="legend"><span><i style="background:var(--s2);border-radius:50%;width:10px;height:10px"></i><span data-t="c4l1"></span></span><span><i style="background:var(--s1);height:3px;vertical-align:4px"></i><span data-t="c4l2"></span></span><span><i style="background:var(--band2)"></i><span data-t="c4l3"></span></span></div>
+      </div>
+      <aside class="mside" id="mside"></aside>
+    </div>
+    <p class="small muted" data-t="c4note"></p>
+  </section>
+
+</main>
+<section class="cases"><div class="wrap">
+    <h2 class="sw" data-t="c5"></h2>
+    <p class="lede" data-t="c5sub"></p>
+    <div class="tbl tw"><table><thead><tr><th data-t="thP"></th><th class="r" data-t="thN"></th><th class="r" data-t="thMed"></th><th class="r" data-t="th80"></th><th class="r" data-t="thResp"></th><th class="r" data-t="thIn"></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+<p class="foot" data-t="foot"></p>
+
+<script>
+(function(){
+var S=[{"m":0,"v":56.9,"r":98.9},{"m":1,"v":66.6,"r":98.7},{"m":3,"v":82.8,"r":99.0},{"m":6,"v":95.3,"r":99.0},{"m":9,"v":97.5,"r":98.9},{"m":12,"v":98.8,"r":99.3},{"m":15,"v":99.0,"r":99.0},{"m":18,"v":98.9,"r":99.1}];
+var T={he:{
+ title:"Hair Outlook · ניתוח נתונים",navLabel:"ניווט באזור היועצים",navCases:"תיקי לקוחות",navData:"ניתוח נתונים",navSite:"לאתר הלקוחות",
+ demo:"<b>הדגמה.</b> 240 המקרים כאן סינתטיים ונוצרו מהמספרים הזמניים של המודל. הם מראים איך הדף יעבוד, לא תוצאות אמיתיות.",
+ h1:"ניתוח נתונים",lede:"מה קרה בפועל אצל הלקוחות, האם התחזית עומדת במבחן, ומה נמדד מהתמונות.",
+ fLabel:"פרוטוקול",all:"הכול",protos:["iPRF","iPRF + נוגד DHT","iPRF + אקסוזומים","אקסוזומים","PRP"],
+ t1:"מקרים במאגר",t2:"עם מעקב בחודש 6",t2s:function(p){return N(p)+" מהמקרים";},t3:"שינוי חציוני בחודש 6",t3s:"בכמות השיער באזור המטופל",t4:"תגובה נראית לעין",t4s:"שיפור של 5% ומעלה",
+ synth:"נתונים סינתטיים",measured:"נמדד מהתמונות",
+ c1:"שינוי בחודש 6 לפי פרוטוקול (%)",c1l1:"נקודה: חציון",c1l2:"פס עבה: החצי האמצעי של הלקוחות",c1l3:"קו דק: 8 מכל 10 לקוחות",
+ nCases:function(n){return N(n)+" מקרים";},
+ tipP:function(nm,n,m,a,b,c,d){return"<b>"+nm+"</b> · "+N(n)+" מקרים<br>חציון "+N(m)+"<br>החצי האמצעי "+N(a)+" עד "+N(b)+"<br>8 מכל 10: "+N(c)+" עד "+N(d);},
+ c2:"מה הומלץ מול מה בוצע",c2sub:"שינוי חציוני בחודש 6 (%) לפי מידת ההתמדה בתוכנית שהומלצה.",adh:["השלימו את כל הטיפולים","החסירו טיפול אחד","הפסיקו מוקדם"],
+ c2note:"זו הסיבה שההמלצה ומה שבוצע נשמרים בנפרד: התחזית ניתנת לפני שיודעים מי יתמיד.",
+ tipA:function(nm,n,m){return"<b>"+nm+"</b><br>"+N(n)+" מקרים · חציון "+N(m);},
+ c3:"האם התחזית עומדת במבחן",m1:"תוצאות בתוך הטווח הרחב",m2:"תוצאות בתוך טווח הבדיקה",target:function(x){return"יעד "+N(x+"%");},
+ c3note:"המאגר נוצר מאותו מודל זמני, ולכן הגרף מראה איך הבדיקה תיקרא ולא אם המודל צודק. עם נתוני המרפאה, אחוז נמוך מהיעד יאמר שהטווחים צרים מדי.",
+ scY:"תוצאה בפועל בחודש 6 (%)",scX:"תחזית: השינוי הצפוי בחודש 6 (%)",scAria:"פיזור של תחזית מול תוצאה בפועל",scL1:"מקרה אחד",scL2:"על הקו: התוצאה שווה לתחזית",
+ tipS:function(p,a,nm){return"תחזית "+N(p)+" · בפועל "+N(a)+"<br>"+nm;},
+ c4:"מה נמדד מתמונות ההדגמה",
+ c4find:"סדרת האיורים שבאתר הלקוחות נמדדה באותה שיטה שמודדת צילומים. כבר מחודש 1 היא מראה יותר שיער מהקצה העליון של התחזית. בחודש 6 נמדד "+N("+67%")+", מול צפי של "+N("+26%")+".",
+ c4y:"שינוי בכיסוי השיער בקודקוד לעומת חודש 0 (%)",mcAria:"מדידה מסדרת האיורים מול טווח התחזית",xTitle:"חודשים מהטיפול הראשון",m6h:"בחודש 6",ms1:"נמדד בסדרת האיורים",ms2:"צפוי לפי התחזית",ms3:"הקצה העליון של הטווח",
+ c4l1:"נמדד מסדרת האיורים",c4l2:"צפי",c4l3:"8 מכל 10 לקוחות",
+ tipM:function(m,v,g,a,b){return"חודש "+m+"<br>נמדד "+N(v)+"<br>צפי "+N(g)+" · טווח "+N(a)+" עד "+N(b);},
+ c4note:"המדידה גסה: שיטת הבהירות מתאימה רק לשיער כהה על עור בהיר, והיא מגיעה לרוויה כשהכיסוי מתקרב ל-100%. התחזית כאן היא המודל הזמני לפרופיל של המקרה C-0193. המסקנה: לפני שתמונה מוצגת ללקוח צריך למדוד אותה מול התחזית, וזה מה שהבדיקה בתיק הלקוח עושה.",
+ c5:"סיכום לפי פרוטוקול",c5sub:"מקרים עם מעקב בחודש 6, לפי הפרוטוקול שבוצע. מאגר סינתטי, להדגמה בלבד.",thP:"פרוטוקול",thN:"מקרים עם מעקב",thMed:"חציון",th80:"8 מכל 10 לקוחות",thResp:"תגובה נראית לעין",thIn:"בתוך טווח התחזית",to:" עד ",
+ foot:"בדף הזה רק המדידה מסדרת האיורים אמיתית. כל שאר הנתונים סינתטיים ויוחלפו בנתוני המרפאה."
+},en:{
+ title:"Hair Outlook · Data analysis",navLabel:"Advisor area navigation",navCases:"Customer files",navData:"Data analysis",navSite:"Customer site",
+ demo:"<b>Demo.</b> The 240 cases here are synthetic, generated from the model's placeholder numbers. They show how the page will work, not real results.",
+ h1:"Data analysis",lede:"What actually happened to customers, whether the forecast holds up, and what was measured from the images.",
+ fLabel:"Protocol",all:"All",protos:["iPRF","iPRF + anti-DHT","iPRF + exosomes","Exosomes","PRP"],
+ t1:"Cases in the cohort",t2:"With a month 6 follow-up",t2s:function(p){return N(p)+" of cases";},t3:"Median change at month 6",t3s:"hair count in the treated zone",t4:"Visible response",t4s:"a gain of 5% or more",
+ synth:"Synthetic data",measured:"Measured from the images",
+ c1:"Change at month 6 by protocol (%)",c1l1:"Dot: median",c1l2:"Thick bar: the middle half of customers",c1l3:"Thin line: 8 in 10 customers",
+ nCases:function(n){return N(n)+" cases";},
+ tipP:function(nm,n,m,a,b,c,d){return"<b>"+nm+"</b> · "+N(n)+" cases<br>Median "+N(m)+"<br>Middle half "+N(a)+" to "+N(b)+"<br>8 in 10: "+N(c)+" to "+N(d);},
+ c2:"Advised against completed",c2sub:"Median change at month 6 (%) by how closely the advised plan was followed.",adh:["Completed every session","Missed one session","Stopped early"],
+ c2note:"This is why the advice and what was done are stored apart: the forecast is given before anyone knows who will stick with the plan.",
+ tipA:function(nm,n,m){return"<b>"+nm+"</b><br>"+N(n)+" cases · median "+N(m);},
+ c3:"Does the forecast hold up",m1:"Results inside the wide range",m2:"Results inside the check band",target:function(x){return"Target "+N(x+"%");},
+ c3note:"The cohort is generated from the same placeholder model, so this shows how the check will read, not whether the model is right. With clinic data, a share below the target means the ranges are too narrow.",
+ scY:"Actual result at month 6 (%)",scX:"Forecast: expected change at month 6 (%)",scAria:"Scatter of forecast against actual result",scL1:"One case",scL2:"On the line: result equals forecast",
+ tipS:function(p,a,nm){return"Forecast "+N(p)+" · actual "+N(a)+"<br>"+nm;},
+ c4:"What was measured from the demo images",
+ c4find:"The illustration series on the customer site was measured with the same method that measures photos. From month 1 it already shows more hair than the top of the forecast range. At month 6 it measures "+N("+67%")+", against an expected "+N("+26%")+".",
+ c4y:"Change in vertex hair coverage compared with month 0 (%)",mcAria:"Measurement of the illustration series against the forecast range",xTitle:"Months since the first session",m6h:"At month 6",ms1:"Measured in the illustrations",ms2:"Expected by the forecast",ms3:"Top of the forecast range",
+ c4l1:"Measured from the illustration series",c4l2:"Expected",c4l3:"8 in 10 customers",
+ tipM:function(m,v,g,a,b){return"Month "+m+"<br>Measured "+N(v)+"<br>Expected "+N(g)+" · range "+N(a)+" to "+N(b);},
+ c4note:"The measurement is rough: the brightness method only suits dark hair on light skin, and it saturates as coverage nears 100%. The forecast here is the placeholder model for case C-0193's profile. The takeaway: an image has to be measured against the forecast before a customer sees it, which is what the check in the customer file does.",
+ c5:"Summary by protocol",c5sub:"Cases with a month 6 follow-up, by the protocol carried out. Synthetic cohort, for the demo only.",thP:"Protocol",thN:"Cases with follow-up",thMed:"Median",th80:"8 in 10 customers",thResp:"Visible response",thIn:"Inside the forecast range",to:" to ",
+ foot:"On this page only the measurement of the illustration series is real. All other data is synthetic and will be replaced by clinic data."
+}};
+var LINKS={cases:"index.html",data:"analysis.html",site:"../demo/index.html"};
+var NS="http://www.w3.org/2000/svg";
+function $(id){return document.getElementById(id);}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f);}
+var lang="he";try{var sv=localStorage.getItem("ho-lang");if(sv==="en"||sv==="he")lang=sv;}catch(e){}
+function t(k){var v=T[lang][k];if(typeof v==="function")return v.apply(null,Array.prototype.slice.call(arguments,1));return v===undefined?k:v;}
+function N(s){return'<span class="num">'+s+"</span>";}
+function sg(v){return(v>=0?"+":"")+Math.round(v)+"%";}
+function pc(v){return Math.round(v)+"%";}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="he"?"rtl":"ltr";
+  each("[data-t]",function(e){e.innerHTML=t(e.dataset.t);});
+  each("[data-ta]",function(e){e.setAttribute("aria-label",t(e.dataset.ta));});
+  $("lang").textContent=lang==="he"?"English":"עברית";
+  document.title=t("title");
+  render();
+}
+each("a[data-link]",function(a){if(a.getAttribute("aria-current"))return;var u=LINKS[a.dataset.link];a.href=u;if(/^https?:/.test(u)){a.target="_blank";a.rel="noopener";}});
+$("lang").addEventListener("click",function(){lang=lang==="he"?"en":"he";try{localStorage.setItem("ho-lang",lang);}catch(e){}applyLang();});
+/* placeholder forecast, same numbers as estimator/baseline.py: iPRF 24.0 x Norwood 3 factor 1.1 */
+var TAU=2.2,G6=26.4,SD6=0.45*G6+6,NORM=1-Math.exp(-6/TAU);
+function med(m){return G6*(1-Math.exp(-m/TAU))/NORM;}
+function sd(m){return SD6*Math.min(1,m/6);}
+function q(m,z){return med(m)+z*sd(m);}
+function bandPath(X,Y,z){var a=[],b=[];for(var m=0;m<=18;m+=0.25){a.push(X(m).toFixed(1)+" "+Y(q(m,z)).toFixed(1));b.unshift(X(m).toFixed(1)+" "+Y(q(m,-z)).toFixed(1));}return"M"+a.concat(b).join("L")+"Z";}
+function medPath(X,Y){var a=[];for(var m=0;m<=18;m+=0.25)a.push(X(m).toFixed(1)+" "+Y(med(m)).toFixed(1));return"M"+a.join("L");}
+
+/* ---- synthetic cohort: placeholder gains from the customer demo, spread from estimator/baseline.py ---- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};}
+var rnd=rng(11),PG=[22,26,25,18,18],PW=[0.34,0.2,0.16,0.1,0.2],SF=[1.2,1.1,1.1,1.0,0.75,1.15,0.95],AF=[1.05,0.95,0.6],AW=[0.62,0.25,0.13],C=[];
+function pickW(w){var r=rnd(),s=0;for(var i=0;i<w.length;i++){s+=w[i];if(r<s)return i;}return w.length-1;}
+function gauss(){var u=Math.max(rnd(),1e-9),v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+for(var i=0;i<240;i++){var p=pickW(PW),g=PG[p]*SF[Math.floor(rnd()*SF.length)],s=0.45*g+6,a=pickW(AW);
+  C.push({p:p,pred:g,sd:s,adh:a,fu:rnd()<0.8,act:g*AF[a]+s*gauss()});}
+function qt(arr,f){if(!arr.length)return NaN;var a=arr.slice().sort(function(x,y){return x-y;}),i=(a.length-1)*f,l=Math.floor(i),h=Math.ceil(i);return a[l]+(a[h]-a[l])*(i-l);}
+function stats(rows){var v=rows.map(function(c){return c.act;});
+  return{n:rows.length,med:qt(v,.5),p10:qt(v,.1),p25:qt(v,.25),p75:qt(v,.75),p90:qt(v,.9),
+    resp:rows.length?100*rows.filter(function(c){return c.act>=5;}).length/rows.length:NaN,
+    in80:rows.length?100*rows.filter(function(c){return Math.abs(c.act-c.pred)<=1.28*c.sd;}).length/rows.length:NaN,
+    in50:rows.length?100*rows.filter(function(c){return Math.abs(c.act-c.pred)<=0.674*c.sd;}).length/rows.length:NaN};}
+var filter=-1;
+function tipOn(tip,wrap,ev,html){var r=wrap.getBoundingClientRect();tip.innerHTML=html;tip.style.display="block";tip.style.left=(ev.clientX-r.left)+"px";tip.style.top=(ev.clientY-r.top-6)+"px";}
+
+/* ---- scatter frame ---- */
+var sc=$("sc"),SW=400,SH=300,SL=40,SR=12,ST=10,SB=26,XA=10,XM=35,Y0=-30,Y1=80;
+function sx(v){return SL+(v-XA)/(XM-XA)*(SW-SL-SR);}function sy(v){return ST+(1-(v-Y0)/(Y1-Y0))*(SH-ST-SB);}
+[-20,0,20,40,60,80].forEach(function(v){el("line",{x1:SL,x2:SW-SR,y1:sy(v),y2:sy(v),class:"grid"},sc);var a=el("text",{x:SL-7,y:sy(v)+4,"text-anchor":"end",class:"ax"},sc);a.textContent=(v>0?"+":"")+v;});
+[10,15,20,25,30,35].forEach(function(v){var a=el("text",{x:sx(v),y:SH-SB+16,"text-anchor":"middle",class:"ax"},sc);a.textContent="+"+v;});
+el("line",{x1:sx(10),y1:sy(10),x2:sx(35),y2:sy(35),class:"diag"},sc);
+var spts=el("g",{},sc),shl=el("circle",{r:6,class:"hl",visibility:"hidden"},sc),shit=el("rect",{x:SL,y:ST,width:SW-SL-SR,height:SH-ST-SB,fill:"transparent"},sc),cur=[];
+shit.addEventListener("pointermove",function(ev){
+  var r=sc.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*SW,py=(ev.clientY-r.top)/r.height*SH,b=null,bd=1e9;
+  cur.forEach(function(c){var d=Math.pow(sx(c.pred)-px,2)+Math.pow(sy(c.act)-py,2);if(d<bd){bd=d;b=c;}});
+  if(!b||bd>900){$("tip2").style.display="none";shl.setAttribute("visibility","hidden");return;}
+  shl.setAttribute("cx",sx(b.pred));shl.setAttribute("cy",sy(b.act));shl.setAttribute("visibility","visible");
+  var t2=$("tip2");t2.innerHTML=t("tipS",sg(b.pred),sg(b.act),t("protos")[b.p]);t2.style.display="block";t2.style.left=(sx(b.pred)/SW*100)+"%";t2.style.top=(sy(b.act)/SH*100)+"%";
+});
+shit.addEventListener("pointerleave",function(){$("tip2").style.display="none";shl.setAttribute("visibility","hidden");});
+
+/* ---- measured series against the forecast ---- */
+var mc=$("mc"),W=560,H=280,L=40,R=16,TT=12,B=24,YMAX=80;
+function X(m){return L+m/18*(W-L-R);}function Y(v){return TT+(1-v/YMAX)*(H-TT-B);}
+[0,20,40,60,80].forEach(function(v){el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:"grid"},mc);var a=el("text",{x:L-8,y:Y(v)+4,"text-anchor":"end",class:"ax"},mc);a.textContent=(v?"+":"")+v;});
+[0,3,6,9,12,15,18].forEach(function(m){var a=el("text",{x:X(m),y:H-B+16,"text-anchor":"middle",class:"ax"},mc);a.textContent=m;});
+el("path",{d:bandPath(X,Y,1.28),class:"b2"},mc);el("path",{d:medPath(X,Y),class:"med"},mc);
+S.forEach(function(s){s.c=100*(s.v/S[0].v-1);});
+el("path",{d:"M"+S.map(function(s){return X(s.m).toFixed(1)+" "+Y(s.c).toFixed(1);}).join("L"),class:"l2"},mc);
+S.forEach(function(s){el("circle",{cx:X(s.m),cy:Y(s.c),r:5,class:"p2"},mc);});
+[3].forEach(function(i){var s=S[i],a=el("text",{x:X(s.m)-10,y:Y(s.c)-8,"text-anchor":"end",class:"dl"},mc);a.textContent=sg(s.c);});
+var lastS=S[S.length-1],la=el("text",{x:X(lastS.m),y:Y(lastS.c)-11,"text-anchor":"end",class:"dl"},mc);la.textContent=sg(lastS.c);
+var lb=el("text",{x:X(18),y:Y(med(18))+17,"text-anchor":"end",class:"dl"},mc);lb.textContent=sg(med(18));
+var mh=el("line",{y1:TT,y2:H-B,class:"hov",visibility:"hidden"},mc),mhit=el("rect",{x:L,y:TT,width:W-L-R,height:H-TT-B,fill:"transparent"},mc);
+mhit.addEventListener("pointermove",function(ev){
+  var r=mc.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*W,b=S[0];S.forEach(function(s){if(Math.abs(X(s.m)-px)<Math.abs(X(b.m)-px))b=s;});
+  mh.setAttribute("x1",X(b.m));mh.setAttribute("x2",X(b.m));mh.setAttribute("visibility","visible");
+  var t3=$("tip3");t3.innerHTML=t("tipM",b.m,sg(b.c),sg(med(b.m)),sg(q(b.m,-1.28)),sg(q(b.m,1.28)));t3.style.display="block";t3.style.left=(X(b.m)/W*100)+"%";t3.style.top=(Y(b.c)/H*100)+"%";
+});
+mhit.addEventListener("pointerleave",function(){$("tip3").style.display="none";mh.setAttribute("visibility","hidden");});
+
+function render(){
+  var P=t("protos"),fu=C.filter(function(c){return c.fu;}),sel=filter<0?C:C.filter(function(c){return c.p===filter;}),selFu=sel.filter(function(c){return c.fu;}),st=stats(selFu);
+  /* filter buttons */
+  var f=$("filter");f.innerHTML="";[-1,0,1,2,3,4].forEach(function(i){var b=document.createElement("button");b.type="button";b.textContent=i<0?t("all"):P[i];b.setAttribute("aria-pressed",i===filter?"true":"false");
+    b.addEventListener("click",function(){filter=i;render();});f.appendChild(b);});
+  /* tiles */
+  $("tiles").innerHTML=[[t("t1"),N(sel.length),""],[t("t2"),N(selFu.length),t("t2s",pc(100*selFu.length/sel.length))],[t("t3"),N(sg(st.med)),t("t3s")],[t("t4"),N(pc(st.resp)),t("t4s")]]
+    .map(function(x){return'<div class="med"><i>'+x[1]+"</i><h3>"+x[0]+"</h3><p>"+x[2]+"</p></div>";}).join("");
+  /* chart 1: ranges by protocol, scale -20..70 */
+  var A=-20,Z=70;function px(v){return Math.max(0,Math.min(100,100*(v-A)/(Z-A)));}
+  var per=P.map(function(nm,i){return{nm:nm,i:i,s:stats(fu.filter(function(c){return c.p===i;}))};});
+  $("c1").innerHTML=per.map(function(o){var s=o.s;
+    return'<div class="rrow'+(filter>=0&&filter!==o.i?" dim":"")+'" data-i="'+o.i+'"><div class="nm">'+o.nm+"<small>"+t("nCases",s.n)+'</small></div><div class="trk"><span class="zero" style="inset-inline-start:'+px(0)+'%"></span><span class="thin" style="inset-inline-start:'+px(s.p10)+"%;width:"+(px(s.p90)-px(s.p10))+'%"></span><span class="thick" style="inset-inline-start:'+px(s.p25)+"%;width:"+(px(s.p75)-px(s.p25))+'%"></span><span class="dot" style="inset-inline-start:'+px(s.med)+'%"></span></div><div class="val">'+N(sg(s.med))+"</div></div>";}).join("")+
+    '<div class="axis"><i></i><div>'+[-20,0,20,40,60].map(function(v){return'<span style="inset-inline-start:'+px(v)+'%"><span class="num">'+(v>0?"+":"")+v+"</span></span>";}).join("")+'</div><i></i></div><div class="tip" id="tip1"></div>';
+  each("#c1 .rrow",function(r){var o=per[+r.dataset.i],s=o.s;
+    r.addEventListener("pointermove",function(ev){tipOn($("tip1"),$("c1"),ev,t("tipP",o.nm,s.n,sg(s.med),sg(s.p25),sg(s.p75),sg(s.p10),sg(s.p90)));});
+    r.addEventListener("pointerleave",function(){$("tip1").style.display="none";});});
+  /* chart 2: adherence, scale 0..40 */
+  var ad=t("adh").map(function(nm,i){return{nm:nm,s:stats(selFu.filter(function(c){return c.adh===i;}))};});
+  $("c2").innerHTML=ad.map(function(o,i){var m=isNaN(o.s.med)?0:o.s.med;
+    return'<div class="rrow" data-i="'+i+'"><div class="nm">'+o.nm+"<small>"+t("nCases",o.s.n)+'</small></div><div class="trk"><span class="bar" style="width:'+Math.max(0,Math.min(100,m/40*100))+'%"></span></div><div class="val">'+(o.s.n?N(sg(m)):"")+"</div></div>";}).join("")+
+    '<div class="axis"><i></i><div>'+[0,10,20,30,40].map(function(v){return'<span style="inset-inline-start:'+(v/40*100)+'%"><span class="num">'+(v?"+":"")+v+"</span></span>";}).join("")+'</div><i></i></div><div class="tip" id="tipA"></div>';
+  each("#c2 .rrow",function(r){var o=ad[+r.dataset.i];
+    r.addEventListener("pointermove",function(ev){tipOn($("tipA"),$("c2"),ev,t("tipA",o.nm,o.s.n,sg(o.s.med)));});
+    r.addEventListener("pointerleave",function(){$("tipA").style.display="none";});});
+  /* meters */
+  $("meters").innerHTML=[["m1",st.in80,80],["m2",st.in50,50]].map(function(m){
+    return'<div class="meter"><div class="top2"><span>'+t(m[0])+"</span><b>"+N(pc(m[1]))+'</b></div><div class="mt"><i style="width:'+m[1]+'%"></i><u style="inset-inline-start:'+m[2]+'%"></u></div><div class="small muted">'+t("target",m[2])+"</div></div>";}).join("");
+  /* scatter */
+  cur=selFu;while(spts.firstChild)spts.removeChild(spts.firstChild);
+  cur.forEach(function(c){el("circle",{cx:sx(c.pred).toFixed(1),cy:sy(Math.max(Y0,Math.min(Y1,c.act))).toFixed(1),r:3,class:"pt"},spts);});
+  $("mside").innerHTML="<h3>"+t("m6h")+"</h3>"+[["ms1",S[3].c,"var(--s2)"],["ms2",med(6),"var(--s1)"],["ms3",q(6,1.28),"var(--band2)"]].map(function(m){return'<div class="mstat"><i style="background:'+m[2]+'"></i><div><b>'+N(sg(m[1]))+"</b><em>"+t(m[0])+"</em></div></div>";}).join("");
+  /* table */
+  $("tb").innerHTML=per.map(function(o){var s=o.s;return"<tr"+(filter===o.i?' style="background:var(--bg)"':"")+"><td>"+o.nm+"</td><td class='r'>"+N(s.n)+"</td><td class='r'>"+N(sg(s.med))+"</td><td class='r'>"+N(sg(s.p10))+t("to")+N(sg(s.p90))+"</td><td class='r'>"+N(pc(s.resp))+"</td><td class='r'>"+N(pc(s.in80))+"</td></tr>";}).join("");
+}
+applyLang();
+})();
+</script>
+</body>
+</html>

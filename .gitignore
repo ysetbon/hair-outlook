@@ -19,3 +19,4 @@ __pycache__/
 
 # Generated editorial illustration, not patient data
 !web/demo/assets/hair-inspiration.jpg
+_site/
