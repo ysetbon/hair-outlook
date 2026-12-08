@@ -16,3 +16,6 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .venv/
+
+# Generated editorial illustration, not patient data
+!web/demo/assets/hair-inspiration.jpg
