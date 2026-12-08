@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hair Outlook demo</title>
+<title>Hair Outlook · A fuller outlook</title>
 <meta name="claude:search" content="A working demo of a patient expectation estimator for non-surgical hair restoration such as iPRF and PRP, in Hebrew with an English switch. A person enters diagnosis, stage and protocol, and sees an expected hair density change range over 18 months, a top-down before and after head rendering, a session plan, similar past cases and the published evidence. Airy white clinic look with steel blue-grey panels, thin headings, gold brush strokes and round medallions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@300;400&family=Noto+Sans+Hebrew:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -58,12 +58,29 @@ select option{color:#274651;background:#fff}
 .seg button[aria-pressed=true]{background:var(--head);color:var(--bg);font-weight:400}
 input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 </style>
-<section class="consult"><form id="intake" onsubmit="return false">
-  <h1 data-t="formTitle">תיאום ציפיות לפני שמתחילים</h1>
+
+<section class="hero wrap" aria-labelledby="heroTitle">
+  <div class="hero-copy">
+    <div class="eyebrow" data-t="heroEyebrow">שיער. ביטחון. התחלה חדשה.</div>
+    <h1 id="heroTitle" data-t="heroTitle">לדמיין שיער מלא יותר. להרגיש שוב אתם.</h1>
+    <p class="hero-lede" data-t="heroLede">הצעד הראשון לשינוי מתחיל בתמונה של מה שאפשר. גלו איך מסע אישי לשיער מלא יותר יכול להיראות.</p>
+    <a class="cta" href="#consult" data-t="heroCta">בואו נבנה את התחזית שלכם</a>
+    <a class="text-link" href="#est" data-t="heroSecondary">קודם, לראות דוגמה</a>
+    <div class="hero-points"><span data-t="heroPoint1">פרופיל אישי</span><span data-t="heroPoint2">תמונה לאורך זמן</span><span data-t="heroPoint3">תוכנית ברורה</span></div>
+  </div>
+  <figure class="hero-image">
+    <img src="assets/hair-inspiration.jpg" width="1024" height="1280" fetchpriority="high" alt="" id="heroPortrait">
+    <div class="portrait-caption"><span class="eyebrow" data-t="portraitEyebrow">מבט קדימה</span><p data-t="portraitTitle">יותר שיער.<br>יותר אתם.</p></div>
+    <figcaption data-t="portraitNote">תמונת השראה שנוצרה ב-AI · אינה תוצאת טיפול או תחזית</figcaption>
+  </figure>
+</section>
+<div class="sample-bar wrap"><div><span class="eyebrow" id="sampleLabel"></span><p data-t="sampleIntro">מתחילים באפשרות חיובית. ממשיכים עם הסיפור שלכם.</p></div><button type="button" id="resetSample" data-t="resetSample">טעינת דוגמה מחדש</button></div>
+<section class="consult" id="consult"><form id="intake" onsubmit="return false">
+  <h2 data-t="formTitle">המסע שלכם מתחיל כאן</h2><p class="consult-intro" data-t="sampleProfile">דוגמה: בן 32, הידלדלות מוקדמת בקודקוד, iPRF ושגרת טיפול ביתית עקבית. אפשר לשנות כל פרט.</p>
   <div class="fields">
     <label class="f"><span data-t="fLoss">אבחנה (מהאבחון הטריכולוגי)</span><select id="loss"></select></label>
     <div class="f"><span data-t="fSex">מין</span><div class="seg" id="sexSeg"><button type="button" data-v="m" aria-pressed="true" data-t="male">גבר</button><button type="button" data-v="f" aria-pressed="false" data-t="female">אישה</button></div></div>
-    <label class="f"><span><span data-t="fAge">גיל</span>: <b id="ageOut">34</b></span><input type="range" id="age" min="18" max="70" value="34"></label>
+    <label class="f"><span><span data-t="fAge">גיל</span>: <b id="ageOut">32</b></span><input type="range" id="age" min="18" max="70" value="32"></label>
     <label class="f" id="fStage"><span id="stageLbl"></span><select id="stage"></select></label>
     <label class="f" id="fDur"><span data-t="fDur">כמה זמן השיער מידלדל?</span><select id="dur"></select></label>
     <label class="f" id="fTeDur" hidden><span data-t="fTeDur">כמה זמן נמשכת הנשירה?</span><select id="teDur"></select></label>
@@ -86,7 +103,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 .noest .shot,.noest .caps{grid-template-columns:minmax(0,1fr);max-width:400px}
 </style>
 <section class="band" id="est" style="padding-bottom:28px"><div class="wrap" id="res" aria-live="polite">
-  <h2 class="sw" data-t="resTitle">התחזית שלך</h2>
+  <h2 class="sw" data-t="resTitle">לגלות את האפשרויות שלכם</h2>
   <div class="note" id="scope" hidden></div>
   <div class="headline est">
     <div class="cap" id="capBig"></div>
@@ -112,11 +129,11 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 </style>
 <svg class="arc" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V70C800 -8 400 -8 0 70Z" fill="var(--bg)"/><path d="M0 68C400 -10 800 -10 1200 68" fill="none" stroke="#e3a947" stroke-width="7"/></svg>
 <section class="band gal"><div class="wrap">
-  <div class="shot"><span class="badge num" id="badge">6</span>
+  <div class="shot"><span class="badge num" id="badge">9</span>
     <canvas id="cv0" width="560" height="560" aria-label="today"></canvas><canvas id="cv1" width="560" height="560" aria-label="projection"></canvas></div>
   <div class="caps cap"><span data-t="today">היום</span><span id="cap1"></span></div>
-  <div class="mrow est"><span data-t="month">חודש</span><input type="range" id="month" min="0" max="18" value="6" aria-label="month"></div>
-  <p class="fine" data-t="picNote">איור סכמטי המבוסס על התחזית, לא צילום. השינוי אמור להיראות מתון: הטיפולים מעבים אזורים מידלדלים, אינם מצמיחים שיער באזור קירח ואינם מזיזים את קו השיער. במוצר עצמו, אותם מספרים מנחים עריכה פוטוריאליסטית של התמונה של המטופל עצמו.</p>
+  <div class="mrow est"><span data-t="month">חודש</span><input type="range" id="month" min="0" max="18" value="9" aria-label="month"></div>
+  <p class="fine" data-t="picNote">איור של השינוי בצפיפות לפי מודל הדגמה עם נתוני דוגמה. אינו צילום או הבטחה לתוצאה. התאמה אישית לטיפול מתחילה באבחון מקצועי.</p>
 </div></section>
 
 <section class="band est" id="chartSec" style="padding-bottom:20px"><div class="wrap">
@@ -170,11 +187,29 @@ footer{background:var(--deep);color:#e7eff2;text-align:center;font-size:13px;fon
 </div></section>
 <footer data-t="foot">הדגמה עם נתוני דוגמה · אינה מהווה ייעוץ רפואי</footer>
 
+
+<style>
+:root[data-theme=light]{--bg:#faf8f3;--ink:#253f39;--head:#345a50;--pale:#eaf0e9;--mid:#b8c9bc;--line:#b3c6ba;--teal:#215c48;--deep:#183e32;--card:#fffefa;--gold:#bc9256}
+html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-weight:400}.top{box-shadow:none;border-bottom:1px solid #dde3d9}.brand b{font-size:21px}.brand span{font-size:9px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,80px);align-items:center;padding:48px 0 56px;max-width:1120px;margin-inline:auto;width:90%}
+.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--teal)}
+.hero h1{font-size:clamp(38px,4.5vw,64px);line-height:1.14;letter-spacing:-.04em;color:var(--deep);margin:24px 0;font-weight:400}
+.hero-lede{font-size:17px;line-height:1.9;max-width:38ch;color:var(--head);margin-bottom:28px}
+.cta{display:inline-flex;align-items:center;justify-content:center;padding:16px 26px;border-radius:40px;background:var(--deep);color:white;text-decoration:none;font-size:15px;box-shadow:0 8px 24px #183e3215;transition:background .2s,transform .2s}.cta:hover{background:#2a6752;transform:translateY(-2px)}
+.text-link{display:block;font-size:13px;margin-top:18px;text-underline-offset:5px}.hero-points{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:11px;margin-top:32px;color:var(--head)}.hero-points span::before{content:'✦';color:var(--gold);margin-inline-end:8px}
+.hero-image{position:relative;margin:0;isolation:isolate}.hero-image img{display:block;width:100%;height:530px;object-fit:cover;object-position:center 35%;border-radius:160px 160px 24px 24px;background:#e7dfd2}.portrait-caption{position:absolute;bottom:54px;inset-inline:26px;color:white;text-shadow:0 1px 10px #0007}.portrait-caption .eyebrow{color:white}.portrait-caption p{font-size:34px;margin:4px 0;max-width:14ch;line-height:1.2}.hero-image::after{content:'';position:absolute;inset:45% 0 30px;background:linear-gradient(transparent,#183e3288);border-radius:0 0 24px 24px;z-index:0;pointer-events:none}.portrait-caption{z-index:1}.hero-image figcaption{font-size:10px;line-height:1.5;text-align:center;margin-top:10px;min-height:20px;color:var(--head)}
+.sample-bar{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;width:90%}.sample-bar p{font-size:17px;margin:6px 0 0}.sample-bar button{padding:10px 18px;border:1px solid var(--line);background:transparent;border-radius:30px;font-size:12px;cursor:pointer;flex-shrink:0}.sample-bar button:hover{background:var(--pale)}
+.consult{border-radius:24px;padding:28px 32px;width:90%;border:1px solid #dce5d9}.consult h2{font-size:26px;text-align:center}.consult-intro{text-align:center;font-size:13px;margin:12px auto 24px;max-width:65ch}.consult .fields{margin-top:20px}.consult select,.consult .seg{background:var(--card);border-width:1px;border-radius:10px}.shot{border-radius:24px;box-shadow:0 18px 60px #183e3214;overflow:hidden}.shot canvas:first-of-type{border-radius:16px}.badge{border-radius:0 0 12px 12px}.big{font-weight:400}.sw::after{height:12px}.arc{height:34px}.band{padding-block:48px}.med i{border-width:1px}.cases{border-top-width:2px}
+@media(max-width:760px){html{scroll-padding-top:20px}.hero{grid-template-columns:1fr;gap:28px;padding:32px 0}.hero-copy{text-align:center}.hero h1{font-size:42px;max-width:14ch;margin:18px auto}.hero-lede{margin:0 auto 24px;font-size:15px}.hero-points{justify-content:center;margin-top:24px}.hero-image{max-width:440px;width:100%;margin:auto}.hero-image img{height:420px}.sample-bar{align-items:flex-start}.sample-bar p{font-size:14px}.sample-bar button{font-size:11px;padding:8px 12px}.consult{padding:24px 18px}.hero .eyebrow{font-size:10px}.kpi{padding-inline:12px}.nav button{padding-inline:8px;font-size:12px}.top .wrap{justify-content:center}.brand{order:-1;text-align:center}.top{padding-block:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
 <script>
 {
 const $=id=>document.getElementById(id),S=560,LR=s=>'⁦'+s+'⁩';
-const st={sex:'m',lang:'he'};
+const st={sex:'m',lang:'he',sample:true};
 const T={he:{
+ sampleLabel:'הדוגמה הנבחרת',customLabel:'הפרופיל שאתם בוחנים',portraitAlt:'תמונת השראה של גבר מחייך עם שיער כהה, מלא וגלי',
  lang:'English',stageM:'שלב נורווד',stageF:'שלב לודוויג',front:'מצח',
  capBig:m=>`שינוי צפוי בצפיפות השיער באזור המידלדל · חודש ${m}`,cap1:m=>`חודש ${m} · תחזית חציונית`,
  loss:['התקרחות אנדרוגנטית (דפוסית)','נשירה מפושטת (טלוגן אפלוביום)','אלופציה אראטה (קרחות עגולות)','טרם אובחן'],
@@ -196,12 +231,23 @@ const T={he:{
  caseHead:['מקרה','מין וגיל','שלב','משך','פרוטוקול','שערות לסמ״ר, חודש 0 עד 6','שינוי'],
  ev:[['+25%','עלייה בצפיפות','בסיכום של 17 קבוצות מחקר עלתה הצפיפות אחרי PRP מכ-142 לכ-178 שערות לסמ״ר. קבוצות צעירות השתפרו יותר.'],['+25','שערות לסמ״ר מעל פלצבו','PRP הוסיף צפיפות אך לא שינה בעקביות את עובי השערה. גברים הגיבו חזק יותר.'],['II–V','שלבי נורווד מתאימים','זו הקבוצה המתוארת כאידיאלית. iPRF נראה מועיל אך נחקר פחות; ערכי האקסוזומים ונוגדי ה-DHT כאן הם הערכה ראשונית.'],['6','חודשים: מכאן נשירה כרונית','הראיות לטיפול בנשירה כרונית מבוססות על מחקר פיילוט קטן, ולכן הטווח שם רחב.']],evLink:'למחקר'},
 en:{
+ heroEyebrow:'YOUR HAIR. YOUR CONFIDENCE. YOUR NEXT CHAPTER.',
+ heroTitle:'Imagine fuller hair. Feel like you again.',
+ heroLede:'Every new chapter starts with a little possibility. Explore what a personal journey towards fuller-looking hair could look like.',
+ heroCta:'Build my hair outlook',heroSecondary:'Explore the sample first',
+ heroPoint1:'Personal profile',heroPoint2:'Progress over time',heroPoint3:'A clear plan',
+ portraitEyebrow:'A FULLER OUTLOOK',portraitTitle:'More hair. More you.',
+ portraitNote:'AI-generated inspiration · not a treatment result or forecast',
+ sampleIntro:'Start with a positive possibility. Then make it your own.',resetSample:'Reset sample',
+ sampleProfile:'Sample: age 32, early crown thinning, iPRF and consistent home care. Change any detail to explore your own profile.',
+ sampleLabel:'THE FEATURED SAMPLE',customLabel:'YOUR EXPLORATION',
+ portraitAlt:'Illustrative portrait of a smiling man with full, textured dark hair',
  lang:'עברית',stageM:'Norwood stage',stageF:'Ludwig stage',front:'forehead',
  capBig:m=>`Expected hair density change in the thinning zone · month ${m}`,cap1:m=>`Month ${m} · median projection`,
- nav1:'Outlook',nav2:'Programme',nav3:'Similar cases',nav4:'Evidence',formTitle:'Aligning expectations before we start',
+ nav1:'Outlook',nav2:'Programme',nav3:'Similar cases',nav4:'Evidence',formTitle:'Your next chapter starts here',
  fLoss:'Diagnosis (from the trichological exam)',fSex:'Sex',male:'Male',female:'Female',fAge:'Age',fDur:'Thinning for how long?',fTeDur:'Shedding for how long?',fTeSev:'How much thinner does the hair look?',fProto:'Protocol',fAdh:'Home care adherence',fMeds:'Medication alongside',fHc:'Hair colour (for the picture)',
- resTitle:'Your outlook',kAbs:'Hairs per cm²',kRange:'Likely range (80% of patients)',kProb:'Chance of +10 hairs/cm² or more',today:'Today',month:'Month',
- picNote:'Schematic illustration drawn from the estimate, not a photo. The change is meant to look modest: these treatments thicken thinning areas, they do not regrow bald areas or move the hairline. In the product, the same numbers drive a photoreal edit of the patient\'s own photo.',
+ resTitle:'Explore your possibilities',kAbs:'Hairs per cm²',kRange:'Likely range (80% of patients)',kProb:'Chance of +10 hairs/cm² or more',today:'Today',month:'Month',
+ picNote:'Density illustration from a demo model using sample data. Not a photograph or a promised result. A personal treatment plan starts with a professional assessment.',
  chartTitle:'Over 18 months',lg1:'Median, with maintenance',lg2:'Middle half of patients',lg3:'80% of patients',lg4:'If sessions stop at month 6',
  planTitle:'Suggested programme',pl1:'Induction session',pl2:'Maintenance session',pl3:'Checkpoint: photos and trichoscopy',planNote:'Session counts and intervals are placeholders. The clinic sets them in its own protocol table.',
  caseTitle:'Similar past cases',caseSub:'The five most similar patients in the cohort and their measured change at month 6. (Synthetic cohort of 400 patients, for this demo only.)',
@@ -242,9 +288,9 @@ const stLabel=c=>t(c.sex=='m'?'stM':'stF')[STAGES[c.sex].findIndex(x=>x.c==c.sta
 function fill(id,vals,labels,def){const s=$(id),v=s.value;s.innerHTML=vals.map((x,i)=>`<option value="${x}">${labels[i]}</option>`).join('');s.value=vals.map(String).includes(v)?v:def}
 function fillStages(){const L=STAGES[st.sex];fill('stage',L.map(x=>x.c),t(st.sex=='m'?'stM':'stF'),L[st.sex=='m'?2:0].c);$('stageLbl').textContent=t(st.sex=='m'?'stageM':'stageF')}
 function applyLang(){document.documentElement.lang=st.lang;document.documentElement.dir=st.lang=='he'?'rtl':'ltr';
- document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('lang');
- fill('loss',LOSS,t('loss'),'aga');fill('dur',[0,1,2,3],t('dur'),1);fill('teDur',[0,1],t('teDur'),0);fill('teSev',[0,1,2],t('teSev'),1);
- fill('proto',PK,t('proto'),'iprf');fill('adh',[0,1,2],t('adh'),1);fill('meds',[0,1],t('meds'),0);fill('hc',HK,t('hc'),'dark');fillStages();
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('lang');$('heroPortrait').alt=t('portraitAlt');
+ fill('loss',LOSS,t('loss'),'aga');fill('dur',[0,1,2,3],t('dur'),0);fill('teDur',[0,1],t('teDur'),0);fill('teSev',[0,1,2],t('teSev'),1);
+ fill('proto',PK,t('proto'),'iprf');fill('adh',[0,1,2],t('adh'),2);fill('meds',[0,1],t('meds'),0);fill('hc',HK,t('hc'),'dark');fillStages();
  $('caseHead').innerHTML=t('caseHead').map(h=>`<th>${h}</th>`).join('');
  $('medals').innerHTML=t('ev').map((e,i)=>`<div class="med"><i>${e[0]}</i><h3>${e[1]}</h3><p>${e[2]}</p><a href="${EVL[i]}">${t('evLink')}</a></div>`).join('')}
 function params(){return{sex:st.sex,age:+$('age').value,loss:$('loss').value,stage:$('stage').value,dur:+$('dur').value,teDur:+$('teDur').value,teSev:+$('teSev').value,proto:$('proto').value,adh:+$('adh').value,meds:$('meds').value=='1'}}
@@ -321,6 +367,8 @@ const ro=new ResizeObserver(drawChart);ro.observe(svg);
 
 function render(){const p=params(),month=+$('month').value,r=model(p),aga=p.loss=='aga',te=p.loss=='te';
  $('ageOut').textContent=p.age;
+ $('sampleLabel').textContent=t(st.sample?'sampleLabel':'customLabel');
+ document.querySelector('[data-t=sampleProfile]').hidden=!st.sample;
  $('fStage').hidden=$('fDur').hidden=$('fMeds').hidden=!aga;$('fTeDur').hidden=$('fTeSev').hidden=!te;
  $('fProto').hidden=$('fAdh').hidden=!(aga||te&&p.teDur==1);$('fHc').hidden=p.loss=='unk';
  document.body.classList.toggle('noest',!r.ok);document.body.classList.toggle('nopic',p.loss=='unk');$('planSec').hidden=!r.ok;$('caseSec').hidden=!(r.ok&&aga);
@@ -337,12 +385,20 @@ function render(){const p=params(),month=+$('month').value,r=model(p),aga=p.loss
  $('tl').innerHTML=[...Array(19).keys()].map(x=>`<div class="${P.ind.includes(x)?'ind':P.mnt.includes(x)?'mnt':''} ${P.chk.includes(x)?'ck':''}">${x}</div>`).join('');
  const pi=PK.indexOf(p.proto),open=[...document.querySelectorAll('#steps details')].map(d=>d.open);
  $('steps').innerHTML=t('steps')(P.nInd,t('protoS')[pi],Math.round(base*(1+(g-1.28*sd)/100)),Math.round(base*(1+(g+1.28*sd)/100)),P.every).map((x,i)=>`<details ${(open.length?open[i]:i==0)?'open':''}><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
- if(aga)$('cases').innerHTML=nearest(p).map(c=>`<tr><td>#${c.id}</td><td>${t('sexS')[c.sex]}, ${c.age}</td><td>${stLabel(c).split(' · ')[0]}</td><td>${t('durS')[c.dur]}</td><td>${t('protoS')[PK.indexOf(c.proto)]}${c.meds?t('medS'):''}</td><td><span class="num">${c.b} → ${Math.round(c.b*(1+c.out/100))}</span></td><td><span class="num">${fmt(c.out)}</span></td></tr>`).join('')}
+ if(aga)$('cases').innerHTML=nearest(p).map(c=>`<tr><td>#${c.id}</td><td>${t('sexS')[c.sex]}, ${c.age}</td><td>${stLabel(c).split(' · ')[0]}</td><td>${t('durS')[c.dur]}</td><td>${t('protoS')[PK.indexOf(c.proto)]}${c.meds?t('medS'):''}</td><td><span class="num">${c.b} → ${Math.round(c.b*(1+c.out/100))}</span></td><td><span class="num">${fmt(c.out)}</span></td></tr>`).join('');
+ document.querySelectorAll('#cases tr').forEach(row=>[...row.cells].forEach((cell,i)=>cell.dataset.l=t('caseHead')[i]));
+}
 let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
-$('sexSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sex=b.dataset.v;document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed',x==b));fillStages();sched()});
-['age','loss','stage','dur','teDur','teSev','proto','adh','meds','hc','month'].forEach(id=>$(id).addEventListener('input',sched));
+$('sexSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sample=false;st.sex=b.dataset.v;document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed',x==b));fillStages();sched()});
+['age','loss','stage','dur','teDur','teSev','proto','adh','meds','hc','month'].forEach(id=>$(id).addEventListener('input',()=>{st.sample=false;sched()}));
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='lang'){st.lang=st.lang=='he'?'en':'he';applyLang();render();return}
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));const s=$(b.dataset.go);if(!s.hidden)s.scrollIntoView({behavior:'smooth'})});
+$('resetSample').addEventListener('click',()=>{
+ st.sample=true;st.sex='m';fillStages();
+ document.querySelectorAll('#sexSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v=='m'));
+ Object.entries({age:32,loss:'aga',stage:'N3V',dur:0,teDur:0,teSev:1,proto:'iprf',adh:2,meds:0,hc:'dark',month:9}).forEach(([id,v])=>$(id).value=v);
+ render();
+});
 applyLang();render();
 }
 </script>
