@@ -24,6 +24,11 @@ python scripts/train_estimator.py --synthetic --out models/quantile.pkl
 
 Open `web/demo/index.html` in a browser for the clickable demo.
 
+Open `web/advisor/index.html` for the advisor case page demo: one made-up case walked through intake,
+quality gate, Hair Map, forecast, simulation check and approval. It reuses the AI-generated crown
+illustrations in `web/demo/assets/`; the Hair Map and check numbers are measured from those images with the
+brightness method in `hairoutlook/imaging/measure.py`, and the forecast uses the placeholder priors.
+
 To use real image models, copy `.env.example` to `.env`, fill in keys, and
 `pip install -e ".[seedream,openai]"`.
 
