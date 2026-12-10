@@ -140,7 +140,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
     <p class="fine baseline-note" data-t="baselineNote">המחשת AI של מצב התחלתי בלבד.</p>
     <p id="wipeHint" data-t="wipeHint">גררו את הקו כדי להשוות את צפיפות השיער</p>
   </div>
-  <div class="mrow est"><label for="month"><span data-t="month">חודש</span> <output id="monthOut" for="month">9</output></label>
+  <div class="mrow est" dir="ltr"><label for="month"><span data-t="month">חודש</span> <output id="monthOut" for="month">9</output></label>
     <input type="range" id="month" min="0" max="7" step="1" value="4">
   </div>
   <div id="checkpoints" class="checkpoints" dir="ltr"></div>
@@ -218,7 +218,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-weight:400}.top{b
 .photo-profile{font-weight:600;color:var(--teal)}.study-heading,#wipeHint{text-align:center}.study-heading h2{font-size:clamp(28px,4vw,48px);color:var(--deep)}
 .study-heading p,#wipeHint{font-size:14px;color:var(--head)}.study-heading p{margin:10px 0 22px}
 .reveal{--split:50%;position:relative;isolation:isolate;max-width:650px;margin:auto;aspect-ratio:1;overflow:hidden;border-radius:24px;background:#6a594a var(--frame) center / cover no-repeat;direction:ltr;box-shadow:0 12px 36px #19392c24}
-.mrow label{white-space:nowrap;font-weight:500}.mrow output{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}.checkpoints{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(2px,1vw,10px);max-width:650px;margin:12px auto}.checkpoints button{border:2px solid transparent;border-radius:8px;background:none;padding:2px;cursor:pointer}.checkpoints button[aria-pressed=true]{border-color:var(--teal);background:var(--card)}.checkpoints img{width:100%;display:block;aspect-ratio:1;border-radius:4px}.checkpoints span{font-size:13px;font-weight:600}
+.mrow label{white-space:nowrap;font-weight:500}:root[dir=rtl] .mrow label{direction:rtl}.mrow output{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}.checkpoints{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(2px,1vw,10px);max-width:650px;margin:12px auto}.checkpoints button{border:2px solid transparent;border-radius:8px;background:none;padding:2px;cursor:pointer}.checkpoints button[aria-pressed=true]{border-color:var(--teal);background:var(--card)}.checkpoints img{width:100%;display:block;aspect-ratio:1;border-radius:4px}.checkpoints span{font-size:13px;font-weight:600}
 .reveal .less{position:absolute;inset:0;background:var(--baseline) center / cover no-repeat;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .reveal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;direction:ltr}
 .baseline-note{display:none}.noest .baseline-note{display:block}.noest #wipe,.noest .less,.noest .divider,.noest .fuller,.noest #wipeHint,.noest #photoStudy .study-heading{display:none}.reveal:focus-within{outline:3px solid var(--teal);outline-offset:4px}
